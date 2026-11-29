@@ -15,13 +15,12 @@ export const profile = {
   skinColor: 'Brown',
   ethnicity: 'Filipino',
   snapshot: [
-    { label: 'Role', value: 'AI Agentic Engineer' },
-    { label: 'Builds', value: 'Agents · AI apps · Web' },
-    { label: 'Experience', value: '9 yrs · since 2017' },
-    { label: 'Clients', value: 'Remote · worldwide' },
+    { label: 'Shipping production web apps', value: '9 years' },
+    { label: 'On a major Philippine e-wallet', value: '5 years' },
+    { label: 'Remote clients, any time zone', value: 'Worldwide' },
   ],
   headline:
-    'I design and ship AI agents that do real work inside your product and your operations: answering customers, running workflows, and connecting to the tools you already use. Nine years of production engineering, including a major Philippine digital wallet, means they run reliably after launch, not only in a demo.',
+    'I build AI-powered websites and assistants for local businesses, online stores, startups, and agencies. They answer customers, take bookings, qualify leads, and connect to the tools you already use.',
   photo: {
     src: 'portrait.jpg',
     alt: 'Black-and-white portrait of Chester Agsamosam',
@@ -38,7 +37,79 @@ export const profile = {
     ],
   },
   summary:
-    'You get one engineer who owns the whole thing: the agent design, the integrations, the interface your users touch, and the production hardening. I scope small, ship a working version early, and measure whether it actually saves you time or money.',
+    'You work with one engineer who owns the whole thing: the website, the AI assistant, the connections to your tools, and keeping it running. I start small, show you a working version on your own content early, and measure whether it saves you time or brings in customers.',
+  audiences: [
+    {
+      id: 'local',
+      title: 'Local businesses',
+      who: 'Restaurants, clinics, salons, repair shops',
+      pain: 'Missed calls and unanswered messages are missed customers.',
+      build: 'A website with an AI receptionist that answers questions and books appointments or tables, day and night.',
+      demo: 'ai-receptionist',
+      demoLink: 'Try the restaurant demo',
+    },
+    {
+      id: 'ecommerce',
+      title: 'Online stores',
+      who: 'Shopify, WooCommerce, and custom shops',
+      pain: 'Shoppers leave when they can\'t find the right product, and support drowns in "where is my order?"',
+      build: 'A shopping assistant that recommends from your catalog, helps with sizing, and answers order questions.',
+      demo: 'shop-assistant',
+      demoLink: 'Try the online store demo',
+    },
+    {
+      id: 'saas',
+      title: 'Startups and SaaS',
+      who: 'Product teams that want AI inside their app',
+      pain: 'Customers don\'t read the docs, and support answers the same questions every day.',
+      build: 'A copilot that answers from your docs with sources, plus AI features built into your product.',
+      demo: 'docs-copilot',
+      demoLink: 'Try the SaaS docs demo',
+    },
+    {
+      id: 'agency',
+      title: 'Agencies',
+      who: 'Web, marketing, and real estate agencies',
+      pain: 'Clients ask for AI, and you don\'t have an engineer to build it.',
+      build: 'White-label AI assistants and sales agents you can resell under your brand. I stay behind the scenes.',
+      demo: 'lead-agent',
+      demoLink: 'Try the real estate demo',
+    },
+  ],
+  faq: [
+    {
+      q: 'How much does it cost?',
+      a: 'It depends on what the assistant needs to do and which tools it connects to, so every project gets a fixed quote after a short call. Send me a few lines about your business with the form and I\'ll reply with a quote and a suggested first version.',
+    },
+    {
+      q: 'How long does it take?',
+      a: 'A first working version on your own content usually takes days, not months. A simple FAQ and booking assistant is the fastest; assistants that connect to your store, CRM, or booking system take longer. You\'ll get a timeline with the quote.',
+    },
+    {
+      q: 'Can it work with my existing website?',
+      a: 'Yes. The assistant can be added to most websites (WordPress, Shopify, Wix, custom sites) with a small snippet. If you need a new website, I can build that too.',
+    },
+    {
+      q: 'What if the AI gets something wrong?',
+      a: 'Assistants answer only from your content, follow rules you approve, and hand off to a person when they\'re unsure. Before launch, I test them against the real questions your customers ask, and you get logs of every conversation.',
+    },
+    {
+      q: 'Can it talk to my customers in Tagalog?',
+      a: 'Yes. Assistants reply in English, Filipino, or Taglish, matching how each customer writes, and they switch if the customer does. Try the Tagalog buttons on any demo. Other languages are possible too.',
+    },
+    {
+      q: 'Do I own it?',
+      a: 'Yes. You own the code and your data. I can host and maintain it for you, or hand it over with documentation so your team runs it.',
+    },
+    {
+      q: 'Can my agency resell your work?',
+      a: 'Yes. I build white-label for agencies: your brand on the product, your relationship with the client, and me as your engineer behind the scenes.',
+    },
+    {
+      q: 'Which AI models do you use?',
+      a: 'Whichever fits your budget and the job: models from OpenAI, Anthropic, Google, or open-source models. I pick for quality and running cost, and can switch later without rebuilding.',
+    },
+  ],
   about: [
     'I am an AI agentic engineer. I build software where language models do more than chat. They read your data, call your APIs, make decisions inside guardrails you set, and hand off to a person when they should.',
     'Before agents, I spent nine years shipping production web apps: five of them on a widely used Philippine digital wallet, plus Laravel full-stack and real-time data work. That background is why my agents come with a usable interface, sane error handling, and logs you can read.',
@@ -46,31 +117,31 @@ export const profile = {
   ],
   services: [
     {
-      title: 'Custom AI agents',
-      outcome: 'Agents that take a task off your team\'s plate and finish it.',
-      deliverables: ['Tool-using agents', 'Multi-step workflows', 'Human approval steps', 'Guardrails and logging'],
+      title: 'AI-powered websites',
+      outcome: 'A fast, modern website with an assistant built in, so visitors get answers and take action instead of leaving.',
+      deliverables: ['Design and build', 'Built-in AI assistant', 'Booking and lead forms', 'Hosting and SEO basics'],
     },
     {
-      title: 'AI inside your product',
-      outcome: 'Assistants, copilots, and chat that know your data and speak in your voice.',
-      deliverables: ['Knowledge-grounded chat', 'Retrieval (RAG)', 'Streaming UI', 'Model and cost tuning'],
+      title: 'Chat assistants for your business',
+      outcome: 'An assistant that knows your products, prices, and policies, and talks like your best staff member.',
+      deliverables: ['Website, Messenger, or WhatsApp', 'Answers from your content', 'Hand-off to a person', 'Conversation logs'],
     },
     {
-      title: 'Workflow automation',
-      outcome: 'The repetitive back-office work, handled by agents connected to your stack.',
-      deliverables: ['API and CRM integrations', 'Email and document processing', 'Scheduled agents', 'MCP servers'],
+      title: 'AI agents and automation',
+      outcome: 'The repetitive work (follow-ups, data entry, order updates, reports) done by agents connected to your tools.',
+      deliverables: ['CRM, sheets, and email', 'Bookings and orders', 'Scheduled tasks', 'Approval steps'],
     },
     {
-      title: 'Web apps, built AI-first',
-      outcome: 'Full products delivered faster because agents do the typing and I do the engineering.',
-      deliverables: ['Vue / Nuxt / Svelte', 'TypeScript', 'Laravel back ends', 'Edge deployment'],
+      title: 'AI features inside your product',
+      outcome: 'For software teams: copilots, search over your docs, and AI features that ship and stay reliable.',
+      deliverables: ['Docs and data copilots', 'Retrieval (RAG)', 'Tool calling and MCP', 'Cost and quality tuning'],
     },
   ],
   process: [
-    { step: 'Scope', detail: 'A short call to find the one workflow where an agent pays for itself first.' },
-    { step: 'Prototype', detail: 'A working version on your real data within days, so you judge results, not slides.' },
-    { step: 'Harden', detail: 'Evaluations, guardrails, error handling, and monitoring before real users touch it.' },
-    { step: 'Hand off', detail: 'Clear docs and a walkthrough so your team owns it, with ongoing support if you want it.' },
+    { step: 'Tell me about your business', detail: 'Send the form or book a short call. We find the one job where AI pays for itself first.' },
+    { step: 'Get a fixed quote', detail: 'You get a clear scope, price, and timeline in writing. No surprises.' },
+    { step: 'Try it on your content', detail: 'Within days you test a working version that uses your real menu, catalog, or docs.' },
+    { step: 'Launch and improve', detail: 'I test it, put it live, and keep an eye on it. Your team gets docs and support.' },
   ],
   contact: {
     email: 'chesteragsamosam@gmail.com',
@@ -101,11 +172,12 @@ export const profile = {
   },
   chat: {
     intro:
-      "Hi, I'm Chester's digital twin. I'm an AI agentic engineer: I build AI agents, AI features inside products, and automations for clients, backed by 9 years of production web engineering, including a major Philippine digital wallet. Off the board I love chess. Ask what I could build for you, how I work, or about my background.",
+      "Hi, I'm Chester's AI twin. I build AI-powered websites, chat assistants, and automations for businesses. Tell me what your business does and I'll suggest what AI could take off your plate.",
     starters: [
-      { label: 'Build', prompt: 'I have a business problem. What kind of AI agent could you build for it?' },
-      { label: 'Process', prompt: 'How does a project with you work, from first call to launch?' },
-      { label: 'Background', prompt: 'Walk me through your career and how you use AI agents in your engineering.' },
+      { label: 'I run a restaurant', prompt: 'I run a restaurant. What could AI do for me?' },
+      { label: 'I sell online', prompt: 'I have an online store. How could an AI assistant help me sell more?' },
+      { label: 'How it works', prompt: 'How does a project with you work, from first message to launch?' },
+      { label: 'May negosyo ako', prompt: 'May maliit akong negosyo dito sa Pilipinas. Paano makakatulong ang AI sa akin?', lang: 'fil' },
     ],
   },
   languages: [

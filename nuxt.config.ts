@@ -7,7 +7,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   modules: ['@nuxt/fonts', '@vueuse/nuxt'],
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/demo-themes.css'],
   vite: {
     plugins: [tailwindcss()],
     resolve: {
@@ -23,8 +23,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#050810' },
-        { name: 'color-scheme', content: 'dark' },
+        { name: 'theme-color', content: '#F5F7F6' },
+        { name: 'color-scheme', content: 'light' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'author', content: 'Chester Agsamosam' },
         { name: 'creator', content: 'Chester Agsamosam' },
@@ -43,12 +43,18 @@ export default defineNuxtConfig({
   fonts: {
     defaults: {
       weights: [400, 500, 600, 700],
-      styles: ['normal', 'italic'],
+      styles: ['normal'],
     },
     families: [
-      { name: 'Plus Jakarta Sans', provider: 'google', weights: [600, 700] },
-      { name: 'Inter', provider: 'google', weights: [400, 500] },
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [500, 600, 700, 800] },
+      { name: 'Instrument Sans', provider: 'google', weights: [400, 500, 600] },
+      // Demo brand faces (fictional businesses), see app/assets/css/demo-themes.css
+      { name: 'Caprasimo', provider: 'google', weights: [400] },
+      { name: 'Barlow Condensed', provider: 'google', weights: [600, 700] },
+      { name: 'Barlow', provider: 'google', weights: [400, 500, 600] },
+      { name: 'Cormorant Garamond', provider: 'google', weights: [500, 600, 700] },
+      { name: 'Geist', provider: 'google', weights: [400, 500, 600] },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
     ],
   },
   nitro: {
@@ -62,6 +68,9 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     openRouterApiKey: process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_API || '',
+    // Local-dev only: the deployed site sends inquiries through the Worker.
+    sheetsWebhookUrl: process.env.SHEETS_WEBHOOK_URL || '',
+    sheetsWebhookSecret: process.env.SHEETS_WEBHOOK_SECRET || '',
     public: {
       siteUrl,
       // A production static build has no same-origin /api/chat endpoint.
@@ -69,5 +78,4 @@ export default defineNuxtConfig({
       chatApiUrl: process.env.NUXT_PUBLIC_CHAT_API_URL || '/api/chat'
     },
   },
-  
 })
