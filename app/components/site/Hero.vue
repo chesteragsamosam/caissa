@@ -1,104 +1,46 @@
 <script setup lang="ts">
 import { profile } from '#shared/profile'
-
-const config = useRuntimeConfig()
-const portrait = `${config.app.baseURL}${profile.photo.src}`
-
-const ticker = [
-  'AI agents',
-  'Workflow automation',
-  'Tool calling · MCP',
-  'RAG',
-  'LLM product features',
-  'TypeScript',
-  'Vue · Nuxt · Svelte',
-  'Laravel',
-  'Production-grade',
-]
 </script>
 
 <template>
-  <section id="top" class="relative min-h-svh pt-16">
-    <div class="section-wrap grid min-h-[calc(100svh-4rem)] grid-cols-1 items-end gap-12 pb-10 pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-16">
-      <div class="relative z-10 lg:col-span-8">
-        <p class="kicker">{{ profile.location }} · {{ profile.title }}</p>
-        <h1
-          class="display mt-6 text-[clamp(3rem,10vw,9rem)] leading-none text-gradient"
-          :aria-label="`${profile.name} — ${profile.title}`"
-        >
-          Chester
-          <span class="block italic text-mute/80">Agsamosam</span>
-        </h1>
-        <p class="mt-8 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">
-          {{ profile.headline }}
-        </p>
-        <div class="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href="#contact"
-            class="inline-flex cursor-pointer items-center gap-3 bg-acid px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-acid-ink transition hover:brightness-95"
-          >
-            Start a project
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="#services"
-            class="inline-flex cursor-pointer items-center gap-3 border border-line-strong px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-ink transition hover:border-acid hover:text-acid"
-          >
-            See services
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-dim">
-          <span>Hiring?</span>
-          <a :href="profile.resume.file" :download="profile.resume.name" class="text-mute underline-offset-4 transition hover:text-acid hover:underline">
-            {{ profile.resume.label }} ↓
-          </a>
-          <a :href="profile.cv.file" :download="profile.cv.name" class="text-mute underline-offset-4 transition hover:text-acid hover:underline">
-            {{ profile.cv.label }} ↓
-          </a>
-          <NuxtLink to="/cover-letter" class="text-mute underline-offset-4 transition hover:text-acid hover:underline">
-            Cover letter →
-          </NuxtLink>
-        </p>
-      </div>
+  <section id="top" class="on-dark relative isolate overflow-hidden pt-28 pb-20 sm:pt-32 lg:pb-28">
+    <SiteAurora particles class="-z-10" />
 
-      <aside class="flex flex-col justify-between gap-10 border-t border-line pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-        <div class="relative mx-auto aspect-square w-full max-w-[280px]">
-          <div class="absolute -inset-2 border border-line" aria-hidden="true" />
-          <div class="absolute inset-0 border border-acid/40" aria-hidden="true" />
-          <img
-            :src="portrait"
-            :alt="`${profile.name} — ${profile.title}`"
-            width="640"
-            height="800"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="relative h-full w-full object-cover object-[center_18%] grayscale aspect-square"
-          >
-          <div class="absolute -right-2 -top-2 h-3 w-3 bg-acid" />
-          <div class="absolute -bottom-2 -left-2 h-3 w-3 bg-ink" />
+    <div class="section-wrap grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1.5 pr-3.5 text-sm text-white/85 ring-1 ring-white/15 backdrop-blur">
+          <span class="relative grid h-5 w-5 place-items-center rounded-full bg-jade-glow/25" aria-hidden="true">
+            <span class="absolute h-2 w-2 animate-ping rounded-full bg-jade-glow/70 motion-reduce:animate-none" />
+            <span class="h-2 w-2 rounded-full bg-[#3EE0B0]" />
+          </span>
+          Taking new client projects
+        </p>
+
+        <h1 class="display text-shine mt-6 text-[clamp(2.9rem,6.8vw,5.6rem)]">
+          Websites that answer, book, and sell for you.
+        </h1>
+        <p class="lede mt-6">
+          I'm Chester. {{ profile.headline }}
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <NuxtLink to="/#demos" class="btn btn-mango !px-6 !py-3.5 text-base">Try the live demos</NuxtLink>
+          <NuxtLink to="/#quote" class="btn btn-ghost-light !px-6 !py-3.5 text-base">Get a free quote</NuxtLink>
         </div>
-        <dl class="space-y-4 font-mono text-[11px] uppercase tracking-[0.2em]">
-          <div
-            v-for="(item, index) in profile.snapshot"
-            :key="item.label"
-            class="flex justify-between gap-4"
-            :class="index < profile.snapshot.length - 1 ? 'border-b border-line pb-3' : ''"
-          >
-            <dt class="shrink-0 text-dim">{{ item.label }}</dt>
-            <dd class="text-right">{{ item.value }}</dd>
+        <p class="mt-4 text-sm text-white/60">No sign-up. Chat with a real AI assistant in English or Tagalog.</p>
+
+        <dl class="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6">
+          <div v-for="item in profile.snapshot" :key="item.label" class="flex flex-col">
+            <dt class="text-sm leading-snug text-white/60">{{ item.label }}</dt>
+            <dd class="order-first font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">{{ item.value }}</dd>
           </div>
         </dl>
-      </aside>
-    </div>
+      </div>
 
-    <div class="marquee-wrap overflow-hidden border-y border-line py-3">
-      <div class="marquee-track flex w-max gap-10 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.28em] text-mute">
-        <span v-for="(item, i) in [...ticker, ...ticker]" :key="i" class="flex items-center gap-10">
-          {{ item }}
-          <span class="text-acid">/</span>
-        </span>
+      <div class="relative">
+        <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(closest-side,rgb(16_163_127_/_45%),transparent)] blur-2xl" aria-hidden="true" />
+        <SiteHeroPreview />
+        <SiteHeroSignals />
       </div>
     </div>
   </section>

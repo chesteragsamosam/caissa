@@ -1,6 +1,6 @@
-# Chester Agsamosam — AI Agentic Engineer
+# Chester Agsamosam — AI-Powered Websites, Chat Assistants & Automation for Businesses
 
-> AI agentic engineer available for client work. Builds custom AI agents, AI features inside existing products, and workflow automations, backed by 9 years of production web engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion.
+> AI engineer available for client work. Builds AI-powered websites, chat assistants (receptionists, shopping assistants, lead-qualifying sales agents, docs copilots), AI features inside existing products, and workflow automations for local businesses, online stores, startups/SaaS, and agencies (white-label), backed by 9 years of production web engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion.
 
 ## Positioning
 
@@ -19,19 +19,31 @@ Chester is an AI agentic engineer, not only a frontend developer. His current fo
 - **GitHub:** https://github.com/chesteragsamosam
 - **LinkedIn:** https://www.linkedin.com/in/chesteragsamosam
 
+## Who He Builds For
+
+- **Local businesses** (restaurants, clinics, salons): AI receptionists that answer questions and take bookings.
+- **Online stores:** shopping assistants that recommend products, help with sizing, and answer order questions.
+- **Startups and SaaS:** copilots that answer from product docs with sources, and AI features inside the product.
+- **Agencies:** white-label AI assistants and sales agents to resell under the agency's brand.
+
 ## Services
 
-- **Custom AI agents:** Tool-using agents and multi-step workflows with human approval steps, guardrails, and logging.
-- **AI inside your product:** Knowledge-grounded chat, retrieval (RAG), streaming UI, model and cost tuning.
-- **Workflow automation:** API and CRM integrations, email and document processing, scheduled agents, MCP servers.
-- **Web apps, built AI-first:** Vue, Nuxt, Svelte, TypeScript, Laravel back ends, edge deployment.
+- **AI-powered websites:** design and build, with a built-in AI assistant, booking and lead forms, hosting and SEO basics.
+- **Chat assistants for your business:** website, Messenger, or WhatsApp; answers from the business's own content; hand-off to a person.
+- **AI agents and automation:** CRM, sheets, and email integrations; bookings and orders; scheduled tasks; approval steps.
+- **AI features inside your product:** docs and data copilots, retrieval (RAG), tool calling and MCP, cost and quality tuning.
 
-Process: scope one high-value workflow, prototype on real data, harden with evals and guardrails, hand off with docs.
+Pricing: every project gets a fixed quote after a short conversation; no public price list. Process: tell him about the business, get a fixed quote, try a working version on your own content, launch and improve.
 
 ## Key Pages
 
-- [Portfolio Home](https://chesteragsamosam.github.io/chesteragsamosam/): Services for clients, career journey, tech stack, and an AI digital twin chat agent.
-- [Cover Letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
+- [Portfolio Home](https://chesteragsamosam.github.io/chesteragsamosam/): Who he builds for, four live AI demos in a carousel, services, process, FAQ, quote form, and an AI digital twin chat agent.
+- [Live AI Demos](https://chesteragsamosam.github.io/chesteragsamosam/#demos): Four working AI assistants for fictional businesses, tried right on the home page. Each one below opens its slide.
+- [AI receptionist that takes reservations](https://chesteragsamosam.github.io/chesteragsamosam/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
+- [Shopping assistant that recommends and tracks orders](https://chesteragsamosam.github.io/chesteragsamosam/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
+- [Sales agent that qualifies leads](https://chesteragsamosam.github.io/chesteragsamosam/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
+- [Help-center copilot that answers from docs](https://chesteragsamosam.github.io/chesteragsamosam/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
+- [Cover Letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
 - [Full LLM Context](https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
 
 ## Technical Skills

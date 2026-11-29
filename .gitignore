@@ -30,3 +30,6 @@ logs
 # Private source material
 Profile.pdf
 linkedin.pdf
+
+# graphify knowledge-graph output (local tooling)
+graphify-out/

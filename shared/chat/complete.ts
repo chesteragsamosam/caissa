@@ -1,61 +1,37 @@
 import { buildSystemPrompt } from './system-prompt'
+import { buildDemoPrompt } from '../demos/prompts'
+import { isDemoSlug, type DemoSlug } from '../demos/types'
 import {
   CHAT_MODELS,
   MAX_CHAT_MESSAGES,
   MAX_MESSAGE_LENGTH,
   type ChatMessage,
+  type ChatResult,
 } from './types'
 
-function normalizeMessageContent(content: unknown): string | undefined {
-  if (typeof content === 'string') {
-    return content
-  }
-
-  if (Array.isArray(content)) {
-    const normalized = [...content]
-    if (normalized.length && normalized[normalized.length - 1] === '') {
-      normalized.pop()
-    }
-
-    const joined = normalized.join('')
-    return joined
-  }
-
-  return undefined
+export type ChatRequest = {
+  messages: ChatMessage[]
+  demo?: DemoSlug
 }
 
-export function ensureSystemPrompt(messages: ChatMessage[]): ChatMessage[] {
-  const normalizedMessages = messages
-    .filter(Boolean)
-    .map((message) => {
-      const content = normalizeMessageContent(message.content)
-      if (typeof content !== 'string') {
-        return null
-      }
-      return {
-        ...message,
-        content,
-      }
-    })
-    .filter((message): message is ChatMessage => Boolean(message) && message.content.trim().length > 0)
-
-  const systemMessage = normalizedMessages.find(message => message.role === 'system')
-  const remainingMessages = normalizedMessages.filter(message => message.role !== 'system')
-
-  return [
-    ...(systemMessage ? [systemMessage] : [{ role: 'system', content: buildSystemPrompt() }]),
-    ...remainingMessages,
-  ]
-}
-
-const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
-
-export function parseChatMessages(input: unknown): ChatMessage[] {
+/**
+ * Validates a browser chat request.
+ *
+ * Only `user` and `assistant` turns are accepted. Any `system` message from
+ * the client is dropped: the system prompt is always built here on the
+ * server, so the endpoint cannot be used as an open LLM proxy with custom
+ * instructions.
+ */
+export function parseChatRequest(input: unknown): ChatRequest {
   if (!input || typeof input !== 'object' || !('messages' in input)) {
     throw new Error('Request must include a messages array.')
   }
 
-  const raw = (input as { messages: unknown }).messages
+  const { messages: raw, demo } = input as { messages: unknown, demo?: unknown }
+
+  if (demo !== undefined && demo !== null && demo !== '' && !isDemoSlug(demo)) {
+    throw new Error('Unknown demo.')
+  }
 
   if (!Array.isArray(raw) || raw.length === 0) {
     throw new Error('Request must include at least one message.')
@@ -64,80 +40,36 @@ export function parseChatMessages(input: unknown): ChatMessage[] {
   const messages: ChatMessage[] = []
 
   for (const item of raw.slice(-MAX_CHAT_MESSAGES)) {
-    if (!item || typeof item !== 'object') {
-      continue
-    }
+    if (!item || typeof item !== 'object') continue
 
     const role = (item as { role?: unknown }).role
-    const normalizedContent = normalizeMessageContent((item as { content?: unknown }).content)
+    const content = (item as { content?: unknown }).content
 
-    // Client should only be allowed to send conversation messages.
-    if (
-      (role !== 'system' && role !== 'user' && role !== 'assistant') ||
-      typeof normalizedContent !== 'string'
-    ) {
-      // throw new Error(
-      //   'Each message must have role system, user, or assistant and string content.',
-      // )
-    }
+    if (role !== 'user' && role !== 'assistant') continue
+    if (typeof content !== 'string') continue
 
-    const trimmed = normalizedContent.trim()
-
-    // Ignore empty messages.
-    if (!trimmed) {
-      continue
-    }
+    let trimmed = content.trim()
+    if (!trimmed) continue
 
     if (trimmed.length > MAX_MESSAGE_LENGTH) {
-      throw new Error(
-        `Each message must be at most ${MAX_MESSAGE_LENGTH} characters.`,
-      )
+      if (role === 'user') {
+        throw new Error(`Each message must be at most ${MAX_MESSAGE_LENGTH} characters.`)
+      }
+      // Long earlier replies are trimmed rather than failing the request.
+      trimmed = trimmed.slice(0, MAX_MESSAGE_LENGTH)
     }
 
-    messages.push({
-      role,
-      content: trimmed,
-    })
+    messages.push({ role, content: trimmed })
   }
 
-  if (!messages.length) {
-    throw new Error('Request must include at least one non-empty message.')
+  if (!messages.some(message => message.role === 'user')) {
+    throw new Error('Request must include at least one user message.')
   }
 
-  return messages
+  return { messages, demo: isDemoSlug(demo) ? demo : undefined }
 }
 
-/**
- * Builds the final message array sent to the LLM.
- *
- * System prompt is ALWAYS the first message, but is only added once.
- */
-function buildChatMessages(messages: ChatMessage[]): ChatMessage[] {
-  return ensureSystemPrompt(messages)
-}
-
-async function createOpenRouterRequest(options: {
-  apiKey: string
-  siteUrl: string
-  messages: ChatMessage[]
-  model: string
-}): Promise<Response> {
-  const messagesToSend = buildChatMessages(options.messages)
-
-  return fetch(OPENROUTER_URL, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${options.apiKey}`,
-      'Content-Type': 'application/json',
-      Referer: options.siteUrl,
-      'X-Title': 'Chester Agsamosam',
-    },
-    body: JSON.stringify({
-      model: options.model,
-      messages: messagesToSend,
-    }),
-  })
-}
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 
 type OpenRouterPayload = {
   error?: {
@@ -174,7 +106,19 @@ async function completeWithModel(options: {
   messages: ChatMessage[]
   model: string
 }): Promise<string> {
-  const response = await createOpenRouterRequest(options)
+  const response = await fetch(OPENROUTER_URL, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${options.apiKey}`,
+      'Content-Type': 'application/json',
+      'Referer': options.siteUrl,
+      'X-Title': 'Chester Agsamosam',
+    },
+    body: JSON.stringify({
+      model: options.model,
+      messages: options.messages,
+    }),
+  })
   const payload = await response.json().catch(() => null) as OpenRouterPayload
 
   if (!response.ok || payload?.error) {
@@ -188,17 +132,24 @@ async function completeWithModel(options: {
   return reply
 }
 
-/** Tries each model in CHAT_MODELS in order, so one retired or failing free
+/** Picks the server-side system prompt (the twin, or a demo persona), then
+ * tries each model in CHAT_MODELS in order, so one retired or failing free
  * model does not take the chat down. */
 export async function completeChat(options: {
   apiKey: string
   siteUrl: string
-  messages: ChatMessage[]
-}): Promise<string> {
+} & ChatRequest): Promise<ChatResult> {
+  const { system, sources } = options.demo
+    ? buildDemoPrompt(options.demo, options.messages)
+    : { system: buildSystemPrompt(), sources: undefined }
+
+  const messages: ChatMessage[] = [{ role: 'system', content: system }, ...options.messages]
+
   const failures: string[] = []
   for (const model of CHAT_MODELS) {
     try {
-      return await completeWithModel({ ...options, model })
+      const reply = await completeWithModel({ apiKey: options.apiKey, siteUrl: options.siteUrl, messages, model })
+      return sources ? { reply, sources } : { reply }
     }
     catch (error) {
       const detail = error instanceof Error ? error.message : String(error)

@@ -128,7 +128,7 @@ defineExpose({
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <rect x="8" y="12" width="24" height="20" rx="8" fill="#0a1220" :stroke="color" stroke-width="2" />
+          <rect x="8" y="12" width="24" height="20" rx="8" fill="#FFFFFF" :stroke="color" stroke-width="2" />
           <template v-if="emotion !== 'blink'">
             <circle cx="15" cy="20" r="3" :fill="color" />
             <circle cx="15" cy="19" r="1" fill="white" opacity="0.6" />
@@ -198,8 +198,8 @@ defineExpose({
       </div>
       <div
         v-if="displayedSpeech"
-        class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-mono uppercase tracking-widest opacity-80 whitespace-nowrap transition-all duration-500"
-        :style="{ color: color }"
+        class="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-medium text-ink shadow-sm ring-1 ring-line transition-all duration-500"
+        :style="{ borderBottom: `2px solid ${color}` }"
       >
         {{ displayedSpeech }}
       </div>

@@ -1,8 +1,11 @@
-import { completeChat, parseChatMessages } from '../../../shared/chat/complete'
+import { completeChat, parseChatRequest } from '../../../shared/chat/complete'
+import { forwardInquiry, InquiryError, parseInquiry } from '../../../shared/inquiry'
 
 type Env = {
   OPENROUTER_API_KEY?: string
   OPENROUTER_API?: string
+  SHEETS_WEBHOOK_URL?: string
+  SHEETS_WEBHOOK_SECRET?: string
   SITE_URL: string
 }
 
@@ -12,15 +15,16 @@ const ALLOWED_ORIGINS = new Set([
   'https://chesteragsamosam.github.io',
 ])
 
-const RATE_WINDOW_MS = 60_000
-const RATE_MAX = 10
-const hits = new Map<string, number[]>()
+type Limit = { windowMs: number, max: number, hits: Map<string, number[]> }
+
+const chatLimit: Limit = { windowMs: 60_000, max: 10, hits: new Map() }
+const inquiryLimit: Limit = { windowMs: 10 * 60_000, max: 5, hits: new Map() }
 
 function corsHeaders(origin: string) {
   const headers = new Headers({
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
-    Vary: 'Origin',
+    'Vary': 'Origin',
   })
   if (ALLOWED_ORIGINS.has(origin)) {
     headers.set('Access-Control-Allow-Origin', origin)
@@ -34,22 +38,82 @@ function json(body: unknown, status: number, cors: Headers) {
   return new Response(JSON.stringify(body), { status, headers })
 }
 
-function isRateLimited(ip: string) {
+function isRateLimited(limit: Limit, ip: string) {
   const now = Date.now()
-  const recent = (hits.get(ip) || []).filter(stamp => now - stamp < RATE_WINDOW_MS)
-  if (recent.length >= RATE_MAX) {
-    hits.set(ip, recent)
+  const recent = (limit.hits.get(ip) || []).filter(stamp => now - stamp < limit.windowMs)
+  if (recent.length >= limit.max) {
+    limit.hits.set(ip, recent)
     return true
   }
   recent.push(now)
-  hits.set(ip, recent)
+  limit.hits.set(ip, recent)
   return false
+}
+
+async function handleChat(request: Request, env: Env, ip: string, cors: Headers) {
+  if (isRateLimited(chatLimit, ip)) {
+    return json({ statusMessage: 'Too many messages. Pause a minute, then try again.' }, 429, cors)
+  }
+
+  const apiKey = env.OPENROUTER_API_KEY || env.OPENROUTER_API || ''
+  if (!apiKey) {
+    return json({ statusMessage: 'OpenRouter is not configured on this worker.' }, 500, cors)
+  }
+
+  let chat
+  try {
+    chat = parseChatRequest(await request.json())
+  }
+  catch (error) {
+    return json({ statusMessage: error instanceof Error ? error.message : 'Invalid chat request.' }, 400, cors)
+  }
+
+  try {
+    const result = await completeChat({ apiKey, siteUrl: env.SITE_URL, ...chat })
+    return json(result, 200, cors)
+  }
+  catch (error) {
+    console.error('OpenRouter request failed:', error)
+    return json({ statusMessage: 'The assistant could not reply right now. Try again in a moment.' }, 502, cors)
+  }
+}
+
+async function handleInquiry(request: Request, env: Env, ip: string, cors: Headers) {
+  if (isRateLimited(inquiryLimit, ip)) {
+    return json({ statusMessage: 'Too many submissions. Try again in a few minutes, or email me directly.' }, 429, cors)
+  }
+
+  if (!env.SHEETS_WEBHOOK_URL || !env.SHEETS_WEBHOOK_SECRET) {
+    return json({ statusMessage: 'The quote form is not connected yet. Email me directly instead.' }, 503, cors)
+  }
+
+  let parsed
+  try {
+    parsed = parseInquiry(await request.json())
+  }
+  catch (error) {
+    const message = error instanceof InquiryError ? error.message : 'Send the form fields as JSON.'
+    return json({ statusMessage: message }, 400, cors)
+  }
+
+  // Bots that fill the hidden field get a normal-looking success.
+  if (parsed.spam) return json({ ok: true }, 200, cors)
+
+  try {
+    await forwardInquiry(parsed.inquiry, { url: env.SHEETS_WEBHOOK_URL, secret: env.SHEETS_WEBHOOK_SECRET })
+    return json({ ok: true }, 200, cors)
+  }
+  catch (error) {
+    console.error('Inquiry forward failed:', error)
+    return json({ statusMessage: 'Your message could not be saved. Email me directly instead.' }, 502, cors)
+  }
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get('Origin') || ''
     const cors = corsHeaders(origin)
+    const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/'
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: cors })
@@ -64,39 +128,11 @@ export default {
     }
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
-    if (isRateLimited(ip)) {
-      return json({ statusMessage: 'Too many messages. Pause a minute, then try again.' }, 429, cors)
-    }
 
-    const apiKey = env.OPENROUTER_API_KEY || env.OPENROUTER_API || ''
-    if (!apiKey) {
-      return json({ statusMessage: 'OpenRouter is not configured on this worker.' }, 500, cors)
-    }
+    // "/" stays as the chat route so the existing NUXT_PUBLIC_CHAT_API_URL keeps working.
+    if (path === '/' || path === '/chat') return handleChat(request, env, ip, cors)
+    if (path === '/inquiry') return handleInquiry(request, env, ip, cors)
 
-    let messages
-    try {
-      messages = parseChatMessages(await request.json())
-    }
-    catch (error) {
-      return json({
-        statusMessage: error instanceof Error ? error.message : 'Invalid chat request.',
-      }, 400, cors)
-    }
-
-    try {
-      const reply = await completeChat({
-        apiKey,
-        siteUrl: env.SITE_URL,
-        messages,
-      })
-      return json({ reply }, 200, cors)
-    }
-    catch (error) {
-      console.log('OpenRouter request failed:', error)
-      console.error('OpenRouter request failed:', error)
-      return json({
-        statusMessage: error instanceof Error ? error.message : 'Chat request failed.',
-      }, 502, cors)
-    }
+    return json({ statusMessage: 'Not found.' }, 404, cors)
   },
 }

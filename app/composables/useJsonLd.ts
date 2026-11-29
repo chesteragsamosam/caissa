@@ -103,7 +103,7 @@ export function useJsonLd() {
     '@type': 'ProfilePage',
     '@id': `${siteUrl}/#profilepage`,
     url: siteUrl,
-    name: `${profile.name} — AI Agentic Engineer Portfolio`,
+    name: `${profile.name}: AI-powered websites and assistants`,
     isPartOf: {
       '@id': websiteId,
     },
@@ -112,6 +112,40 @@ export function useJsonLd() {
     },
     mainEntity: {
       '@id': personId,
+    },
+  }
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${siteUrl}/#service`,
+    'name': `${profile.name}, AI websites and assistants`,
+    'url': siteUrl,
+    'description': profile.headline,
+    'image': `${siteUrl}/og-image.png`,
+    'email': profile.contact.email,
+    'telephone': profile.contact.phone,
+    'founder': { '@id': personId },
+    'address': {
+      '@type': 'PostalAddress',
+      'addressLocality': 'Lipa City',
+      'addressRegion': 'Batangas',
+      'addressCountry': 'PH',
+    },
+    'areaServed': 'Worldwide',
+    'knowsAbout': ['AI chatbots', 'AI receptionists', 'AI shopping assistants', 'Lead qualification', 'Retrieval-augmented generation', 'Workflow automation', 'Website development'],
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': 'Services',
+      'itemListElement': profile.services.map(service => ({
+        '@type': 'Offer',
+        'itemOffered': {
+          '@type': 'Service',
+          'name': service.title,
+          'description': service.outcome,
+          'provider': { '@id': personId },
+        },
+      })),
     },
   }
 
@@ -132,6 +166,7 @@ export function useJsonLd() {
     personSchema,
     websiteSchema,
     profilePageSchema,
+    serviceSchema,
     getBreadcrumbSchema,
     siteUrl,
   }

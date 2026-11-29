@@ -1,0 +1,116 @@
+export const BUSINESS_TYPES = [
+  'Restaurant or café',
+  'Clinic or health practice',
+  'Salon or local service',
+  'Real estate',
+  'Online store',
+  'Startup or SaaS',
+  'Agency (white-label)',
+  'Something else',
+] as const
+
+export const INTERESTS = [
+  'AI receptionist / booking assistant',
+  'Shopping assistant',
+  'Lead-qualifying sales agent',
+  'Help-center or docs copilot',
+  'A new AI-powered website',
+  'Workflow automation',
+  'Not sure yet',
+] as const
+
+export const TIMELINES = [
+  'As soon as possible',
+  'Within a month',
+  'In 1 to 3 months',
+  'Just exploring',
+] as const
+
+/** Maps a demo page to the interest it pre-selects in the form. */
+export const DEMO_INTEREST: Record<string, typeof INTERESTS[number]> = {
+  'ai-receptionist': 'AI receptionist / booking assistant',
+  'shop-assistant': 'Shopping assistant',
+  'lead-agent': 'Lead-qualifying sales agent',
+  'docs-copilot': 'Help-center or docs copilot',
+}
+
+export type Inquiry = {
+  name: string
+  email: string
+  business: string
+  businessType: string
+  website: string
+  interest: string
+  timeline: string
+  message: string
+  page: string
+}
+
+/** Name of the hidden field bots fill and people never see. */
+export const HONEYPOT_FIELD = 'fax'
+
+export class InquiryError extends Error {}
+
+const LIMITS: Record<keyof Inquiry, number> = {
+  name: 120,
+  email: 200,
+  business: 160,
+  businessType: 80,
+  website: 300,
+  interest: 80,
+  timeline: 60,
+  message: 3000,
+  page: 300,
+}
+
+function text(input: Record<string, unknown>, key: keyof Inquiry) {
+  const value = input[key]
+  if (value === undefined || value === null) return ''
+  if (typeof value !== 'string') throw new InquiryError(`${key} must be text.`)
+  const trimmed = value.trim()
+  if (trimmed.length > LIMITS[key]) throw new InquiryError(`${key} is too long.`)
+  return trimmed
+}
+
+export type ParsedInquiry = { spam: true } | { spam: false, inquiry: Inquiry }
+
+export function parseInquiry(input: unknown): ParsedInquiry {
+  if (!input || typeof input !== 'object') throw new InquiryError('Send the form fields as JSON.')
+  const body = input as Record<string, unknown>
+
+  const trap = body[HONEYPOT_FIELD]
+  if (typeof trap === 'string' && trap.trim()) return { spam: true }
+
+  const inquiry: Inquiry = {
+    name: text(body, 'name'),
+    email: text(body, 'email'),
+    business: text(body, 'business'),
+    businessType: text(body, 'businessType'),
+    website: text(body, 'website'),
+    interest: text(body, 'interest'),
+    timeline: text(body, 'timeline'),
+    message: text(body, 'message'),
+    page: text(body, 'page'),
+  }
+
+  if (!inquiry.name) throw new InquiryError('Add your name.')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(inquiry.email)) throw new InquiryError('Add a valid email address.')
+  if (inquiry.message.length < 10) throw new InquiryError('Tell me a bit more about what you need (a sentence or two).')
+
+  return { spam: false, inquiry }
+}
+
+/** Sends the inquiry to the Google Apps Script web app bound to the sheet. */
+export async function forwardInquiry(inquiry: Inquiry, options: { url: string, secret: string }) {
+  const response = await fetch(options.url, {
+    method: 'POST',
+    // Apps Script reads the raw body; text/plain avoids any preflight quirks.
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ secret: options.secret, inquiry }),
+    redirect: 'follow',
+  })
+  const result = await response.json().catch(() => null) as { ok?: boolean, error?: string } | null
+  if (!response.ok || !result?.ok) {
+    throw new Error(`Sheet webhook failed (${response.status})${result?.error ? `: ${result.error}` : ''}`)
+  }
+}

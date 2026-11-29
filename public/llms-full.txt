@@ -63,3 +63,12 @@ That agent work rests on 9 years of production software development (since 2017)
 ## Languages
 - **Filipino:** Native or bilingual proficiency
 - **English:** Working professional proficiency
+
+## Live AI Demos on the Portfolio
+The demos sit in a carousel on the home page (https://chesteragsamosam.github.io/chesteragsamosam/#demos); each link below opens that demo's slide. All demo businesses are fictional; the AI assistants are real and run on a Cloudflare Worker through OpenRouter. System prompts are built server-side only.
+- **AI receptionist that takes reservations** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
+- **Shopping assistant that recommends and tracks orders** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
+- **Sales agent that qualifies leads** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
+- **Help-center copilot that answers from docs** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
+
+Visitors can request a quote for any demo through the site's form; inquiries are stored in Google Sheets via an Apps Script webhook.

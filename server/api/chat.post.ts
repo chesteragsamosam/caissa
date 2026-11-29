@@ -1,5 +1,6 @@
-import { completeChat, parseChatMessages } from '../../shared/chat/complete'
+import { completeChat, parseChatRequest } from '../../shared/chat/complete'
 
+// Local-dev mirror of the Cloudflare Worker's chat route.
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const apiKey = String(config.openRouterApiKey || '')
@@ -11,9 +12,9 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  let messages
+  let chat
   try {
-    messages = parseChatMessages(await readBody(event))
+    chat = parseChatRequest(await readBody(event))
   }
   catch (error) {
     throw createError({
@@ -23,18 +24,17 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    return {
-      reply: await completeChat({
-        apiKey,
-        siteUrl: String(config.public.siteUrl),
-        messages,
-      }),
-    }
+    return await completeChat({
+      apiKey,
+      siteUrl: String(config.public.siteUrl),
+      ...chat,
+    })
   }
   catch (error) {
+    console.error(error)
     throw createError({
       statusCode: 502,
-      statusMessage: error instanceof Error ? error.message : 'Chat request failed.',
+      statusMessage: 'The assistant could not reply right now. Try again in a moment.',
     })
   }
 })
