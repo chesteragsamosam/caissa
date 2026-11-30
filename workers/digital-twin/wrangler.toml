@@ -5,3 +5,9 @@ compatibility_date = "2025-07-15"
 
 [vars]
 SITE_URL = "https://chesteragsamosam.github.io/chesteragsamosam"
+NUXT_PUBLIC_CHAT_API_URL = "https://chester-digital-twin-api.chesteragsamosam.workers.dev/"
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
