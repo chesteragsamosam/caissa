@@ -1,30 +1,34 @@
 <script setup lang="ts">
 import { profile } from '#shared/profile'
 
-defineProps<{ demo?: string, heading?: string }>()
+withDefaults(defineProps<{ demo?: string, eyebrow?: string, heading?: string, lede?: string }>(), {
+  demo: undefined,
+  eyebrow: 'Your move',
+  heading: 'Tell us what is slowing your team down.',
+  lede: 'A few lines is enough. You get back what we would build first, a fixed quote, and a timeline. If we are not the right fit, we will say so.',
+})
 </script>
 
 <template>
-  <section id="quote" class="section on-dark relative isolate overflow-hidden">
-    <SiteAurora particles :density="0.6" class="-z-10" />
-    <div class="section-wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+  <section id="quote" class="on-dark section">
+    <div class="section-wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div>
-        <h2 class="h2">{{ heading || 'Tell me about your business' }}</h2>
-        <p class="lede mt-4">
-          A few lines is enough. I'll reply with what I'd build first, a fixed quote, and a timeline.
-        </p>
-        <ul class="mt-10 space-y-4">
+        <p class="eyebrow">{{ eyebrow }}</p>
+        <h2 class="h2">{{ heading }}</h2>
+        <p class="lede mt-5 !max-w-[27.5rem]">{{ lede }}</p>
+        <ul class="mt-8.5 border-t border-navy-line pt-2.5 font-medium">
           <li>
-            <p class="text-sm text-white/55">Email</p>
-            <a :href="`mailto:${profile.contact.email}`" class="text-lg font-medium text-white hover:text-mango">{{ profile.contact.email }}</a>
+            <a :href="`mailto:${profile.contact.email}`" class="flex items-center gap-3.25 break-all py-3 transition-colors hover:text-sky">
+              <SiteIcon name="mail" :size="20" :weight="2" class="text-sky" />{{ profile.contact.email }}
+            </a>
           </li>
           <li>
-            <p class="text-sm text-white/55">Phone</p>
-            <a :href="profile.contact.phoneHref" class="text-lg font-medium text-white hover:text-mango">{{ profile.contact.phone }}</a>
+            <a :href="profile.contact.phoneHref" class="flex items-center gap-3.25 py-3 transition-colors hover:text-sky">
+              <SiteIcon name="phone" :size="20" :weight="2" class="text-sky" />{{ profile.contact.phone }}
+            </a>
           </li>
-          <li>
-            <p class="text-sm text-white/55">LinkedIn</p>
-            <a :href="profile.contact.linkedin" target="_blank" rel="noopener noreferrer" class="text-lg font-medium text-white hover:text-mango">{{ profile.contact.linkedinLabel }}</a>
+          <li class="flex items-center gap-3.25 py-3">
+            <SiteIcon name="pin" :size="20" :weight="2" class="text-sky" />{{ profile.location }}
           </li>
         </ul>
       </div>

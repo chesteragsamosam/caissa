@@ -1,3 +1,4 @@
+import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
 
 export function useJsonLd() {
@@ -5,6 +6,7 @@ export function useJsonLd() {
   const siteUrl = config.public.siteUrl.replace(/\/+$/, '')
   const personId = `${siteUrl}/#person`
   const websiteId = `${siteUrl}/#website`
+  const businessId = `${siteUrl}/#service`
 
   const personSchema = {
     '@context': 'https://schema.org',
@@ -86,12 +88,13 @@ export function useJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': websiteId,
-    name: `${profile.name} — Portfolio`,
+    name: brand.fullName,
+    alternateName: brand.name,
     url: siteUrl,
-    description: profile.summary,
+    description: brand.description,
     inLanguage: 'en-US',
     publisher: {
-      '@id': personId,
+      '@id': businessId,
     },
     author: {
       '@id': personId,
@@ -101,9 +104,9 @@ export function useJsonLd() {
   const profilePageSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    '@id': `${siteUrl}/#profilepage`,
-    url: siteUrl,
-    name: `${profile.name}: AI-powered websites and assistants`,
+    '@id': `${siteUrl}/about/#profilepage`,
+    url: `${siteUrl}/about/`,
+    name: `About ${brand.name} and ${profile.name}`,
     isPartOf: {
       '@id': websiteId,
     },
@@ -118,10 +121,13 @@ export function useJsonLd() {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${siteUrl}/#service`,
-    'name': `${profile.name}, AI websites and assistants`,
+    '@id': businessId,
+    'name': brand.fullName,
+    'alternateName': brand.name,
+    'slogan': brand.tagline,
+    'logo': `${siteUrl}/logo.png`,
     'url': siteUrl,
-    'description': profile.headline,
+    'description': brand.description,
     'image': `${siteUrl}/og-image.png`,
     'email': profile.contact.email,
     'telephone': profile.contact.phone,
@@ -133,7 +139,7 @@ export function useJsonLd() {
       'addressCountry': 'PH',
     },
     'areaServed': 'Worldwide',
-    'knowsAbout': ['AI chatbots', 'AI receptionists', 'AI shopping assistants', 'Lead qualification', 'Retrieval-augmented generation', 'Workflow automation', 'Website development'],
+    'knowsAbout': ['Custom software', 'Cloud infrastructure', 'AI chatbots', 'AI receptionists', 'AI shopping assistants', 'Lead qualification', 'Retrieval-augmented generation', 'Workflow automation', 'Website development'],
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
       'name': 'Services',
@@ -143,7 +149,7 @@ export function useJsonLd() {
           '@type': 'Service',
           'name': service.title,
           'description': service.outcome,
-          'provider': { '@id': personId },
+          'provider': { '@id': businessId },
         },
       })),
     },

@@ -64,12 +64,12 @@ function onPointerUp(event: PointerEvent) {
 <template>
   <section
     id="demos"
-    class="section on-dark relative isolate overflow-hidden"
+    class="on-dark section overflow-hidden"
     aria-roledescription="carousel"
     aria-label="Live AI demos"
   >
-    <SiteAurora calm class="-z-10" />
     <div class="section-wrap">
+      <p class="eyebrow">Live demos</p>
       <h2 class="h2 max-w-2xl">Try it before you buy it</h2>
       <p class="lede mt-4">
         Four working assistants, each set up for a pretend business. Chat with them like a customer would, in English or Tagalog. Any of them can be rebuilt around your business.
@@ -86,8 +86,8 @@ function onPointerUp(event: PointerEvent) {
             :aria-selected="i === index"
             :aria-controls="`demo-slide-${d.slug}`"
             :tabindex="i === index ? 0 : -1"
-            class="rounded-full px-4 py-2 text-sm font-medium transition-colors"
-            :class="i === index ? 'bg-white text-ink shadow-sm' : 'bg-white/10 text-white/80 ring-1 ring-white/15 backdrop-blur hover:bg-white/15 hover:text-white'"
+            class="min-h-11 rounded-full px-5 text-sm font-semibold transition-colors"
+            :class="i === index ? 'bg-white text-ink' : 'bg-navy-3 text-sky hover:bg-navy-line hover:text-white'"
             @click="go(i)"
             @keydown="onTabKey"
           >
@@ -96,7 +96,7 @@ function onPointerUp(event: PointerEvent) {
         </div>
 
         <div class="flex items-center gap-3">
-          <p class="text-sm tabular-nums text-white/60" aria-hidden="true">{{ index + 1 }} / {{ demos.length }}</p>
+          <p class="text-sm tabular-nums text-haze-dim" aria-hidden="true">{{ index + 1 }} / {{ demos.length }}</p>
           <button type="button" class="carousel-arrow" aria-label="Previous demo" @click="go(index - 1)">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4.5L6.5 9 11 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
@@ -128,17 +128,17 @@ function onPointerUp(event: PointerEvent) {
           >
             <div class="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
               <div>
-                <p class="text-sm text-white/65">{{ d.audienceLabel }}</p>
+                <p class="text-sm text-haze">{{ d.audienceLabel }}</p>
                 <h3 class="h3 mt-1 text-[clamp(1.5rem,2.6vw,2rem)] !text-white">{{ d.title }}</h3>
-                <p class="mt-2 max-w-[60ch] text-white/75">{{ d.summary }}</p>
+                <p class="mt-2 max-w-[60ch] text-haze">{{ d.summary }}</p>
               </div>
               <div class="flex flex-col items-start gap-2 lg:items-end">
-                <a href="#quote" class="btn btn-mango">Get this for my business</a>
-                <p class="text-sm text-white/55">{{ d.brand.name }} is a made-up business. The AI is real.</p>
+                <a href="#quote" class="btn btn-primary">Get this for my business</a>
+                <p class="text-sm text-haze-dim">{{ d.brand.name }} is a made-up business. The AI is real.</p>
               </div>
             </div>
 
-            <div class="on-light mt-6 overflow-hidden rounded-[1.25rem] bg-surface shadow-[0_50px_120px_-40px_rgb(0_0_0_/_70%)] ring-1 ring-white/20">
+            <div class="on-light mt-6 overflow-hidden rounded-[1.25rem] bg-surface">
               <div class="flex items-center gap-3 border-b border-line bg-sunken px-4 py-2.5" aria-hidden="true">
                 <span class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-line-strong" /><span class="h-2.5 w-2.5 rounded-full bg-line-strong" /><span class="h-2.5 w-2.5 rounded-full bg-line-strong" /></span>
                 <span class="mx-auto rounded-md bg-surface px-3 py-1 text-xs text-dim ring-1 ring-line">{{ domainOf(d.brand.name) }}</span>
@@ -153,9 +153,9 @@ function onPointerUp(event: PointerEvent) {
               </div>
             </div>
 
-            <ul class="mt-6 grid gap-x-8 gap-y-2.5 text-white/80 sm:grid-cols-2">
+            <ul class="mt-6 grid gap-x-8 gap-y-2.5 text-haze sm:grid-cols-2">
               <li v-for="f in [...d.features, extras]" :key="f" class="flex gap-3">
-                <svg class="mt-1 shrink-0 text-mango" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg class="mt-1 shrink-0 text-cyan" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
                 <span>{{ f }}</span>
               </li>
             </ul>
@@ -163,7 +163,7 @@ function onPointerUp(event: PointerEvent) {
         </div>
       </div>
 
-      <p class="mt-6 text-sm text-white/50">
+      <p class="mt-6 text-sm text-haze-dim">
         Free AI models power these demos, so replies can take a few seconds. Production builds use faster models.
       </p>
     </div>
@@ -179,17 +179,16 @@ function onPointerUp(event: PointerEvent) {
 .carousel-arrow {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 999px;
   color: #fff;
-  background: rgb(255 255 255 / 8%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 38%);
   transition: background-color 150ms;
 }
 
 .carousel-arrow:hover {
-  background: rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 10%);
 }
 
 @media (prefers-reduced-motion: reduce) {

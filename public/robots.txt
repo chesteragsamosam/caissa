@@ -1,4 +1,4 @@
-# robots.txt for Chester Agsamosam Portfolio
+# robots.txt for CAISSA Information Technology Services
 # https://chesteragsamosam.github.io/chesteragsamosam/
 
 User-agent: *

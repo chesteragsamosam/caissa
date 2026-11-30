@@ -39,10 +39,10 @@ function onKeydown(event: KeyboardEvent) {
         aria-label="Chat with Chester's AI twin"
       >
         <header class="flex items-center gap-3 bg-ink px-4 py-3 text-white">
-          <span class="grid h-9 w-9 place-items-center rounded-full bg-white/10 font-display text-sm font-bold" aria-hidden="true">ca</span>
+          <SiteMark :size="34" reversed />
           <div class="min-w-0 flex-1 leading-tight">
             <p class="font-semibold">Ask Chester's AI twin</p>
-            <p class="text-xs text-white/70">Answers about my work, services, and process</p>
+            <p class="text-xs text-haze">Answers about my work, services, and process</p>
           </div>
           <button
             type="button"
@@ -54,7 +54,7 @@ function onKeydown(event: KeyboardEvent) {
           </button>
         </header>
 
-        <div ref="list" class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-paper px-4 py-4" aria-live="polite">
+        <div ref="list" class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-cloud px-4 py-4" aria-live="polite">
           <template v-for="(message, index) in messages" :key="index">
             <div
               v-if="message.content"
@@ -110,12 +110,12 @@ function onKeydown(event: KeyboardEvent) {
 
       <button
         type="button"
-        class="flex h-12 items-center gap-2.5 rounded-full bg-ink pl-2 pr-5 font-semibold text-white shadow-[var(--shadow-float)] transition-colors hover:bg-[#0b1528]"
+        class="flex h-12 items-center gap-2.5 rounded-full bg-accent pl-2 pr-5 font-semibold text-white shadow-[var(--shadow-float)] transition-colors hover:bg-accent-deep"
         :aria-expanded="open"
         aria-controls="digital-twin-chat"
         @click="open = !open"
       >
-        <span class="grid h-8 w-8 place-items-center rounded-full bg-mango text-ink" aria-hidden="true">
+        <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-accent" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 7.5c0-2.8 2.5-5 5.5-5s5.5 2.2 5.5 5-2.5 5-5.5 5c-.8 0-1.6-.1-2.3-.4L2.5 13l.8-2.6c-.5-.8-.8-1.8-.8-2.9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
         </span>
         {{ open ? 'Close chat' : 'Ask my AI twin' }}

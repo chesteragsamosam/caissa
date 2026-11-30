@@ -1,4 +1,6 @@
-# Chester Agsamosam — AI Agentic Engineer Portfolio
+<img src="public/logo.svg" alt="CAISSA mark" width="96">
+
+# CAISSA Information Technology Services
 
 [![Vue.js](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=flat-square&logo=vue.js&logoColor=white)](https://vuejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -7,7 +9,7 @@
 [![GitHub Pages](https://img.shields.io/badge/Deployment-GitHub_Pages-222222?style=flat-square&logo=github&logoColor=white)](https://chesteragsamosam.github.io/chesteragsamosam/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-> Official portfolio and interactive AI digital twin for **Chester Agsamosam**, an **AI Agentic Engineer** who builds custom AI agents, AI features inside products, and workflow automations, using **tool calling**, **MCP**, **RAG**, and **Cloudflare Workers**. Backed by 9 years of production engineering (since 2017), including a leading Philippine digital wallet at Ascendion and full-stack **TypeScript**, **Vue/Nuxt**, **Svelte**, and **Laravel** work.
+> Official site of **CAISSA** (Chester Agsamosam Intelligent Software System & Automation), with live AI demos and an interactive AI digital twin of its founder, **Chester Agsamosam**, an **AI Agentic Engineer** who builds custom AI agents, AI features inside products, and workflow automations, using **tool calling**, **MCP**, **RAG**, and **Cloudflare Workers**. Backed by 9 years of production engineering (since 2017), including a leading Philippine digital wallet at Ascendion and full-stack **TypeScript**, **Vue/Nuxt**, **Svelte**, and **Laravel** work.
 
 - 🌐 **Live Portfolio:** [https://chesteragsamosam.github.io/chesteragsamosam/](https://chesteragsamosam.github.io/chesteragsamosam/)
 - 📄 **Cover Letter:** [https://chesteragsamosam.github.io/chesteragsamosam/cover-letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter)
@@ -83,11 +85,11 @@ pnpm run preview
 chesteragsamosam/
 ├── app/
 │   ├── assets/css/        # Tailwind CSS and global style definitions
-│   ├── components/site/   # Reusable UI components (Hero, About, Journey, Skills, Chat)
+│   ├── components/site/   # Reusable UI components (Hero, Services, Work, Process, Chat)
 │   ├── composables/       # Vue composables (useJsonLd, physics, state)
 │   ├── data/              # Static profile information and career history
 │   ├── layouts/           # Default layout wrapper
-│   └── pages/             # File-based routes (index.vue, cover-letter.vue)
+│   └── pages/             # File-based routes (index, about, work/[slug], cover-letter)
 ├── public/                # Static assets (og-image.png, robots.txt, sitemap.xml, llms.txt)
 ├── workers/digital-twin/  # Edge worker handling digital twin chat completions
 ├── nuxt.config.ts         # Nuxt framework, fonts, preconnect, and Nitro SSG config

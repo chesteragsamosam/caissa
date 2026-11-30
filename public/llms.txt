@@ -1,6 +1,6 @@
-# Chester Agsamosam — AI-Powered Websites, Chat Assistants & Automation for Businesses
+# CAISSA Information Technology Services
 
-> AI engineer available for client work. Builds AI-powered websites, chat assistants (receptionists, shopping assistants, lead-qualifying sales agents, docs copilots), AI features inside existing products, and workflow automations for local businesses, online stores, startups/SaaS, and agencies (white-label), backed by 9 years of production web engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion.
+> CAISSA is the IT services practice of Chester Agsamosam, an AI engineer available for client work. It builds software, systems, AI and automation: AI-powered websites, chat assistants (receptionists, shopping assistants, lead-qualifying sales agents, docs copilots), AI features inside existing products, and workflow automations for local businesses, online stores, startups/SaaS, and agencies (white-label), backed by 9 years of production web engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion.
 
 ## Positioning
 
@@ -8,6 +8,7 @@ Chester is an AI agentic engineer, not only a frontend developer. His current fo
 
 ## Profile Summary
 
+- **Brand:** CAISSA Information Technology Services (short: CAISSA). Named for Caissa, the goddess of chess; the letters stand for Chester Agsamosam Intelligent Software System & Automation. Chester is the founder.
 - **Name:** Chester Agsamosam
 - **Role:** AI Agentic Engineer
 - **Location:** Lipa City, Batangas, Philippines (works remotely with clients worldwide)
@@ -28,12 +29,12 @@ Chester is an AI agentic engineer, not only a frontend developer. His current fo
 
 ## Services
 
-- **AI-powered websites:** design and build, with a built-in AI assistant, booking and lead forms, hosting and SEO basics.
-- **Chat assistants for your business:** website, Messenger, or WhatsApp; answers from the business's own content; hand-off to a person.
-- **AI agents and automation:** CRM, sheets, and email integrations; bookings and orders; scheduled tasks; approval steps.
-- **AI features inside your product:** docs and data copilots, retrieval (RAG), tool calling and MCP, cost and quality tuning.
+- **Software:** websites and custom business applications, APIs and integrations, handed over with tests and documentation.
+- **Systems:** networks, servers and cloud infrastructure designed, migrated and hardened, with monitoring and backups.
+- **AI:** chat assistants (website, Messenger, WhatsApp), document intelligence, and copilots wired into existing tools.
+- **Automation:** approvals, bookings, reporting, data entry and handoffs that run themselves.
 
-Pricing: every project gets a fixed quote after a short conversation; no public price list. Process: tell him about the business, get a fixed quote, try a working version on your own content, launch and improve.
+Pricing: every project gets a fixed quote after a short conversation; no public price list. Process: analysis (audit), opening (fixed quote and plan), middlegame (build on your own content), endgame (handover with documentation and training).
 
 ## Key Pages
 
@@ -43,6 +44,8 @@ Pricing: every project gets a fixed quote after a short conversation; no public 
 - [Shopping assistant that recommends and tracks orders](https://chesteragsamosam.github.io/chesteragsamosam/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
 - [Sales agent that qualifies leads](https://chesteragsamosam.github.io/chesteragsamosam/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
 - [Help-center copilot that answers from docs](https://chesteragsamosam.github.io/chesteragsamosam/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
+- [About CAISSA](https://chesteragsamosam.github.io/chesteragsamosam/about/): The founder, the name, how the practice operates, and capabilities.
+- [Case study pages](https://chesteragsamosam.github.io/chesteragsamosam/work/ai-receptionist/): One page per demo (also /work/shop-assistant/, /work/lead-agent/, /work/docs-copilot/) with the problem, what was built, and sample conversations.
 - [Cover Letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
 - [Full LLM Context](https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
 

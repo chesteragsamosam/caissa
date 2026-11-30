@@ -1,47 +1,37 @@
 <script setup lang="ts">
-import { profile } from '#shared/profile'
+import { brand } from '#shared/brand'
+
+const assurances = [
+  { icon: 'shield', text: 'Security-first delivery' },
+  { icon: 'clock', text: 'Fixed quote before work starts' },
+  { icon: 'bars', text: 'Outcomes you can measure' },
+] as const
 </script>
 
 <template>
-  <section id="top" class="on-dark relative isolate overflow-hidden pt-28 pb-20 sm:pt-32 lg:pb-28">
-    <SiteAurora particles class="-z-10" />
-
-    <div class="section-wrap grid items-center gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
+  <section id="top" class="on-dark">
+    <div class="section-wrap grid items-center gap-14 pb-15 pt-13 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-26 lg:pt-23 xl:gap-20">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1.5 pr-3.5 text-sm text-white/85 ring-1 ring-white/15 backdrop-blur">
-          <span class="relative grid h-5 w-5 place-items-center rounded-full bg-jade-glow/25" aria-hidden="true">
-            <span class="absolute h-2 w-2 animate-ping rounded-full bg-jade-glow/70 motion-reduce:animate-none" />
-            <span class="h-2 w-2 rounded-full bg-[#3EE0B0]" />
-          </span>
-          Taking new client projects
-        </p>
+        <p class="eyebrow">{{ brand.descriptor }}</p>
+        <h1 class="display">Systems that think three moves ahead.</h1>
+        <p class="lede mt-5 !max-w-[33.75rem] lg:mt-6.5">{{ brand.description }}</p>
 
-        <h1 class="display text-shine mt-6 text-[clamp(2.9rem,6.8vw,5.6rem)]">
-          Websites that answer, book, and sell for you.
-        </h1>
-        <p class="lede mt-6">
-          I'm Chester. {{ profile.headline }}
-        </p>
-
-        <div class="mt-9 flex flex-wrap gap-3">
-          <NuxtLink to="/#demos" class="btn btn-mango !px-6 !py-3.5 text-base">Try the live demos</NuxtLink>
-          <NuxtLink to="/#quote" class="btn btn-ghost-light !px-6 !py-3.5 text-base">Get a free quote</NuxtLink>
+        <div class="mt-7.5 flex flex-col gap-3 sm:flex-row sm:gap-3.5 lg:mt-9.5">
+          <NuxtLink to="/#quote" class="btn btn-primary">Get a free quote</NuxtLink>
+          <NuxtLink to="/#work" class="btn btn-ghost">See our work</NuxtLink>
         </div>
-        <p class="mt-4 text-sm text-white/60">No sign-up. Chat with a real AI assistant in English or Tagalog.</p>
 
-        <dl class="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6">
-          <div v-for="item in profile.snapshot" :key="item.label" class="flex flex-col">
-            <dt class="text-sm leading-snug text-white/60">{{ item.label }}</dt>
-            <dd class="order-first font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">{{ item.value }}</dd>
-          </div>
-        </dl>
+        <ul class="mt-9 flex flex-wrap gap-x-7.5 gap-y-3 lg:mt-11">
+          <li v-for="a in assurances" :key="a.text" class="flex items-center gap-2.5 text-[0.90625rem] font-medium text-haze">
+            <SiteIcon :name="a.icon" :size="19" :weight="2" class="text-sky" />
+            {{ a.text }}
+          </li>
+        </ul>
+
+        <SiteMark :size="74" reversed class="mt-10 lg:hidden" />
       </div>
 
-      <div class="relative">
-        <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(closest-side,rgb(16_163_127_/_45%),transparent)] blur-2xl" aria-hidden="true" />
-        <SiteHeroPreview />
-        <SiteHeroSignals />
-      </div>
+      <SiteHeroBoard class="hidden lg:block" />
     </div>
   </section>
 </template>

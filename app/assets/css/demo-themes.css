@@ -1,6 +1,6 @@
 /*
   Demo brand themes. Each fictional business has its own identity, applied
-  wherever its chat appears (demo page, hero preview, gallery card).
+  wherever its chat appears (demo gallery and case study pages).
 
   Hooks used by the components:
     .dc            root, carries .theme-<name>
@@ -55,7 +55,7 @@
   --k-soy: #2A1A12;
   --k-turmeric: #F2B12E;
   --k-leaf: #2E6B3F;
-  --dc-display: "Caprasimo", "Bricolage Grotesque", serif;
+  --dc-display: "Caprasimo", serif;
   --dc-body: "Instrument Sans", ui-sans-serif, sans-serif;
 }
 
@@ -90,7 +90,7 @@
   background: var(--brand);
   color: #fff;
   border: 2px solid var(--k-soy);
-  font-family: "Caprasimo", "Bricolage Grotesque", serif;
+  font-family: "Caprasimo", serif;
 }
 
 .theme-kawali .dc-body {
@@ -169,7 +169,7 @@
   --brand-tint: #EDE6D6;
   --t-forest: #1F3B2D;
   --t-sand: #EDE6D6;
-  --dc-display: "Barlow Condensed", "Bricolage Grotesque", sans-serif;
+  --dc-display: "Barlow Condensed", sans-serif;
   --dc-body: "Barlow", ui-sans-serif, sans-serif;
 }
 
@@ -192,7 +192,7 @@
   color: var(--t-forest);
   border-radius: 3px;
   transform: rotate(45deg) scale(0.82);
-  font-family: "Barlow Condensed", "Bricolage Grotesque", sans-serif;
+  font-family: "Barlow Condensed", sans-serif;
 }
 
 .theme-trail .dc-avatar > * {
@@ -225,7 +225,7 @@
   color: var(--t-forest);
   border: 1.5px solid var(--t-forest);
   border-radius: 3px;
-  font-family: "Barlow Condensed", "Bricolage Grotesque", sans-serif;
+  font-family: "Barlow Condensed", sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
   text-transform: uppercase;
@@ -500,9 +500,9 @@
 
 /* Literal brand faces per theme, so the font loader picks them up. */
 .theme-kawali.dc, .theme-kawali .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
-.theme-kawali .dc-display { font-family: "Caprasimo", "Bricolage Grotesque", serif; }
+.theme-kawali .dc-display { font-family: "Caprasimo", serif; }
 .theme-trail.dc, .theme-trail .dc { font-family: "Barlow", ui-sans-serif, sans-serif; }
-.theme-trail .dc-display { font-family: "Barlow Condensed", "Bricolage Grotesque", sans-serif; }
+.theme-trail .dc-display { font-family: "Barlow Condensed", sans-serif; }
 .theme-harbor.dc, .theme-harbor .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
 .theme-harbor .dc-display { font-family: "Cormorant Garamond", Georgia, serif; }
 .theme-ledger.dc, .theme-ledger .dc { font-family: "Geist", ui-sans-serif, sans-serif; }

@@ -23,12 +23,13 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#F5F7F6' },
+        { name: 'theme-color', content: '#0B1F44' },
         { name: 'color-scheme', content: 'light' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'author', content: 'Chester Agsamosam' },
         { name: 'creator', content: 'Chester Agsamosam' },
-        { name: 'publisher', content: 'Chester Agsamosam' },
+        { name: 'application-name', content: 'CAISSA' },
+        { name: 'publisher', content: 'CAISSA Information Technology Services' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
@@ -46,9 +47,9 @@ export default defineNuxtConfig({
       styles: ['normal'],
     },
     families: [
-      { name: 'Bricolage Grotesque', provider: 'google', weights: [500, 600, 700, 800] },
-      { name: 'Instrument Sans', provider: 'google', weights: [400, 500, 600] },
+      { name: 'Outfit', provider: 'google', weights: [400, 500, 600, 700, 800] },
       // Demo brand faces (fictional businesses), see app/assets/css/demo-themes.css
+      { name: 'Instrument Sans', provider: 'google', weights: [400, 500, 600] },
       { name: 'Caprasimo', provider: 'google', weights: [400] },
       { name: 'Barlow Condensed', provider: 'google', weights: [600, 700] },
       { name: 'Barlow', provider: 'google', weights: [400, 500, 600] },
@@ -63,7 +64,7 @@ export default defineNuxtConfig({
     preset: 'github-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/cover-letter'],
+      routes: ['/', '/about', '/cover-letter'],
     },
   },
   runtimeConfig: {

@@ -45,7 +45,7 @@ function restart() {
       <div class="min-w-0 flex-1 leading-tight">
         <p class="dc-display truncate">{{ demo.brand.name }}</p>
         <p class="flex items-center gap-1.5 text-xs opacity-80">
-          <span class="h-1.5 w-1.5 rounded-full bg-mango" aria-hidden="true" />
+          <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
           Live AI demo
         </p>
       </div>

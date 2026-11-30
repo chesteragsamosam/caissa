@@ -1,50 +1,53 @@
 @import "tailwindcss";
 
 /*
-  Light business theme.
-  Paper  #F5F7F6  page background (cool, not cream)
-  Ink    #13213C  text and dark surfaces
-  Slate  #566175  secondary text
-  Line   #D9DFE2  borders
-  Jade   #0B7A63  the one action color
-  Mango  #FFC94D  highlight, used sparingly (the hero's live moment)
+  CAISSA brand theme (Board Core).
+  Trust Blue   #1662F0  actions, eyebrows, the mark's ring
+  Signal Cyan  #12B8E8  circuit traces and the mark's board
+  Sky          #9BE6FF  accents on navy
+  Navy Ink     #0B1F44  text and dark surfaces
+  Cloud        #EEF4FF  tinted sections, pills
 */
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-paper: #F5F7F6;
+  --color-paper: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-sunken: #EBEFEE;
-  --color-ink: #13213C;
-  --color-mute: #566175;
-  --color-dim: #7D8696;
-  --color-line: #D9DFE2;
-  --color-line-strong: #BCC5CA;
-  --color-accent: #0B7A63;
-  --color-accent-deep: #08604E;
-  --color-accent-soft: #E3F1EC;
+  --color-cloud: #EEF4FF;
+  --color-sunken: #EEF4FF;
+  --color-ink: #0B1F44;
+  --color-mute: #4A5A78;
+  --color-dim: #5E6E8E;
+  --color-line: #E3ECFB;
+  --color-line-strong: #C3D3EE;
+  --color-accent: #1662F0;
+  --color-accent-deep: #0A4FD1;
+  --color-accent-soft: #EEF4FF;
   --color-accent-ink: #FFFFFF;
-  --color-mango: #FFC94D;
-  --color-night: #0E1A33;
-  --color-jade-glow: #10A37F;
-  --color-rose: #F25C9A;
-  --color-sky: #3BA7FF;
+  --color-cyan: #12B8E8;
+  --color-sky: #9BE6FF;
+  --color-navy: #0B1F44;
+  --color-navy-2: #112A55;
+  --color-navy-3: #17336A;
+  --color-navy-line: #1D3B6E;
+  --color-haze: #B9CCEC;
+  --color-haze-dim: #8FA6CC;
   --color-danger: #B3261E;
 
   --radius-bubble: 1.125rem;
-  --radius-panel: 0.875rem;
+  --radius-panel: 1.25rem;
 
-  --shadow-lift: 0 1px 2px rgb(19 33 60 / 6%), 0 12px 32px -12px rgb(19 33 60 / 18%);
-  --shadow-float: 0 2px 6px rgb(19 33 60 / 6%), 0 30px 60px -24px rgb(19 33 60 / 30%);
+  --shadow-float: 0 10px 28px rgb(11 31 68 / 30%);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     color-scheme: light;
-    scroll-padding-top: 5rem;
+    /* The sticky header's height, so anchored sections start right under it. */
+    @apply scroll-pt-16 lg:scroll-pt-19.5;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -63,13 +66,9 @@
   }
 
   body {
-    @apply font-sans text-ink antialiased;
-    background:
-      radial-gradient(40% 35% at 100% 30%, rgb(59 167 255 / 9%), transparent 70%) fixed,
-      radial-gradient(40% 35% at 0% 75%, rgb(16 163 127 / 9%), transparent 70%) fixed,
-      var(--color-paper);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.03125rem;
+    line-height: 1.65;
   }
 
   a, button, summary, select, .cursor-pointer {
@@ -82,8 +81,16 @@
     border-radius: 4px;
   }
 
+  .on-dark :focus-visible {
+    outline-color: var(--color-sky);
+  }
+
+  .on-dark .on-light :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
   ::selection {
-    background: var(--color-mango);
+    background: var(--color-sky);
     color: var(--color-ink);
   }
 }
@@ -94,7 +101,7 @@
     left: -999px;
     top: 0.75rem;
     z-index: 60;
-    background: var(--color-ink);
+    background: var(--color-accent);
     color: #fff;
     padding: 0.5rem 1rem;
     border-radius: 999px;
@@ -105,41 +112,84 @@
     left: 1rem;
   }
 
+  /* 1200px of content, 24px gutters on phones. */
   .section-wrap {
-    @apply relative mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+    @apply relative mx-auto w-full max-w-[78rem] px-6;
   }
 
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-14 lg:py-26;
   }
 
-  /* Headings: one display family, tight but readable. */
+  .section-s {
+    @apply py-10 lg:py-18;
+  }
+
+  .eyebrow {
+    @apply mb-4.5 text-xs font-bold uppercase text-accent;
+    letter-spacing: 0.2em;
+  }
+
   .display {
-    @apply font-display font-bold text-ink;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
-    font-variation-settings: "wdth" 92;
+    @apply font-display text-[clamp(2.3125rem,4.6vw,4.125rem)] font-extrabold text-ink;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
 
   .h2 {
-    @apply font-display text-[clamp(2rem,4.2vw,3.25rem)] font-bold text-ink;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    @apply font-display text-[clamp(1.6875rem,3.1vw,2.6875rem)] font-bold text-ink;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+    text-wrap: balance;
   }
 
   .h3 {
-    @apply font-display text-xl font-semibold text-ink;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
+    @apply font-display text-[1.1875rem] font-bold text-ink lg:text-[1.3125rem];
+    line-height: 1.3;
   }
 
   .lede {
-    @apply max-w-[60ch] text-lg text-mute sm:text-xl;
-    line-height: 1.55;
+    @apply max-w-[40rem] text-[1.03125rem] text-mute lg:text-[1.1875rem];
+    line-height: 1.62;
+  }
+
+  .step {
+    @apply text-[0.8125rem] font-bold uppercase text-accent;
+    letter-spacing: 0.14em;
+  }
+
+  /* Small uppercase column headings: footer, capabilities, fact rows. */
+  .col-head {
+    @apply mb-3.5 text-xs font-bold uppercase text-dim;
+    letter-spacing: 0.17em;
+  }
+
+  .stat {
+    @apply font-display text-[2.375rem] font-extrabold leading-none lg:text-[3.125rem];
+    letter-spacing: -0.02em;
+  }
+
+  .statement {
+    @apply text-[1.3125rem] font-semibold text-ink lg:text-[1.6875rem];
+    letter-spacing: -0.005em;
+    line-height: 1.42;
+  }
+
+  .card {
+    @apply rounded-[1.0625rem] border border-line bg-surface p-6 lg:rounded-[1.25rem] lg:p-7.5;
+  }
+
+  .icon-tile {
+    @apply grid h-11.5 w-11.5 shrink-0 place-items-center rounded-[0.8125rem] bg-cloud text-accent;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.9375rem] font-semibold transition-colors;
+    @apply inline-flex min-h-12.5 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold transition-colors lg:min-h-13;
+  }
+
+  .btn-s {
+    @apply min-h-11 px-5.5 text-[0.9375rem] lg:min-h-11;
   }
 
   .btn-primary {
@@ -147,28 +197,20 @@
   }
 
   .btn-ink {
-    @apply bg-ink text-white hover:bg-[#0b1528];
+    @apply bg-ink text-white hover:bg-navy-3;
   }
 
-  .btn-mango {
-    @apply bg-mango text-ink hover:bg-[#FFD875];
-    box-shadow: 0 10px 30px -8px rgb(255 201 77 / 55%), inset 0 -2px 0 rgb(0 0 0 / 12%);
-  }
-
-  .btn-ghost-light {
-    @apply border border-white/30 bg-white/5 text-white backdrop-blur hover:border-white/70 hover:bg-white/10;
+  .btn-ghost {
+    @apply text-white hover:bg-white/10;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 38%);
   }
 
   .btn-quiet {
-    @apply border border-line-strong bg-surface text-ink hover:border-ink;
+    @apply bg-cloud text-ink hover:bg-[#DCE8FF];
   }
 
   .link {
     @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent;
-  }
-
-  .nav-link {
-    @apply text-[0.9375rem] font-medium text-mute transition-colors hover:text-ink;
   }
 
   .field {
@@ -179,12 +221,12 @@
     @apply mb-1.5 block text-sm font-semibold text-ink;
   }
 
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-sm text-mute;
+  .pill {
+    @apply inline-flex h-7 items-center rounded-full bg-cloud px-3.25 text-[0.78125rem] font-semibold text-ink;
   }
 }
 
-/* Chat bubbles, shared by the hero preview, demos, and the twin. */
+/* Chat bubbles, shared by the demos and the twin. */
 .bubble {
   max-width: 88%;
   padding: 0.625rem 0.875rem;
@@ -240,8 +282,9 @@
   35% { opacity: 1; transform: translateY(-3px); }
 }
 
-/* ---------- Dark "night" sections ---------- */
+/* ---------- Navy sections ---------- */
 .on-dark {
+  background-color: var(--color-navy);
   color: #fff;
 }
 
@@ -251,56 +294,20 @@
   color: #fff;
 }
 
+.on-dark .eyebrow {
+  color: var(--color-sky);
+}
+
 .on-dark .lede {
-  color: rgb(255 255 255 / 74%);
+  color: var(--color-haze);
 }
 
-.on-dark .link {
-  @apply text-mango decoration-mango/40 hover:decoration-mango;
+.on-dark .col-head {
+  color: var(--color-haze-dim);
 }
 
-/* A light card placed inside a dark section gets its ink back. */
+/* A light card placed inside a navy section gets its ink back. */
 .on-dark .on-light,
 .on-dark .on-light .h3 {
   color: var(--color-ink);
-}
-
-/* ---------- Light washes, so no section is flat paper ---------- */
-.wash-a {
-  background:
-    radial-gradient(50% 60% at 0% 0%, rgb(16 163 127 / 13%), transparent 70%),
-    radial-gradient(40% 50% at 100% 100%, rgb(255 201 77 / 20%), transparent 70%),
-    var(--color-paper);
-}
-
-.wash-b {
-  background:
-    radial-gradient(45% 55% at 100% 0%, rgb(59 167 255 / 13%), transparent 70%),
-    radial-gradient(40% 55% at 0% 100%, rgb(242 92 154 / 10%), transparent 70%),
-    var(--color-paper);
-}
-
-.dot-grid {
-  position: relative;
-}
-
-.dot-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgb(19 33 60 / 13%) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
-}
-
-.dot-grid > * {
-  position: relative;
-}
-
-.text-shine {
-  background: linear-gradient(100deg, #fff 0%, #fff 40%, #FFE3A0 60%, #9BF0D6 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }

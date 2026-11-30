@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
 
 const config = useRuntimeConfig()
@@ -37,7 +38,7 @@ useSeoMeta({
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt: `Cover Letter from ${profile.name}`,
-  ogSiteName: `${profile.name} Portfolio`,
+  ogSiteName: brand.fullName,
   ogLocale: 'en_US',
   // Twitter Card
   twitterCard: 'summary_large_image',
@@ -59,12 +60,12 @@ useHead({
 </script>
 
 <template>
-  <main id="main" class="relative pt-16">
-    <div class="section-wrap py-16 sm:py-24">
-      <p class="text-mute">Cover letter</p>
-      <div class="mt-3 flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
+  <main id="main" class="relative">
+    <div class="section-wrap section">
+      <p class="eyebrow">Cover letter</p>
+      <div class="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 class="display text-5xl sm:text-7xl">A note to hiring teams</h1>
+          <h1 class="display">A note to hiring teams</h1>
           <p class="mt-4 max-w-xl text-mute">
             {{ profile.title }} · {{ profile.location }}
           </p>
@@ -105,13 +106,13 @@ useHead({
         </aside>
 
         <div class="max-w-2xl lg:col-span-8">
-          <p class="font-display text-3xl font-semibold text-ink">{{ profile.coverLetter.greeting }}</p>
+          <p class="h2">{{ profile.coverLetter.greeting }}</p>
           <div class="mt-8 space-y-6 text-base leading-relaxed text-mute sm:text-lg">
             <p v-for="(para, i) in profile.coverLetter.paragraphs" :key="i">
               {{ para }}
             </p>
           </div>
-          <p class="mt-10 font-display text-2xl font-semibold">{{ profile.coverLetter.closing }}</p>
+          <p class="h3 mt-10">{{ profile.coverLetter.closing }}</p>
           <p class="mt-3 font-sans text-lg font-semibold tracking-tight">{{ profile.name }}</p>
           <p class="mt-1 text-sm text-dim">
             {{ profile.role }}

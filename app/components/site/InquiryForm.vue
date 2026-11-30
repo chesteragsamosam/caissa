@@ -64,13 +64,13 @@ async function submit() {
 </script>
 
 <template>
-  <div class="on-light rounded-[1.5rem] bg-surface p-6 shadow-[0_40px_100px_-30px_rgb(0_0_0_/_65%)] ring-1 ring-white/20 sm:p-8">
+  <div class="on-light relative rounded-[1.25rem] bg-surface p-6 sm:p-9">
     <div v-if="state === 'sent'" role="status" class="py-8 text-center">
       <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent-soft text-accent" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 11.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </span>
       <h3 class="h3 mt-4 text-2xl">Message sent</h3>
-      <p class="mx-auto mt-2 max-w-sm text-mute">Thanks, {{ form.name.split(' ')[0] }}. I'll read it and reply to {{ sentTo }} with next steps.</p>
+      <p class="mx-auto mt-2 max-w-sm text-mute">Thanks, {{ form.name.split(' ')[0] }}. Chester will read it and reply to {{ sentTo }} with next steps.</p>
     </div>
 
     <form v-else class="grid gap-5 sm:grid-cols-2" @submit.prevent="submit">
@@ -131,8 +131,8 @@ async function submit() {
       </div>
 
       <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm text-dim">Free quote, no obligation. Your details go only to me.</p>
-        <button type="submit" class="btn btn-primary" :disabled="state === 'sending'">
+        <p class="text-sm text-dim">Free quote, no obligation. Your details go straight to Chester.</p>
+        <button type="submit" class="btn btn-primary w-full shrink-0 sm:w-auto" :disabled="state === 'sending'">
           {{ state === 'sending' ? 'Sending…' : 'Send my request' }}
         </button>
       </div>

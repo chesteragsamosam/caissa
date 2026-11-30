@@ -95,7 +95,7 @@ export function parseInquiry(input: unknown): ParsedInquiry {
 
   if (!inquiry.name) throw new InquiryError('Add your name.')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(inquiry.email)) throw new InquiryError('Add a valid email address.')
-  if (inquiry.message.length < 10) throw new InquiryError('Tell me a bit more about what you need (a sentence or two).')
+  if (inquiry.message.length < 10) throw new InquiryError('Tell us a bit more about what you need (a sentence or two).')
 
   return { spam: false, inquiry }
 }

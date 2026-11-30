@@ -1,18 +1,17 @@
 <script setup lang="ts">
+import { brand } from '#shared/brand'
 import { demos } from '#shared/demos'
 import { profile } from '#shared/profile'
-
-definePageMeta({ heroTone: 'dark' })
 
 const config = useRuntimeConfig()
 const siteUrl = config.public.siteUrl.replace(/\/+$/, '')
 const canonicalUrl = `${siteUrl}/`
 const ogImageUrl = `${siteUrl}/og-image.png`
 
-const pageTitle = `${profile.name}: AI-Powered Websites, Chatbots & Automation for Businesses`
-const pageDescription = 'AI websites and chat assistants that answer customers, book tables, and qualify leads. Try four live AI demos on this page, then get a free quote.'
+const pageTitle = `${brand.fullName}: Software, Systems, AI & Automation`
+const pageDescription = 'CAISSA builds software, systems, AI assistants and automation for growing businesses. Try four live AI demos on this page, then get a free quote.'
 
-const { personSchema, websiteSchema, profilePageSchema, serviceSchema } = useJsonLd()
+const { personSchema, websiteSchema, serviceSchema } = useJsonLd()
 
 // The live demos sit in the home page carousel; each has a deep link that
 // opens its slide.
@@ -34,7 +33,7 @@ const demosSchema = {
       'description': d.summary,
       'serviceType': 'AI chat assistant',
       'audience': { '@type': 'BusinessAudience', 'name': d.audienceLabel },
-      'provider': { '@id': `${siteUrl}/#person` },
+      'provider': { '@id': `${siteUrl}/#service` },
     },
   })),
 }
@@ -54,7 +53,7 @@ useSeoMeta({
   description: pageDescription,
   author: profile.name,
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-  ogTitle: `${profile.name}: AI websites and assistants for your business`,
+  ogTitle: `${brand.name}: ${brand.tagline}`,
   ogDescription: pageDescription,
   ogType: 'website',
   ogUrl: canonicalUrl,
@@ -62,14 +61,14 @@ useSeoMeta({
   ogImageSecureUrl: ogImageUrl,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: `${profile.name}: AI websites and assistants`,
-  ogSiteName: profile.name,
+  ogImageAlt: `${brand.fullName}: ${brand.tagline}`,
+  ogSiteName: brand.fullName,
   ogLocale: 'en_US',
   twitterCard: 'summary_large_image',
-  twitterTitle: `${profile.name}: AI websites and assistants for your business`,
+  twitterTitle: `${brand.name}: ${brand.tagline}`,
   twitterDescription: pageDescription,
   twitterImage: ogImageUrl,
-  twitterImageAlt: `${profile.name}: AI websites and assistants`,
+  twitterImageAlt: `${brand.fullName}: ${brand.tagline}`,
 })
 
 useHead({
@@ -79,13 +78,13 @@ useHead({
   meta: [
     {
       name: 'keywords',
-      content: 'AI website, AI chatbot for business, live AI chatbot demo, AI receptionist, restaurant reservation chatbot, ecommerce AI shopping assistant, real estate lead qualification chatbot, AI docs copilot, Tagalog AI chatbot, white-label AI chatbot for agencies, AI automation Philippines, Chester Agsamosam',
+      content: 'CAISSA, CAISSA Information Technology Services, IT services Philippines, custom software, cloud infrastructure, AI website, AI chatbot for business, live AI chatbot demo, AI receptionist, restaurant reservation chatbot, ecommerce AI shopping assistant, real estate lead qualification chatbot, AI docs copilot, Tagalog AI chatbot, white-label AI chatbot for agencies, AI automation Philippines, Chester Agsamosam',
     },
   ],
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify([personSchema, websiteSchema, profilePageSchema, serviceSchema, demosSchema, faqSchema]),
+      innerHTML: JSON.stringify([serviceSchema, personSchema, websiteSchema, demosSchema, faqSchema]),
     },
   ],
 })
@@ -94,11 +93,13 @@ useHead({
 <template>
   <main id="main">
     <SiteHero />
-    <SiteAudiences />
-    <SiteDemoGallery />
+    <SiteToolbelt />
     <SiteServices />
+    <SiteWork />
+    <SiteDemoGallery />
     <SiteProcess />
-    <SiteProof />
+    <SiteStats />
+    <SiteStatement />
     <SiteFaq />
     <SiteContact />
   </main>

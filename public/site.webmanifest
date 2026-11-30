@@ -1,15 +1,20 @@
 {
-  "name": "Chester Agsamosam Portfolio",
-  "short_name": "Chester Agsamosam",
-  "description": "Chester Agsamosam, AI Agentic Engineer: custom AI agents, AI product features, and workflow automation",
+  "name": "CAISSA Information Technology Services",
+  "short_name": "CAISSA",
+  "description": "Software, systems, AI and automation for growing businesses, by Chester Agsamosam",
   "start_url": "/chesteragsamosam/",
   "display": "standalone",
-  "background_color": "#050810",
-  "theme_color": "#050810",
+  "background_color": "#0B1F44",
+  "theme_color": "#0B1F44",
   "icons": [
     {
       "src": "apple-touch-icon.png",
       "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
       "type": "image/png"
     },
     {

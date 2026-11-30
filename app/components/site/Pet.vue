@@ -196,7 +196,7 @@ onUnmounted(() => {
     <!-- Primary Pet (Blue) -->
     <PetInstance
       ref="primaryPet"
-      color="#0B7A63"
+      color="#1662F0"
       :targetX="mouseX"
       :targetY="mouseY"
       :phrases="primaryPhrases"
@@ -207,11 +207,11 @@ onUnmounted(() => {
       :auto-speech="!isPitching"
     />
 
-    <!-- Girl Pet (Pink) -->
+    <!-- Girl Pet (Cyan) -->
     <PetInstance
       ref="girlPet"
       v-if="primaryPet"
-      color="#D9467A"
+      color="#12B8E8"
       :targetX="primaryPetX"
       :targetY="primaryPetY"
       :phrases="girlPhrases"

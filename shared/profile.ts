@@ -15,8 +15,9 @@ export const profile = {
   skinColor: 'Brown',
   ethnicity: 'Filipino',
   snapshot: [
-    { label: 'Shipping production web apps', value: '9 years' },
+    { label: 'In production engineering', value: '9 years' },
     { label: 'On a major Philippine e-wallet', value: '5 years' },
+    { label: 'Live AI demos to try here', value: '4' },
     { label: 'Remote clients, any time zone', value: 'Worldwide' },
   ],
   headline:
@@ -71,7 +72,7 @@ export const profile = {
       title: 'Agencies',
       who: 'Web, marketing, and real estate agencies',
       pain: 'Clients ask for AI, and you don\'t have an engineer to build it.',
-      build: 'White-label AI assistants and sales agents you can resell under your brand. I stay behind the scenes.',
+      build: 'White-label AI assistants and sales agents you can resell under your brand. We stay behind the scenes.',
       demo: 'lead-agent',
       demoLink: 'Try the real estate demo',
     },
@@ -79,7 +80,7 @@ export const profile = {
   faq: [
     {
       q: 'How much does it cost?',
-      a: 'It depends on what the assistant needs to do and which tools it connects to, so every project gets a fixed quote after a short call. Send me a few lines about your business with the form and I\'ll reply with a quote and a suggested first version.',
+      a: 'It depends on what the assistant needs to do and which tools it connects to, so every project gets a fixed quote after a short call. Send a few lines about your business with the form and we\'ll reply with a quote and a suggested first version.',
     },
     {
       q: 'How long does it take?',
@@ -87,11 +88,11 @@ export const profile = {
     },
     {
       q: 'Can it work with my existing website?',
-      a: 'Yes. The assistant can be added to most websites (WordPress, Shopify, Wix, custom sites) with a small snippet. If you need a new website, I can build that too.',
+      a: 'Yes. The assistant can be added to most websites (WordPress, Shopify, Wix, custom sites) with a small snippet. If you need a new website, we can build that too.',
     },
     {
       q: 'What if the AI gets something wrong?',
-      a: 'Assistants answer only from your content, follow rules you approve, and hand off to a person when they\'re unsure. Before launch, I test them against the real questions your customers ask, and you get logs of every conversation.',
+      a: 'Assistants answer only from your content, follow rules you approve, and hand off to a person when they\'re unsure. Before launch, we test them against the real questions your customers ask, and you get logs of every conversation.',
     },
     {
       q: 'Can it talk to my customers in Tagalog?',
@@ -99,15 +100,15 @@ export const profile = {
     },
     {
       q: 'Do I own it?',
-      a: 'Yes. You own the code and your data. I can host and maintain it for you, or hand it over with documentation so your team runs it.',
+      a: 'Yes. You own the code and your data. We can host and maintain it for you, or hand it over with documentation so your team runs it.',
     },
     {
       q: 'Can my agency resell your work?',
-      a: 'Yes. I build white-label for agencies: your brand on the product, your relationship with the client, and me as your engineer behind the scenes.',
+      a: 'Yes. We build white-label for agencies: your brand on the product, your relationship with the client, and CAISSA behind the scenes.',
     },
     {
       q: 'Which AI models do you use?',
-      a: 'Whichever fits your budget and the job: models from OpenAI, Anthropic, Google, or open-source models. I pick for quality and running cost, and can switch later without rebuilding.',
+      a: 'Whichever fits your budget and the job: models from OpenAI, Anthropic, Google, or open-source models. We pick for quality and running cost, and can switch later without rebuilding.',
     },
   ],
   about: [
@@ -117,31 +118,35 @@ export const profile = {
   ],
   services: [
     {
-      title: 'AI-powered websites',
-      outcome: 'A fast, modern website with an assistant built in, so visitors get answers and take action instead of leaving.',
-      deliverables: ['Design and build', 'Built-in AI assistant', 'Booking and lead forms', 'Hosting and SEO basics'],
+      title: 'Software',
+      icon: 'code',
+      outcome: 'Websites and custom business applications, built to be handed over: readable code, tests, and documentation included.',
+      deliverables: ['Websites', 'Web apps', 'APIs', 'Integrations'],
     },
     {
-      title: 'Chat assistants for your business',
-      outcome: 'An assistant that knows your products, prices, and policies, and talks like your best staff member.',
-      deliverables: ['Website, Messenger, or WhatsApp', 'Answers from your content', 'Hand-off to a person', 'Conversation logs'],
+      title: 'Systems',
+      icon: 'server',
+      outcome: 'Networks, servers and cloud infrastructure designed, migrated and hardened. Monitoring and backups from day one.',
+      deliverables: ['Cloud', 'Networks', 'Backup'],
     },
     {
-      title: 'AI agents and automation',
-      outcome: 'The repetitive work (follow-ups, data entry, order updates, reports) done by agents connected to your tools.',
-      deliverables: ['CRM, sheets, and email', 'Bookings and orders', 'Scheduled tasks', 'Approval steps'],
+      title: 'AI',
+      icon: 'nodes',
+      outcome: 'Chat assistants, document intelligence and decision support wired into the tools your team already uses.',
+      deliverables: ['Assistants', 'Extraction', 'Search'],
     },
     {
-      title: 'AI features inside your product',
-      outcome: 'For software teams: copilots, search over your docs, and AI features that ship and stay reliable.',
-      deliverables: ['Docs and data copilots', 'Retrieval (RAG)', 'Tool calling and MCP', 'Cost and quality tuning'],
+      title: 'Automation',
+      icon: 'cycle',
+      outcome: 'The repetitive work removed: approvals, bookings, reporting, data entry and handoffs that run themselves.',
+      deliverables: ['Workflows', 'Reporting', 'RPA'],
     },
   ],
   process: [
-    { step: 'Tell me about your business', detail: 'Send the form or book a short call. We find the one job where AI pays for itself first.' },
-    { step: 'Get a fixed quote', detail: 'You get a clear scope, price, and timeline in writing. No surprises.' },
-    { step: 'Try it on your content', detail: 'Within days you test a working version that uses your real menu, catalog, or docs.' },
-    { step: 'Launch and improve', detail: 'I test it, put it live, and keep an eye on it. Your team gets docs and support.' },
+    { phase: 'Analysis', step: 'We map the board', detail: 'An audit of your systems, data and workflows before a line of code is written. You get the findings whether or not you hire us.' },
+    { phase: 'Opening', step: 'We plan the first moves', detail: 'Architecture, a fixed quote and a sequenced plan with fixed checkpoints, so you know what lands when.' },
+    { phase: 'Middlegame', step: 'We build and adapt', detail: 'Working software every sprint, tested on your own content and reviewed with you. Priorities can change; the delivery rhythm does not.' },
+    { phase: 'Endgame', step: 'We hand over clean', detail: 'Documentation, training and credentials transferred. Ongoing support is an option, never a dependency.' },
   ],
   contact: {
     email: 'chesteragsamosam@gmail.com',
@@ -172,7 +177,7 @@ export const profile = {
   },
   chat: {
     intro:
-      "Hi, I'm Chester's AI twin. I build AI-powered websites, chat assistants, and automations for businesses. Tell me what your business does and I'll suggest what AI could take off your plate.",
+      "Hi, I'm Chester's AI twin. Through CAISSA I build software, AI assistants, and automations for businesses. Tell me what your business does and I'll suggest what AI could take off your plate.",
     starters: [
       { label: 'I run a restaurant', prompt: 'I run a restaurant. What could AI do for me?' },
       { label: 'I sell online', prompt: 'I have an online store. How could an AI assistant help me sell more?' },
