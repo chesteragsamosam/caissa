@@ -13,7 +13,16 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:3000',
   'http://127.0.0.1:3000',
   'https://chesteragsamosam.github.io',
+  'https://chesteragsamosam.chesteragsamosam.workers.dev',
+  'https://chesteragsamosam.vercel.app',
 ])
+
+// Vercel branch and preview URLs: <project>-<hash or git-branch>-<team>.vercel.app
+const VERCEL_PREVIEW_ORIGIN = /^https:\/\/chesteragsamosam-[a-z0-9-]+-chesteragsamosam\.vercel\.app$/
+
+function isAllowedOrigin(origin: string) {
+  return ALLOWED_ORIGINS.has(origin) || VERCEL_PREVIEW_ORIGIN.test(origin)
+}
 
 type Limit = { windowMs: number, max: number, hits: Map<string, number[]> }
 
@@ -26,7 +35,7 @@ function corsHeaders(origin: string) {
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin',
   })
-  if (ALLOWED_ORIGINS.has(origin)) {
+  if (isAllowedOrigin(origin)) {
     headers.set('Access-Control-Allow-Origin', origin)
   }
   return headers
@@ -123,7 +132,7 @@ export default {
       return json({ statusMessage: 'Method not allowed.' }, 405, cors)
     }
 
-    if (!ALLOWED_ORIGINS.has(origin)) {
+    if (!isAllowedOrigin(origin)) {
       return json({ statusMessage: 'Origin not allowed.' }, 403, cors)
     }
 
