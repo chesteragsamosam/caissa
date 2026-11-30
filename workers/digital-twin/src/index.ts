@@ -20,8 +20,13 @@ const ALLOWED_ORIGINS = new Set([
 // Vercel branch and preview URLs: <project>-<hash or git-branch>-<team>.vercel.app
 const VERCEL_PREVIEW_ORIGIN = /^https:\/\/chesteragsamosam-[a-z0-9-]+-chesteragsamosam\.vercel\.app$/
 
+// Cloudflare previews of the site: <version or branch>-chesteragsamosam.<account>.workers.dev
+const CLOUDFLARE_PREVIEW_ORIGIN = /^https:\/\/[a-z0-9-]+-chesteragsamosam\.chesteragsamosam\.workers\.dev$/
+
 function isAllowedOrigin(origin: string) {
-  return ALLOWED_ORIGINS.has(origin) || VERCEL_PREVIEW_ORIGIN.test(origin)
+  return ALLOWED_ORIGINS.has(origin)
+    || VERCEL_PREVIEW_ORIGIN.test(origin)
+    || CLOUDFLARE_PREVIEW_ORIGIN.test(origin)
 }
 
 type Limit = { windowMs: number, max: number, hits: Map<string, number[]> }
