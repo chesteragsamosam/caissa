@@ -8,10 +8,10 @@ import { profile } from '#shared/profile'
       <div class="mb-7 grid gap-6 lg:mb-13 lg:grid-cols-2 lg:items-end lg:gap-15">
         <div>
           <p class="eyebrow">What we do</p>
-          <h2 class="h2">Four disciplines, <br class="hidden lg:block">one accountable team.</h2>
+          <h2 class="h2">All your IT in one place.</h2>
         </div>
         <p class="max-w-[35rem] text-mute">
-          The letters of CAISSA are the work: <strong class="text-ink">I</strong>ntelligent <strong class="text-ink">S</strong>oftware, <strong class="text-ink">S</strong>ystems and <strong class="text-ink">A</strong>utomation. You get one point of contact across all of it, not four vendors pointing at each other.
+          Take one service or combine them. You deal with the same person throughout.
         </p>
       </div>
 

@@ -115,7 +115,6 @@ useHead({
         </div>
         <div class="space-y-5 text-[1.0625rem] text-mute lg:pt-8">
           <p>{{ demo.problem }}</p>
-          <p>{{ audience.build }}</p>
         </div>
       </div>
     </section>
@@ -123,7 +122,7 @@ useHead({
     <section class="section bg-cloud">
       <div class="section-wrap">
         <p class="eyebrow">What we built</p>
-        <h2 class="h2 mb-8 lg:mb-11">Four jobs, one assistant.</h2>
+        <h2 class="h2 mb-8 lg:mb-11">What the assistant does.</h2>
         <ul class="grid gap-4 sm:grid-cols-2 lg:gap-6">
           <li v-for="(f, i) in demo.features" :key="f" class="card">
             <span class="icon-tile"><SiteIcon :name="icons[i % icons.length]!" /></span>
@@ -150,7 +149,7 @@ useHead({
                 </div>
               </div>
             </div>
-            <figcaption class="mt-3 text-sm text-dim">{{ c.label }}. Scripted example; the live demo answers for real.</figcaption>
+            <figcaption class="mt-3 text-sm text-dim">{{ c.label }} (scripted example)</figcaption>
           </figure>
         </div>
       </div>
@@ -187,8 +186,7 @@ useHead({
 
     <section class="section bg-cloud">
       <div class="section-wrap">
-        <p class="eyebrow">More work</p>
-        <h2 class="h2 mb-8 lg:mb-11">Other problems we solve.</h2>
+        <h2 class="h2 mb-8 lg:mb-11">Other demos.</h2>
         <div class="grid gap-4 md:grid-cols-3 lg:gap-6">
           <SiteWorkCard v-for="o in others" :key="o.demo.slug" :demo="o.demo" :pattern="o.pattern" compact />
         </div>

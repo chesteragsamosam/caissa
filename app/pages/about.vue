@@ -9,7 +9,7 @@ const pageUrl = `${siteUrl}/about/`
 const ogImageUrl = `${siteUrl}/og-image.png`
 
 const pageTitle = `About ${brand.name}: the name, how we work, and the founder`
-const pageDescription = `${brand.fullName} is run by ${profile.name}, a software engineer from Lipa City, Philippines with nine years of production work. You deal with the person doing the work.`
+const pageDescription = `${brand.fullName} is run by ${profile.name}, a software engineer from Lipa City, Philippines with nine years of production work.`
 
 const { personSchema, profilePageSchema, getBreadcrumbSchema } = useJsonLd()
 
@@ -64,10 +64,10 @@ useHead({
             <span class="sr-only">About </span>
             <SiteBrandLockup />
             <span class="sr-only">: </span>
-            <span class="h2 mt-8 block lg:mt-10">A small practice that plays the long game.</span>
+            <span class="h2 mt-8 block lg:mt-10">A small IT practice from Lipa City, Philippines.</span>
           </h1>
           <p class="lede mt-6 !max-w-[41.25rem]">
-            Software, systems, AI and automation under one name. No agency layers and no handoffs: the person you talk to builds your system, tests it, and keeps it running.
+            You talk to the person who builds, tests and supports your system.
           </p>
         </div>
       </div>
@@ -77,8 +77,8 @@ useHead({
       <div class="section-wrap">
         <div class="mb-9 lg:mb-11.5 lg:text-center">
           <p class="eyebrow">The name</p>
-          <h2 class="h2">Caissa, and what it stands for.</h2>
-          <p class="mt-4.5 max-w-[38.75rem] text-mute lg:mx-auto">The goddess of chess gave us the word. The letters gave us the job description.</p>
+          <h2 class="h2">What CAISSA stands for.</h2>
+          <p class="mt-4.5 max-w-[38.75rem] text-mute lg:mx-auto">Caissa is the goddess of chess. Each letter has its own meaning too.</p>
         </div>
         <ul class="grid max-w-[22rem] grid-cols-3 gap-5.5 sm:flex sm:max-w-none sm:flex-wrap lg:justify-center" :aria-label="brand.meaning">
           <li v-for="(l, i) in brand.letters" :key="i" class="text-center">
@@ -92,10 +92,10 @@ useHead({
     <section class="section">
       <div class="section-wrap">
         <div class="mb-9 lg:mb-11.5 lg:text-center">
-          <p class="eyebrow">How we operate</p>
-          <h2 class="h2">Four things we will not trade away.</h2>
+          <p class="eyebrow">How we work</p>
+          <h2 class="h2">What you can expect.</h2>
         </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:gap-6">
+        <div class="grid gap-4 md:grid-cols-3 lg:gap-6">
           <article v-for="p in brand.principles" :key="p.title" class="card">
             <span class="icon-tile"><SiteIcon :name="p.icon" /></span>
             <h3 class="h3 mt-5">{{ p.title }}</h3>
@@ -134,16 +134,13 @@ useHead({
         <div>
           <p class="eyebrow">Founder</p>
           <h2 class="h2">{{ profile.name }}</h2>
-          <p class="mt-4 text-[1.0625rem] font-medium text-mute">{{ brand.founderTitle }}</p>
+          <p class="mt-4 text-[1.0625rem] font-medium text-mute">{{ profile.title }}</p>
           <div class="mt-5 max-w-[62ch] space-y-5 text-[1.0625rem] text-mute">
             <p>
-              A software engineer from Lipa City in the Philippines. Nine years of building production websites and apps, including five on one of the most used digital wallets in the country, where reliability isn't optional.
+              Chester has spent nine years building production websites and apps, including five on one of the most used digital wallets in the Philippines.
             </p>
             <p>
-              Today that experience goes into AI that does real work: assistants that read your data, call your tools, stay inside the limits you set, and hand off to a person when they should.
-            </p>
-            <p>
-              Outside the work: chess, which is where the name came from. Caissa is the goddess of the game, made famous by a 1763 poem and adopted by players ever since as the patron of good moves.
+              The current focus is AI agents: assistants that read business data, use other tools within set limits, and pass the conversation to a person when needed. Outside work, Chester plays chess.
             </p>
           </div>
 
@@ -154,18 +151,13 @@ useHead({
             </li>
           </ul>
 
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#quote" class="btn btn-ink">Get a free quote</a>
+          <div class="mt-8">
             <a :href="profile.contact.linkedin" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">LinkedIn</a>
           </div>
         </div>
       </div>
     </section>
 
-    <SiteContact
-      eyebrow="Contact"
-      heading="Start with the problem, not the solution."
-      lede="Tell us what is breaking or what is taking too long. We will tell you whether it is worth building something."
-    />
+    <SiteContact />
   </main>
 </template>

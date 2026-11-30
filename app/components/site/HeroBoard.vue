@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { profile } from '#shared/profile'
-
 // The hero artwork: a chessboard with two circuit traces running past the
 // CAISSA node. A signal travels along each trace.
 const cells = Array.from({ length: 6 }, (_, r) => Array.from({ length: 11 }, (_, c) => ({
@@ -16,19 +14,13 @@ const labels = [
   { text: 'Automation', x: 318, w: 120 },
 ]
 
-const facts = [
-  { x: 40, value: profile.snapshot[0].value, label: 'IN PRODUCTION' },
-  { x: 170, value: 'EN · FIL', label: 'LANGUAGES' },
-  { x: 320, value: 'Documented', label: 'HANDOVER' },
-]
-
 const upper = 'M40 128H250L290 176H480'
 const lower = 'M40 300H190L232 252H480'
 </script>
 
 <template>
-  <svg viewBox="0 18 520 394" class="h-auto w-full" font-family="Outfit, sans-serif" aria-hidden="true">
-    <rect x="0" y="18" width="520" height="394" rx="22" fill="#112A55" />
+  <svg viewBox="0 18 520 352" class="h-auto w-full" font-family="Outfit, sans-serif" aria-hidden="true">
+    <rect x="0" y="18" width="520" height="352" rx="22" fill="#112A55" />
     <g opacity=".55">
       <rect v-for="c in cells" :key="`${c.x}-${c.y}`" :x="c.x" :y="c.y" width="40" height="40" :fill="c.fill" />
     </g>
@@ -55,11 +47,6 @@ const lower = 'M40 300H190L232 252H480'
         <text :x="l.x + l.w / 2" y="71">{{ l.text }}</text>
       </template>
     </g>
-
-    <template v-for="f in facts" :key="f.label">
-      <text :x="f.x" y="366" font-size="19" font-weight="800" fill="#FFFFFF">{{ f.value }}</text>
-      <text :x="f.x" y="386" font-size="11.5" font-weight="600" fill="#8FA6CC">{{ f.label }}</text>
-    </template>
   </svg>
 </template>
 

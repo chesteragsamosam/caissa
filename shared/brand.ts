@@ -9,7 +9,7 @@ export const brand = {
   origin: 'Named for Caissa, the goddess of chess.',
   tagline: 'Systems that think three moves ahead.',
   description:
-    'CAISSA builds the software, infrastructure and automation that let growing businesses move faster, with security and uptime treated as the default, not an upgrade.',
+    'We build the software, AI and automation that take manual work off your team.',
   founderTitle: 'Founder · AI Agentic Engineer',
   letters: [
     { letter: 'C', word: 'Chester' },
@@ -20,10 +20,9 @@ export const brand = {
     { letter: 'A', word: 'Automation' },
   ],
   principles: [
-    { icon: 'shield', title: 'Audit before build', detail: 'If the honest answer is “you do not need this”, that is the answer you get.' },
-    { icon: 'people', title: 'One accountable name', detail: 'You deal with the person doing the work, not an account manager relaying messages.' },
-    { icon: 'bars', title: 'Handover is the deliverable', detail: 'Documentation, runbooks and credentials transferred. A retainer should be a choice, not a lock-in.' },
-    { icon: 'clock', title: 'Small and sequenced', detail: 'Fixed checkpoints every two weeks. You can stop after any of them and still have something that works.' },
+    { icon: 'shield', title: 'Audit before build', detail: 'We look at what you have first. If you do not need something new, we say so.' },
+    { icon: 'clock', title: 'Two-week checkpoints', detail: 'Work is split into small steps. You can stop after any of them and keep what is built.' },
+    { icon: 'bars', title: 'Full handover', detail: 'Documentation, runbooks and credentials are transferred to you. A support retainer is optional.' },
   ],
   capabilities: [
     { group: 'Software', items: ['Websites and web applications', 'APIs and integrations', 'Legacy migration', 'Mobile / offline-first'] },

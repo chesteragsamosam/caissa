@@ -131,7 +131,7 @@ async function submit() {
       </div>
 
       <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm text-dim">Free quote, no obligation. Your details go straight to Chester.</p>
+        <p class="text-sm text-dim">No obligation. Your details go straight to Chester.</p>
         <button type="submit" class="btn btn-primary w-full shrink-0 sm:w-auto" :disabled="state === 'sending'">
           {{ state === 'sending' ? 'Sending…' : 'Send my request' }}
         </button>

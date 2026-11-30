@@ -6,8 +6,8 @@ import { profile } from '#shared/profile'
   <section id="faq" class="section">
     <div class="section-wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-15">
       <div>
-        <p class="eyebrow">Questions</p>
-        <h2 class="h2">What owners ask <br class="hidden lg:block">before the first move.</h2>
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2">Common questions.</h2>
       </div>
 
       <div class="divide-y divide-line border-y border-line">

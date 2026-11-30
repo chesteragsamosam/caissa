@@ -7,9 +7,9 @@ import { profile } from '#shared/profile'
     <div class="section-wrap">
       <div class="mb-10 lg:mb-14 lg:text-center">
         <p class="eyebrow">How we work</p>
-        <h2 class="h2">Borrowed from the game <br class="hidden lg:block">we are named after.</h2>
+        <h2 class="h2">From audit to handover.</h2>
         <p class="mt-5 max-w-[38.75rem] text-mute lg:mx-auto">
-          Caissa is the goddess of chess. Her game has three phases, and so does every project we take on, plus the analysis that should come before any of them.
+          Four phases, named after the stages of a chess game.
         </p>
       </div>
 

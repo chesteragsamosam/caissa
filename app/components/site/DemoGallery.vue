@@ -2,20 +2,23 @@
 import { demos, isDemoSlug } from '#shared/demos'
 
 // The live demos, one per slide, right on the home page. Every slide stays
-// mounted so a conversation survives switching away and back; slides that
-// are off screen are inert so focus and screen readers skip them.
+// mounted so a conversation survives switching away and back; slides other
+// than the current one are inert so focus and screen readers skip them. The
+// neighbours peek in at the edges to show there is more to swipe to.
 const route = useRoute()
 const index = ref(0)
 const active = computed(() => demos[index.value]!)
-
-const extras = 'Replies in English, Filipino, or Taglish, matching how the customer writes'
+const prev = computed(() => demos[index.value - 1])
+const next = computed(() => demos[index.value + 1])
+// Where the current slide sits in the spare width: 0 left, 0.5 middle, 1 right.
+const at = computed(() => !prev.value ? 0 : !next.value ? 1 : 0.5)
 
 function domainOf(name: string) {
   return `${name.toLowerCase().replace(/[^a-z]+/g, '')}.example`
 }
 
-function go(next: number, focusTab = false) {
-  index.value = (next + demos.length) % demos.length
+function go(to: number, focusTab = false) {
+  index.value = (to + demos.length) % demos.length
   if (focusTab) nextTick(() => document.getElementById(`demo-tab-${active.value.slug}`)?.focus())
 }
 
@@ -37,45 +40,82 @@ function selectFromQuery() {
 onMounted(selectFromQuery)
 watch(() => route.query.demo, selectFromQuery)
 
-// Touch swipe between slides. The track only claims horizontal gestures
-// (touch-action: pan-y), so scrolling the page or a chat still works.
+// Touch swipe: the track follows the finger, then settles on a slide. The
+// track only claims horizontal gestures (touch-action: pan-y), so scrolling
+// the page or a chat still works.
+const track = ref<HTMLElement | null>(null)
+const viewport = ref<HTMLElement | null>(null)
+const drag = ref(0)
+const dragging = ref(false)
 let startX = 0
 let startY = 0
 let tracking = false
 
 function onPointerDown(event: PointerEvent) {
-  if (event.pointerType !== 'touch') return
-  const target = event.target as HTMLElement
-  if (target.closest('textarea, input')) return
+  if (event.pointerType !== 'touch' || !event.isPrimary) return
+  if ((event.target as HTMLElement).closest('textarea, input, pre, table')) return
   tracking = true
   startX = event.clientX
   startY = event.clientY
 }
 
-function onPointerUp(event: PointerEvent) {
-  if (!tracking) return
-  tracking = false
+function onPointerMove(event: PointerEvent) {
+  if (!tracking || !event.isPrimary) return
   const dx = event.clientX - startX
   const dy = event.clientY - startY
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index.value + (dx < 0 ? 1 : -1))
+  if (!dragging.value) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return
+    dragging.value = true
+    track.value?.setPointerCapture(event.pointerId)
+  }
+  const atEnd = dx > 0 ? !prev.value : !next.value
+  drag.value = atEnd ? dx * 0.25 : dx
 }
+
+function endDrag(event: PointerEvent) {
+  if (!tracking || !event.isPrimary) return
+  const moved = drag.value
+  tracking = false
+  dragging.value = false
+  drag.value = 0
+  if (event.type === 'pointercancel') return
+  if (moved < -50 && next.value) go(index.value + 1)
+  else if (moved > 50 && prev.value) go(index.value - 1)
+}
+
+// One sideways nudge when the demos first come into view.
+onMounted(() => {
+  const el = viewport.value
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry?.isIntersecting) return
+    io.disconnect()
+    if (!next.value || dragging.value) return
+    el.animate(
+      ['none', 'translateX(-3.5rem)', 'none', 'translateX(-1.75rem)', 'none'].map(transform => ({ transform, easing: 'ease-in-out' })),
+      { duration: 1700, delay: 350 },
+    )
+  }, { threshold: 0.35 })
+  io.observe(el)
+  onBeforeUnmount(() => io.disconnect())
+})
 </script>
 
 <template>
   <section
     id="demos"
-    class="on-dark section overflow-hidden"
+    class="on-dark section overflow-clip"
     aria-roledescription="carousel"
     aria-label="Live AI demos"
   >
     <div class="section-wrap">
       <p class="eyebrow">Live demos</p>
-      <h2 class="h2 max-w-2xl">Try it before you buy it</h2>
+      <h2 class="h2 max-w-2xl">Chat as if you were the customer.</h2>
       <p class="lede mt-4">
-        Four working assistants, each set up for a pretend business. Chat with them like a customer would, in English or Tagalog. Any of them can be rebuilt around your business.
+        The businesses are made up; the replies are real. English, Filipino and Taglish all work.
       </p>
 
-      <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
+      <div class="mt-10">
         <div role="tablist" aria-label="Choose a demo" class="flex flex-wrap gap-1.5">
           <button
             v-for="(d, i) in demos"
@@ -94,25 +134,28 @@ function onPointerUp(event: PointerEvent) {
             {{ d.shortTitle }}
           </button>
         </div>
-
-        <div class="flex items-center gap-3">
-          <p class="text-sm tabular-nums text-haze-dim" aria-hidden="true">{{ index + 1 }} / {{ demos.length }}</p>
-          <button type="button" class="carousel-arrow" aria-label="Previous demo" @click="go(index - 1)">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4.5L6.5 9 11 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
-          <button type="button" class="carousel-arrow" aria-label="Next demo" @click="go(index + 1)">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4.5L11.5 9 7 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
-        </div>
       </div>
 
-      <div class="mt-6 overflow-hidden">
+      <div class="mt-7 flex flex-col items-start gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <h3 class="h3 text-[clamp(1.5rem,2.6vw,2rem)] !text-white">{{ active.title }}</h3>
+        <a href="#quote" class="btn btn-primary shrink-0">Get this for my business</a>
+      </div>
+
+      <p class="swipe-hint mt-6 items-center justify-center gap-3 text-[0.9375rem] font-semibold text-sky" aria-hidden="true">
+        <svg class="swipe-left" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4.5L6.5 9 11 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Swipe to switch demos
+        <svg class="swipe-right" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4.5L11.5 9 7 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </p>
+
+      <div ref="viewport" class="carousel relative mt-4 lg:mt-6" :style="{ '--i': index, '--at': at, '--drag': `${drag}px` }">
         <div
+          ref="track"
           class="carousel-track flex"
-          :style="{ transform: `translateX(-${index * 100}%)` }"
+          :class="{ dragging }"
           @pointerdown="onPointerDown"
-          @pointerup="onPointerUp"
-          @pointercancel="tracking = false"
+          @pointermove="onPointerMove"
+          @pointerup="endDrag"
+          @pointercancel="endDrag"
         >
           <article
             v-for="(d, i) in demos"
@@ -122,23 +165,11 @@ function onPointerUp(event: PointerEvent) {
             aria-roledescription="slide"
             :aria-labelledby="`demo-tab-${d.slug}`"
             :aria-hidden="i !== index || undefined"
-            :inert="i !== index || undefined"
-            class="w-full shrink-0 transition-opacity duration-500"
-            :class="i === index ? 'opacity-100' : 'opacity-0'"
+            class="carousel-slide shrink-0"
+            :class="i === index ? 'opacity-100' : 'cursor-pointer opacity-45'"
+            @click="i !== index && go(i)"
           >
-            <div class="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-              <div>
-                <p class="text-sm text-haze">{{ d.audienceLabel }}</p>
-                <h3 class="h3 mt-1 text-[clamp(1.5rem,2.6vw,2rem)] !text-white">{{ d.title }}</h3>
-                <p class="mt-2 max-w-[60ch] text-haze">{{ d.summary }}</p>
-              </div>
-              <div class="flex flex-col items-start gap-2 lg:items-end">
-                <a href="#quote" class="btn btn-primary">Get this for my business</a>
-                <p class="text-sm text-haze-dim">{{ d.brand.name }} is a made-up business. The AI is real.</p>
-              </div>
-            </div>
-
-            <div class="on-light mt-6 overflow-hidden rounded-[1.25rem] bg-surface">
+            <div :inert="i !== index || undefined" class="on-light overflow-hidden rounded-[1.25rem] bg-surface">
               <div class="flex items-center gap-3 border-b border-line bg-sunken px-4 py-2.5" aria-hidden="true">
                 <span class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-line-strong" /><span class="h-2.5 w-2.5 rounded-full bg-line-strong" /><span class="h-2.5 w-2.5 rounded-full bg-line-strong" /></span>
                 <span class="mx-auto rounded-md bg-surface px-3 py-1 text-xs text-dim ring-1 ring-line">{{ domainOf(d.brand.name) }}</span>
@@ -152,49 +183,153 @@ function onPointerUp(event: PointerEvent) {
                 </div>
               </div>
             </div>
-
-            <ul class="mt-6 grid gap-x-8 gap-y-2.5 text-haze sm:grid-cols-2">
-              <li v-for="f in [...d.features, extras]" :key="f" class="flex gap-3">
-                <svg class="mt-1 shrink-0 text-cyan" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                <span>{{ f }}</span>
-              </li>
-            </ul>
           </article>
         </div>
+
+        <button v-if="prev" type="button" class="side-arrow side-prev" :aria-label="`Previous demo: ${prev.shortTitle}`" @click="go(index - 1)">
+          <svg width="24" height="24" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4.5L6.5 9 11 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button v-if="next" type="button" class="side-arrow side-next" :aria-label="`Next demo: ${next.shortTitle}`" @click="go(index + 1)">
+          <svg width="24" height="24" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4.5L11.5 9 7 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
       </div>
 
+      <div class="mt-5 flex justify-center gap-2.5" aria-hidden="true">
+        <span v-for="(d, i) in demos" :key="d.slug" class="h-2.5 rounded-full transition-all duration-300" :class="i === index ? 'w-7 bg-cyan' : 'w-2.5 bg-navy-line'" />
+      </div>
+
+      <div class="mt-4 flex justify-between gap-2.5 lg:hidden">
+        <button v-if="prev" type="button" class="step-btn" :aria-label="`Previous demo: ${prev.shortTitle}`" @click="go(index - 1)">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4.5L6.5 9 11 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          {{ prev.shortTitle }}
+        </button>
+        <button v-if="next" type="button" class="step-btn ml-auto" :aria-label="`Next demo: ${next.shortTitle}`" @click="go(index + 1)">
+          {{ next.shortTitle }}
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4.5L11.5 9 7 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+
+      <ul class="mt-7 grid gap-x-8 gap-y-2.5 text-haze sm:grid-cols-2">
+        <li v-for="f in active.features" :key="f" class="flex gap-3">
+          <svg class="mt-1 shrink-0 text-cyan" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>{{ f }}</span>
+        </li>
+      </ul>
+
       <p class="mt-6 text-sm text-haze-dim">
-        Free AI models power these demos, so replies can take a few seconds. Production builds use faster models.
+        These demos run on free AI models, so replies can take a few seconds.
       </p>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* --peek is the width left over for the neighbouring slides. */
+.carousel {
+  --peek: 1.25rem;
+  --gap: 0.625rem;
+  --shift: var(--at);
+}
+
 .carousel-track {
-  touch-action: pan-y;
+  gap: var(--gap);
+  touch-action: pan-y pinch-zoom;
+  transform: translateX(calc(var(--i) * -1 * (100% - var(--peek) + var(--gap)) + var(--shift) * var(--peek) + var(--drag)));
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.carousel-arrow {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  color: #fff;
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 38%);
-  transition: background-color 150ms;
+/* Scrollers inside a slide would otherwise take the sideways gesture back. */
+.carousel-track :deep(*) {
+  touch-action: pan-y pinch-zoom;
 }
 
-.carousel-arrow:hover {
-  background: rgb(255 255 255 / 10%);
+.carousel-track :deep(:is(pre, table, textarea)) {
+  touch-action: auto;
+}
+
+.carousel-track.dragging {
+  transition: none;
+  user-select: none;
+}
+
+.carousel-slide {
+  width: calc(100% - var(--peek));
+  transition: opacity 400ms;
+}
+
+.side-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-top: -1.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-accent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+  transition: background-color 150ms, color 150ms;
+}
+
+.side-arrow:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Just outside the current slide, over the peeking neighbour. */
+.side-prev { left: calc(var(--peek) / 2 - 4.25rem); }
+.side-next { right: calc(var(--peek) / 2 - 4.25rem); }
+
+.step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.swipe-hint { display: none; }
+
+@media (pointer: coarse) {
+  .swipe-hint { display: flex; }
+}
+
+.swipe-left { animation: hint-left 1.5s ease-in-out infinite; }
+.swipe-right { animation: hint-right 1.5s ease-in-out infinite; }
+
+@keyframes hint-left { 50% { transform: translateX(-6px); } }
+@keyframes hint-right { 50% { transform: translateX(6px); } }
+
+@media (width >= 64rem) {
+  .carousel {
+    --peek: 6rem;
+    --gap: 1.5rem;
+    --shift: 0.5;
+  }
+
+  .side-arrow { display: grid; }
+}
+
+/* Wide screens have enough page margin for the neighbours. */
+@media (width >= 87.5rem) {
+  .carousel { --peek: 0rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .carousel-track,
-  .carousel-track > * {
+  .carousel-slide {
     transition: none;
+  }
+
+  .swipe-left,
+  .swipe-right {
+    animation: none;
   }
 }
 </style>

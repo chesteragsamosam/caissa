@@ -17,7 +17,6 @@ export const profile = {
   snapshot: [
     { label: 'In production engineering', value: '9 years' },
     { label: 'On a major Philippine e-wallet', value: '5 years' },
-    { label: 'Live AI demos to try here', value: '4' },
     { label: 'Remote clients, any time zone', value: 'Worldwide' },
   ],
   headline:
@@ -72,7 +71,7 @@ export const profile = {
       title: 'Agencies',
       who: 'Web, marketing, and real estate agencies',
       pain: 'Clients ask for AI, and you don\'t have an engineer to build it.',
-      build: 'White-label AI assistants and sales agents you can resell under your brand. We stay behind the scenes.',
+      build: 'White-label AI assistants and sales agents you can resell under your brand.',
       demo: 'lead-agent',
       demoLink: 'Try the real estate demo',
     },
@@ -80,11 +79,11 @@ export const profile = {
   faq: [
     {
       q: 'How much does it cost?',
-      a: 'It depends on what the assistant needs to do and which tools it connects to, so every project gets a fixed quote after a short call. Send a few lines about your business with the form and we\'ll reply with a quote and a suggested first version.',
+      a: 'It depends on what it needs to do and which tools it connects to. After a short call you get a fixed quote.',
     },
     {
       q: 'How long does it take?',
-      a: 'A first working version on your own content usually takes days, not months. A simple FAQ and booking assistant is the fastest; assistants that connect to your store, CRM, or booking system take longer. You\'ll get a timeline with the quote.',
+      a: 'A first working version on your own content usually takes days. A simple FAQ and booking assistant is the fastest; assistants that connect to your store, CRM, or booking system take longer.',
     },
     {
       q: 'Can it work with my existing website?',
@@ -104,7 +103,7 @@ export const profile = {
     },
     {
       q: 'Can my agency resell your work?',
-      a: 'Yes. We build white-label for agencies: your brand on the product, your relationship with the client, and CAISSA behind the scenes.',
+      a: 'Yes. We build white-label: your brand goes on the product and you keep the client relationship.',
     },
     {
       q: 'Which AI models do you use?',
@@ -120,33 +119,33 @@ export const profile = {
     {
       title: 'Software',
       icon: 'code',
-      outcome: 'Websites and custom business applications, built to be handed over: readable code, tests, and documentation included.',
+      outcome: 'Built around how your business runs, with tests and documentation included.',
       deliverables: ['Websites', 'Web apps', 'APIs', 'Integrations'],
     },
     {
       title: 'Systems',
       icon: 'server',
-      outcome: 'Networks, servers and cloud infrastructure designed, migrated and hardened. Monitoring and backups from day one.',
-      deliverables: ['Cloud', 'Networks', 'Backup'],
+      outcome: 'Infrastructure set up, migrated and secured, with monitoring from day one.',
+      deliverables: ['Cloud', 'Networks', 'Servers', 'Backup'],
     },
     {
       title: 'AI',
       icon: 'nodes',
-      outcome: 'Chat assistants, document intelligence and decision support wired into the tools your team already uses.',
-      deliverables: ['Assistants', 'Extraction', 'Search'],
+      outcome: 'Answers for customers and staff, drawn from your own content and tools.',
+      deliverables: ['Chat assistants', 'Document extraction', 'Search'],
     },
     {
       title: 'Automation',
       icon: 'cycle',
-      outcome: 'The repetitive work removed: approvals, bookings, reporting, data entry and handoffs that run themselves.',
+      outcome: 'Approvals, bookings and data entry that run without anyone chasing them.',
       deliverables: ['Workflows', 'Reporting', 'RPA'],
     },
   ],
   process: [
-    { phase: 'Analysis', step: 'We map the board', detail: 'An audit of your systems, data and workflows before a line of code is written. You get the findings whether or not you hire us.' },
-    { phase: 'Opening', step: 'We plan the first moves', detail: 'Architecture, a fixed quote and a sequenced plan with fixed checkpoints, so you know what lands when.' },
-    { phase: 'Middlegame', step: 'We build and adapt', detail: 'Working software every sprint, tested on your own content and reviewed with you. Priorities can change; the delivery rhythm does not.' },
-    { phase: 'Endgame', step: 'We hand over clean', detail: 'Documentation, training and credentials transferred. Ongoing support is an option, never a dependency.' },
+    { phase: 'Analysis', step: 'Audit', detail: 'We review your systems, data and workflows. The findings are yours even if you stop here.' },
+    { phase: 'Opening', step: 'Plan', detail: 'You get an architecture, a price and a schedule of checkpoints to approve.' },
+    { phase: 'Middlegame', step: 'Build', detail: 'Working software every sprint, reviewed with you. Priorities can change along the way.' },
+    { phase: 'Endgame', step: 'Handover', detail: 'We transfer the documentation and credentials, and train your team. Support afterwards is optional.' },
   ],
   contact: {
     email: 'chesteragsamosam@gmail.com',

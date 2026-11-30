@@ -18,7 +18,6 @@ const company = [
       <div class="grid gap-10 border-t border-navy-line pb-12 pt-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:pt-14">
         <div>
           <NuxtLink to="/" class="inline-flex" :aria-label="`${brand.fullName}, home`"><SiteLogo reversed descriptor :size="42" /></NuxtLink>
-          <p class="mt-5 max-w-[18.75rem] text-[0.90625rem] text-haze">{{ brand.meaning }}. {{ brand.origin }}</p>
         </div>
 
         <div>
@@ -46,7 +45,7 @@ const company = [
       </div>
 
       <div class="flex flex-col gap-3 border-t border-navy-line pt-7 text-[0.84375rem] text-haze-dim lg:pr-48">
-        <p>© {{ year }} {{ brand.fullName }}. Demo businesses on this site are fictional.</p>
+        <p>© {{ year }} {{ brand.fullName }}</p>
         <p class="flex flex-wrap gap-x-4 gap-y-1">
           <span>Hiring Chester for a full-time role?</span>
           <a :href="profile.resume.file" :download="profile.resume.name" class="transition-colors hover:text-white">Resume (PDF)</a>

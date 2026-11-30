@@ -2,9 +2,9 @@
 import { brand } from '#shared/brand'
 
 const assurances = [
-  { icon: 'shield', text: 'Security-first delivery' },
   { icon: 'clock', text: 'Fixed quote before work starts' },
-  { icon: 'bars', text: 'Outcomes you can measure' },
+  { icon: 'shield', text: 'You own the code and data' },
+  { icon: 'cycle', text: 'Support after launch' },
 ] as const
 </script>
 
