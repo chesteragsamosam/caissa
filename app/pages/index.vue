@@ -99,8 +99,8 @@ useHead({
     <SiteDemoGallery />
     <SiteProcess />
     <SiteStats />
-    <SiteStatement />
     <SiteFaq />
+    <SiteStatement />
     <SiteContact />
   </main>
 </template>

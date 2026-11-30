@@ -8,7 +8,7 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
 const pageUrl = `${siteUrl}/about/`
 const ogImageUrl = `${siteUrl}/og-image.png`
 
-const pageTitle = `About ${brand.name}: the founder, the name, and how we work`
+const pageTitle = `About ${brand.name}: the name, how we work, and the founder`
 const pageDescription = `${brand.fullName} is run by ${profile.name}, a software engineer from Lipa City, Philippines with nine years of production work. You deal with the person doing the work.`
 
 const { personSchema, profilePageSchema, getBreadcrumbSchema } = useJsonLd()
@@ -56,53 +56,19 @@ useHead({
 
 <template>
   <main id="main">
-    <section class="on-dark">
+    <section class="on-dark relative isolate overflow-hidden">
+      <SiteParticles />
       <div class="section-wrap pb-14 pt-13 lg:pb-18 lg:pt-20">
-        <p class="eyebrow">About</p>
-        <h1 class="display max-w-[55rem]">A small practice that <br class="hidden lg:block">plays the long game.</h1>
-        <p class="lede mt-6 !max-w-[41.25rem]">
-          {{ brand.name }} is {{ profile.name }}. No agency layers and no handoffs: the person you talk to builds your system, tests it, and keeps it running.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-wrap grid items-start gap-9 lg:grid-cols-[26.25rem_1fr] lg:gap-18">
-        <img
-          :src="portrait"
-          :alt="profile.photo.alt"
-          width="840"
-          height="940"
-          decoding="async"
-          class="aspect-[420/470] w-full max-w-[26.25rem] rounded-[1.375rem] bg-cloud object-cover object-[50%_30%]"
-        >
-        <div>
-          <p class="eyebrow">Founder</p>
-          <h2 class="h2">{{ profile.name }}</h2>
-          <p class="mt-4 text-[1.0625rem] font-medium text-mute">{{ brand.founderTitle }}</p>
-          <div class="mt-5 max-w-[62ch] space-y-5 text-[1.0625rem] text-mute">
-            <p>
-              A software engineer from Lipa City in the Philippines. Nine years of building production websites and apps, including five on one of the most used digital wallets in the country, where reliability isn't optional.
-            </p>
-            <p>
-              Today that experience goes into AI that does real work: assistants that read your data, call your tools, stay inside the limits you set, and hand off to a person when they should.
-            </p>
-            <p>
-              Outside the work: chess, which is where the name came from. Caissa is the goddess of the game, made famous by a 1763 poem and adopted by players ever since as the patron of good moves.
-            </p>
-          </div>
-
-          <ul class="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-3">
-            <li v-for="company in profile.companies" :key="company.id" class="border-t border-line pt-4">
-              <p class="font-bold">{{ company.company }}</p>
-              <p class="text-sm text-dim">{{ company.roles[0]?.title }}, {{ company.roles[0]?.dates.replace('—', 'to') }}</p>
-            </li>
-          </ul>
-
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#quote" class="btn btn-ink">Get a free quote</a>
-            <a :href="profile.contact.linkedin" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">LinkedIn</a>
-          </div>
+        <div data-quiet class="w-fit">
+          <h1>
+            <span class="sr-only">About </span>
+            <SiteBrandLockup />
+            <span class="sr-only">: </span>
+            <span class="h2 mt-8 block lg:mt-10">A small practice that plays the long game.</span>
+          </h1>
+          <p class="lede mt-6 !max-w-[41.25rem]">
+            Software, systems, AI and automation under one name. No agency layers and no handoffs: the person you talk to builds your system, tests it, and keeps it running.
+          </p>
         </div>
       </div>
     </section>
@@ -149,6 +115,48 @@ useHead({
             <ul>
               <li v-for="item in c.items" :key="item" class="py-1.5 text-mute">{{ item }}</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-wrap grid items-start gap-9 lg:grid-cols-[26.25rem_1fr] lg:gap-18">
+        <img
+          :src="portrait"
+          :alt="profile.photo.alt"
+          width="840"
+          height="940"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[420/470] w-full max-w-[26.25rem] rounded-[1.375rem] bg-cloud object-cover object-[50%_30%]"
+        >
+        <div>
+          <p class="eyebrow">Founder</p>
+          <h2 class="h2">{{ profile.name }}</h2>
+          <p class="mt-4 text-[1.0625rem] font-medium text-mute">{{ brand.founderTitle }}</p>
+          <div class="mt-5 max-w-[62ch] space-y-5 text-[1.0625rem] text-mute">
+            <p>
+              A software engineer from Lipa City in the Philippines. Nine years of building production websites and apps, including five on one of the most used digital wallets in the country, where reliability isn't optional.
+            </p>
+            <p>
+              Today that experience goes into AI that does real work: assistants that read your data, call your tools, stay inside the limits you set, and hand off to a person when they should.
+            </p>
+            <p>
+              Outside the work: chess, which is where the name came from. Caissa is the goddess of the game, made famous by a 1763 poem and adopted by players ever since as the patron of good moves.
+            </p>
+          </div>
+
+          <ul class="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-3">
+            <li v-for="company in profile.companies" :key="company.id" class="border-t border-line pt-4">
+              <p class="font-bold">{{ company.company }}</p>
+              <p class="text-sm text-dim">{{ company.roles[0]?.title }}, {{ company.roles[0]?.dates.replace('—', 'to') }}</p>
+            </li>
+          </ul>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#quote" class="btn btn-ink">Get a free quote</a>
+            <a :href="profile.contact.linkedin" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">LinkedIn</a>
           </div>
         </div>
       </div>
