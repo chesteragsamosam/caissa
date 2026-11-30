@@ -11,6 +11,8 @@
 // Set these in Project Settings > Script properties:
 //   WEBHOOK_SECRET  the same value as the Worker's SHEETS_WEBHOOK_SECRET
 //   NOTIFY_EMAIL    where new-inquiry emails go (optional; defaults to you)
+//   SHEET_ID        the sheet to write to. Required if this script was created at
+//                   script.google.com instead of from the sheet's Extensions menu.
 var SHEET_NAME = 'Inquiries'
 var COLUMNS = ['Received', 'Name', 'Email', 'Business', 'Business type', 'Website', 'Interested in', 'Timeline', 'Message', 'Page', 'Status']
 
@@ -25,7 +27,7 @@ function doPost(e) {
     }
 
     var q = body.inquiry || {}
-    var sheet = getSheet()
+    var sheet = getSheet(props.getProperty('SHEET_ID'))
     sheet.appendRow([
       new Date(),
       clean(q.name),
@@ -48,8 +50,9 @@ function doPost(e) {
   }
 }
 
-function getSheet() {
-  var book = SpreadsheetApp.getActiveSpreadsheet()
+function getSheet(id) {
+  var book = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet()
+  if (!book) throw new Error('No spreadsheet: set SHEET_ID in Script properties')
   var sheet = book.getSheetByName(SHEET_NAME) || book.insertSheet(SHEET_NAME)
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(COLUMNS)

@@ -13,6 +13,7 @@ Browser form ──▶ Worker /inquiry ──▶ Apps Script web app ──▶ S
 3. **Set the secret.** Go to **Project Settings → Script properties** and add:
    - `WEBHOOK_SECRET`: a long random string. Generate one with `openssl rand -hex 32` or any password generator.
    - `NOTIFY_EMAIL` (optional): where new-inquiry emails go. It defaults to your Google account.
+   - `SHEET_ID`: only needed if the script was created at script.google.com rather than from the sheet's **Extensions** menu. It's the part of the sheet URL between `/d/` and `/edit`.
 4. **Deploy it.** Click **Deploy → New deployment → Web app** and set:
    - Execute as: **Me**
    - Who has access: **Anyone**
