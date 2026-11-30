@@ -45,8 +45,10 @@ jobs:
 
       - run: pnpm generate
         env:
-          NUXT_APP_BASE_URL: /chesteragsamosam/
-          NUXT_PUBLIC_SITE_URL: https://chesteragsamosam.github.io/chesteragsamosam
+          # Served from the caissaits.com apex domain (see public/CNAME), so the
+          # site lives at the root, not under a repository subpath.
+          NUXT_APP_BASE_URL: /
+          NUXT_PUBLIC_SITE_URL: https://caissaits.com
           # The Worker URL is public; accept a repository variable or the
           # original secret name so either GitHub Actions setting works.
           NUXT_PUBLIC_CHAT_API_URL: ${{ vars.NUXT_PUBLIC_CHAT_API_URL || secrets.NUXT_PUBLIC_CHAT_API_URL }}

@@ -1,7 +1,7 @@
 # SEO Action Plan & Execution Checklist
 
-- **Target Site:** `https://chesteragsamosam.github.io/chesteragsamosam/`
-- **Target Repository:** `chesteragsamosam/chesteragsamosam`
+- **Target Site:** `https://caissaits.com/`
+- **Target Repository:** `chesteragsamosam/caissa`
 - **Current Status:** **Local Codebase Optimized & Validated**
 
 ---
@@ -54,21 +54,21 @@ git push origin main
 *GitHub Actions will automatically build and deploy the updated static site with all new assets and schemas to GitHub Pages.*
 
 ### 2. Update GitHub Repository Metadata (Web UI)
-On your GitHub repository page ([github.com/chesteragsamosam/chesteragsamosam](https://github.com/chesteragsamosam/chesteragsamosam)):
+On your GitHub repository page ([github.com/chesteragsamosam/caissa](https://github.com/chesteragsamosam/caissa)):
 - Click the gear ⚙️ icon next to **About**.
 - **Description:** `Official portfolio of Chester Agsamosam — Senior Frontend Developer specializing in Vue.js, TypeScript, and high-scale digital wallet UI.`
-- **Website:** `https://chesteragsamosam.github.io/chesteragsamosam/`
+- **Website:** `https://caissaits.com/`
 - **Topics (Add these tags for search discoverability):**
   `vue`, `vue3`, `typescript`, `nuxt`, `portfolio`, `frontend-developer`, `philippines`, `web-development`, `svelte`, `tailwind-css`, `digital-wallet`
 
 ### 3. Google Search Console (GSC) Verification & Sitemap Submission
 1. Go to [Google Search Console](https://search.google.com/search-console).
-2. Add property: `https://chesteragsamosam.github.io/chesteragsamosam/` (URL prefix).
+2. Add property: `https://caissaits.com/` (URL prefix).
 3. Navigate to **Sitemaps** on the left sidebar.
-4. Submit your new sitemap URL: `https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml`.
+4. Submit your new sitemap URL: `https://caissaits.com/sitemap.xml`.
 5. Use the **URL Inspection** tool on your homepage and click **Request Indexing**.
 
 ### 4. Bing Webmaster Tools
 1. Log in to [Bing Webmaster Tools](https://www.bing.com/webmasters) and import from Google Search Console or add manually.
-2. Submit `https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml`.
+2. Submit `https://caissaits.com/sitemap.xml`.
 *(Bing powers Yahoo Search, DuckDuckGo, and Copilot index data).*

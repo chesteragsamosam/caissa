@@ -4,7 +4,7 @@ main = "src/index.ts"
 compatibility_date = "2025-07-15"
 
 [vars]
-SITE_URL = "https://chesteragsamosam.github.io/chesteragsamosam"
+SITE_URL = "https://caissaits.com"
 NUXT_PUBLIC_CHAT_API_URL = "https://chester-digital-twin-api.chesteragsamosam.workers.dev/"
 
 [observability.logs]

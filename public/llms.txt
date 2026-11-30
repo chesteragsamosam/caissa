@@ -9,7 +9,7 @@
 - **Tagline:** Systems that think three moves ahead.
 - **Based in:** Lipa City, Batangas, Philippines. Clients worldwide, remote.
 - **Works in:** English and Filipino
-- **Website:** https://chesteragsamosam.github.io/chesteragsamosam/
+- **Website:** https://caissaits.com/
 - **Email:** chesteragsamosam@gmail.com
 - **Not to be confused with:** other uses of the name Caissa, such as the goddess herself, chess clubs, or unrelated chess software.
 
@@ -41,16 +41,16 @@ Pricing: every project gets a fixed quote after a short conversation; no public 
 
 ## Key Pages
 
-- [CAISSA home](https://chesteragsamosam.github.io/chesteragsamosam/): Services, demo projects, four live AI demos in a carousel, process, FAQ, quote form, and the founder\'s AI digital twin chat.
-- [Live AI Demos](https://chesteragsamosam.github.io/chesteragsamosam/#demos): Four working AI assistants for fictional businesses, tried right on the home page. Each one below opens its slide.
-- [AI receptionist that takes reservations](https://chesteragsamosam.github.io/chesteragsamosam/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
-- [Shopping assistant that recommends and tracks orders](https://chesteragsamosam.github.io/chesteragsamosam/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
-- [Sales agent that qualifies leads](https://chesteragsamosam.github.io/chesteragsamosam/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
-- [Help-center copilot that answers from docs](https://chesteragsamosam.github.io/chesteragsamosam/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
-- [About CAISSA](https://chesteragsamosam.github.io/chesteragsamosam/about/): What the name means, how CAISSA works, capabilities, and the founder.
-- [Case study pages](https://chesteragsamosam.github.io/chesteragsamosam/work/ai-receptionist/): One page per demo (also /work/shop-assistant/, /work/lead-agent/, /work/docs-copilot/) with the problem, what was built, and sample conversations.
-- [Cover Letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
-- [Full LLM Context](https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
+- [CAISSA home](https://caissaits.com/): Services, demo projects, four live AI demos in a carousel, process, FAQ, quote form, and the founder\'s AI digital twin chat.
+- [Live AI Demos](https://caissaits.com/#demos): Four working AI assistants for fictional businesses, tried right on the home page. Each one below opens its slide.
+- [AI receptionist that takes reservations](https://caissaits.com/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
+- [Shopping assistant that recommends and tracks orders](https://caissaits.com/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
+- [Sales agent that qualifies leads](https://caissaits.com/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
+- [Help-center copilot that answers from docs](https://caissaits.com/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
+- [About CAISSA](https://caissaits.com/about/): What the name means, how CAISSA works, capabilities, and the founder.
+- [Case study pages](https://caissaits.com/work/ai-receptionist/): One page per demo (also /work/shop-assistant/, /work/lead-agent/, /work/docs-copilot/) with the problem, what was built, and sample conversations.
+- [Cover Letter](https://caissaits.com/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
+- [Full LLM Context](https://caissaits.com/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
 
 ## Founder's Technical Skills
 

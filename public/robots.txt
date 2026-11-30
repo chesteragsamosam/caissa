@@ -1,5 +1,5 @@
 # robots.txt for CAISSA Information Technology Services
-# https://chesteragsamosam.github.io/chesteragsamosam/
+# https://caissaits.com/
 
 User-agent: *
 Allow: /
@@ -40,5 +40,5 @@ User-agent: CCBot
 Allow: /
 
 # Sitemap & LLM references
-Sitemap: https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml
-# AI documentation: https://chesteragsamosam.github.io/chesteragsamosam/llms.txt
+Sitemap: https://caissaits.com/sitemap.xml
+# AI documentation: https://caissaits.com/llms.txt

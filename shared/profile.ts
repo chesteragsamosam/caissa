@@ -155,12 +155,12 @@ export const profile = {
     linkedinLabel: 'linkedin.com/in/chesteragsamosam',
   },
   resume: {
-    file: '/chesteragsamosam/Chester%20Agsamosam%20Resume.pdf',
+    file: '/Chester%20Agsamosam%20Resume.pdf',
     label: 'Download resume (PDF)',
     name: 'Chester-Agsamosam-Resume.pdf',
   },
   cv: {
-    file: '/chesteragsamosam/CHESTER%20AGSAMOSAM%20CV.docx',
+    file: '/CHESTER%20AGSAMOSAM%20CV.docx',
     label: 'Download CV (DOCX)',
     name: 'Chester-Agsamosam-CV.docx',
   },

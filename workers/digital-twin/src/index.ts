@@ -12,16 +12,20 @@ type Env = {
 const ALLOWED_ORIGINS = new Set([
   'http://localhost:3000',
   'http://127.0.0.1:3000',
+  'https://caissaits.com',
+  'https://www.caissaits.com',
+  // Transitional: the old GitHub Pages host, until caissaits.com has fully
+  // replaced it in search results and inbound links.
   'https://chesteragsamosam.github.io',
-  'https://chesteragsamosam.chesteragsamosam.workers.dev',
-  'https://chesteragsamosam.vercel.app',
+  'https://caissa.chesteragsamosam.workers.dev',
+  'https://caissa.vercel.app',
 ])
 
 // Vercel branch and preview URLs: <project>-<hash or git-branch>-<team>.vercel.app
-const VERCEL_PREVIEW_ORIGIN = /^https:\/\/chesteragsamosam-[a-z0-9-]+-chesteragsamosam\.vercel\.app$/
+const VERCEL_PREVIEW_ORIGIN = /^https:\/\/caissa-[a-z0-9-]+-chesteragsamosam\.vercel\.app$/
 
-// Cloudflare previews of the site: <version or branch>-chesteragsamosam.<account>.workers.dev
-const CLOUDFLARE_PREVIEW_ORIGIN = /^https:\/\/[a-z0-9-]+-chesteragsamosam\.chesteragsamosam\.workers\.dev$/
+// Cloudflare previews of the site: <version or branch>-caissa.<account>.workers.dev
+const CLOUDFLARE_PREVIEW_ORIGIN = /^https:\/\/[a-z0-9-]+-caissa\.chesteragsamosam\.workers\.dev$/
 
 function isAllowedOrigin(origin: string) {
   return ALLOWED_ORIGINS.has(origin)

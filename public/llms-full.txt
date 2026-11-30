@@ -12,7 +12,7 @@
 - **Phone:** +63 962 690 8392
 - **LinkedIn:** https://www.linkedin.com/in/chesteragsamosam
 - **GitHub:** https://github.com/chesteragsamosam
-- **Official CAISSA website:** https://chesteragsamosam.github.io/chesteragsamosam/
+- **Official CAISSA website:** https://caissaits.com/
 
 ## Professional Overview
 Chester Agsamosam is an AI agentic engineer who builds AI agents, AI product features, and workflow automations for clients. The current focus is agentic engineering: tool-using agents, multi-step workflows with human approval steps, retrieval-augmented generation (RAG), Model Context Protocol (MCP) servers, prompt and evaluation design, and edge deployment on Cloudflare Workers. Most of that engineering runs through AI agents: Chester plans the work, breaks it into checked steps, has agents draft and review code, and verifies every change against the real product.
@@ -66,10 +66,10 @@ That agent work rests on 9 years of production software development (since 2017)
 - **English:** Working professional proficiency
 
 ## Live AI Demos by CAISSA
-The demos sit in a carousel on the home page (https://chesteragsamosam.github.io/chesteragsamosam/#demos); each link below opens that demo's slide. All demo businesses are fictional; the AI assistants are real and run on a Cloudflare Worker through OpenRouter. System prompts are built server-side only.
-- **AI receptionist that takes reservations** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
-- **Shopping assistant that recommends and tracks orders** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
-- **Sales agent that qualifies leads** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
-- **Help-center copilot that answers from docs** (https://chesteragsamosam.github.io/chesteragsamosam/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
+The demos sit in a carousel on the home page (https://caissaits.com/#demos); each link below opens that demo's slide. All demo businesses are fictional; the AI assistants are real and run on a Cloudflare Worker through OpenRouter. System prompts are built server-side only.
+- **AI receptionist that takes reservations** (https://caissaits.com/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
+- **Shopping assistant that recommends and tracks orders** (https://caissaits.com/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
+- **Sales agent that qualifies leads** (https://caissaits.com/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
+- **Help-center copilot that answers from docs** (https://caissaits.com/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
 
 Visitors can request a quote for any demo through the site's form; inquiries are stored in Google Sheets via an Apps Script webhook.

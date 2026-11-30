@@ -1,6 +1,6 @@
 # Full SEO Audit & Optimization Report
 
-- **URL:** `https://chesteragsamosam.github.io/chesteragsamosam/`
+- **URL:** `https://caissaits.com/`
 - **Audit Date:** 2026-09-17
 - **Scope:** Full-site audit (Homepage + Subpages) & GitHub Repository Discoverability
 - **Status:** **Optimization Executed & Verified**
