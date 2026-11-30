@@ -22,8 +22,7 @@ export type ChatResult = {
 // completeChat tries these in order, so one retired or failing free model
 // does not take the chat down.
 export const CHAT_MODELS = [
-  'recursive/flint-v1.0:free',
-  'particle-ai/particle-1:free',
+  'baidu/ernie-5.5-flash-preview:free',
 ]
 export const MAX_CHAT_MESSAGES = 20
 export const MAX_MESSAGE_LENGTH = 4000
