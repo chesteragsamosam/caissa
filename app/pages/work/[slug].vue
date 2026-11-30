@@ -36,48 +36,26 @@ const stack = [
   { group: 'Safeguards', items: ['Answers from its own content', 'Hand-off to a person', 'Server-side prompts'] },
 ]
 
-const config = useRuntimeConfig()
-const siteUrl = config.public.siteUrl.replace(/\/+$/, '')
-const pageUrl = `${siteUrl}/work/${slug}/`
-const ogImageUrl = `${siteUrl}/og-image.png`
-const pageTitle = `${demo.title} | ${brand.name}`
+const { siteUrl, organizationId } = useJsonLd()
+const path = `/work/${slug}/`
 
-const { getBreadcrumbSchema } = useJsonLd()
-
-useSeoMeta({
-  title: pageTitle,
-  description: demo.summary,
-  author: profile.name,
-  robots: 'index, follow, max-image-preview:large',
-  ogTitle: pageTitle,
-  ogDescription: demo.summary,
-  ogType: 'article',
-  ogUrl: pageUrl,
-  ogImage: ogImageUrl,
-  ogImageSecureUrl: ogImageUrl,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageAlt: brand.fullName,
-  ogSiteName: brand.fullName,
-  ogLocale: 'en_US',
-  twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: demo.summary,
-  twitterImage: ogImageUrl,
-  twitterImageAlt: brand.fullName,
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: pageUrl }],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify(getBreadcrumbSchema([
-        { name: 'Home', url: `${siteUrl}/` },
-        { name: demo.title, url: pageUrl },
-      ])),
-    },
-  ],
+usePageSeo({
+  title: `${demo.title} | ${brand.name}`,
+  description: `Live ${brand.name} demo: ${demo.summary.charAt(0).toLowerCase()}${demo.summary.slice(1)}`,
+  path,
+  image: `og/${slug}.png`,
+  crumb: demo.title,
+  graph: [{
+    '@type': 'Service',
+    '@id': `${siteUrl}${path}#service`,
+    'url': `${siteUrl}${path}`,
+    'name': demo.title,
+    'description': demo.summary,
+    'serviceType': 'AI chat assistant',
+    'audience': { '@type': 'BusinessAudience', 'name': demo.audienceLabel },
+    'provider': { '@id': organizationId },
+    'areaServed': 'Worldwide',
+  }],
 })
 </script>
 

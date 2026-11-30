@@ -11,7 +11,7 @@
 
 > Official site of **CAISSA** (Chester Agsamosam Intelligent Software System & Automation), with live AI demos and an interactive AI digital twin of its founder, **Chester Agsamosam**, an **AI Agentic Engineer** who builds custom AI agents, AI features inside products, and workflow automations, using **tool calling**, **MCP**, **RAG**, and **Cloudflare Workers**. Backed by 9 years of production engineering (since 2017), including a leading Philippine digital wallet at Ascendion and full-stack **TypeScript**, **Vue/Nuxt**, **Svelte**, and **Laravel** work.
 
-- 🌐 **Live Portfolio:** [https://chesteragsamosam.github.io/chesteragsamosam/](https://chesteragsamosam.github.io/chesteragsamosam/)
+- 🌐 **Live site:** [https://chesteragsamosam.github.io/chesteragsamosam/](https://chesteragsamosam.github.io/chesteragsamosam/)
 - 📄 **Cover Letter:** [https://chesteragsamosam.github.io/chesteragsamosam/cover-letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter)
 - 🤖 **AI Machine-Readable Profile:** [`llms.txt`](https://chesteragsamosam.github.io/chesteragsamosam/llms.txt) | [`llms-full.txt`](https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt)
 - 🗺️ **XML Sitemap:** [https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml](https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml)

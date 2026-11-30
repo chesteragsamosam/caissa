@@ -5,7 +5,7 @@ import { profile } from '#shared/profile'
 const year = new Date().getFullYear()
 
 const company = [
-  { to: '/about', label: 'About' },
+  { to: '/about/', label: 'About' },
   { to: '/#process', label: 'Process' },
   { to: '/#work', label: 'Work' },
   { to: '/#faq', label: 'FAQ' },
@@ -50,7 +50,7 @@ const company = [
           <span>Hiring Chester for a full-time role?</span>
           <a :href="profile.resume.file" :download="profile.resume.name" class="transition-colors hover:text-white">Resume (PDF)</a>
           <a :href="profile.cv.file" :download="profile.cv.name" class="transition-colors hover:text-white">CV (DOCX)</a>
-          <NuxtLink to="/cover-letter" class="transition-colors hover:text-white">Cover letter</NuxtLink>
+          <NuxtLink to="/cover-letter/" class="transition-colors hover:text-white">Cover letter</NuxtLink>
         </p>
       </div>
     </div>

@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
 
 const config = useRuntimeConfig()
-const siteUrl = config.public.siteUrl.replace(/\/+$/, '')
 const portrait = `${config.app.baseURL}${profile.photo.src}`
-const pageUrl = `${siteUrl}/cover-letter/`
-const ogImageUrl = `${siteUrl}/og-image.png`
 
 const today = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -14,48 +10,12 @@ const today = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
 }).format(new Date())
 
-const pageTitle = `Cover Letter | ${profile.name} — ${profile.title}`
-const pageDescription = `Read ${profile.name}'s cover letter: an AI agentic engineer who builds tool-using AI agents, RAG, and MCP integrations, backed by 9 years of production engineering.`
-
-const { getBreadcrumbSchema } = useJsonLd()
-const breadcrumbs = getBreadcrumbSchema([
-  { name: 'Home', url: `${siteUrl}/` },
-  { name: 'Cover Letter', url: pageUrl },
-])
-
-useSeoMeta({
-  title: pageTitle,
-  description: pageDescription,
-  author: profile.name,
-  robots: 'index, follow, max-image-preview:large',
-  // Open Graph
-  ogTitle: pageTitle,
-  ogDescription: pageDescription,
-  ogType: 'article',
-  ogUrl: pageUrl,
-  ogImage: ogImageUrl,
-  ogImageSecureUrl: ogImageUrl,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageAlt: `Cover Letter from ${profile.name}`,
-  ogSiteName: brand.fullName,
-  ogLocale: 'en_US',
-  // Twitter Card
-  twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: pageDescription,
-  twitterImage: ogImageUrl,
-  twitterImageAlt: `Cover Letter from ${profile.name}`,
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: pageUrl }],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify(breadcrumbs),
-    },
-  ],
+usePageSeo({
+  title: `Cover Letter: ${profile.name}, Founder of CAISSA`,
+  description: `Cover letter from ${profile.name}, AI agentic engineer and founder of CAISSA, with nine years of production engineering behind AI agent, RAG and MCP work.`,
+  path: '/cover-letter/',
+  about: 'person',
+  crumb: 'Cover letter',
 })
 </script>
 

@@ -3,54 +3,15 @@ import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
 
 const config = useRuntimeConfig()
-const siteUrl = config.public.siteUrl.replace(/\/+$/, '')
 const portrait = `${config.app.baseURL}${profile.photo.src}`
-const pageUrl = `${siteUrl}/about/`
-const ogImageUrl = `${siteUrl}/og-image.png`
 
-const pageTitle = `About ${brand.name}: the name, how we work, and the founder`
-const pageDescription = `${brand.fullName} is run by ${profile.name}, a software engineer from Lipa City, Philippines with nine years of production work.`
-
-const { personSchema, profilePageSchema, getBreadcrumbSchema } = useJsonLd()
-
-useSeoMeta({
-  title: pageTitle,
-  description: pageDescription,
-  author: profile.name,
-  robots: 'index, follow, max-image-preview:large',
-  ogTitle: pageTitle,
-  ogDescription: pageDescription,
-  ogType: 'profile',
-  ogUrl: pageUrl,
-  ogImage: ogImageUrl,
-  ogImageSecureUrl: ogImageUrl,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageAlt: brand.fullName,
-  ogSiteName: brand.fullName,
-  ogLocale: 'en_US',
-  twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: pageDescription,
-  twitterImage: ogImageUrl,
-  twitterImageAlt: brand.fullName,
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: pageUrl }],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify([
-        personSchema,
-        profilePageSchema,
-        getBreadcrumbSchema([
-          { name: 'Home', url: `${siteUrl}/` },
-          { name: 'About', url: pageUrl },
-        ]),
-      ]),
-    },
-  ],
+usePageSeo({
+  title: 'About CAISSA | IT Services in Lipa City, Philippines',
+  description: `${brand.name} is an IT practice in Lipa City, Philippines, founded by ${profile.name}. See what the name stands for, how we work and what we can build.`,
+  path: '/about/',
+  image: 'og/about.png',
+  pageType: 'AboutPage',
+  crumb: 'About',
 })
 </script>
 

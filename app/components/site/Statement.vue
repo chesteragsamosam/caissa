@@ -23,7 +23,7 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
                 <p class="mt-1 text-sm text-dim">{{ brand.founderTitle }}</p>
               </div>
             </div>
-            <NuxtLink to="/about" class="link">About CAISSA</NuxtLink>
+            <NuxtLink to="/about/" class="link">About CAISSA</NuxtLink>
           </div>
         </div>
       </div>

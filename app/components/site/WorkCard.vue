@@ -16,7 +16,7 @@ const audience = computed(() => profile.audiences.find(a => a.id === props.demo.
         <li v-for="d in DEMO_DISCIPLINES[demo.slug]" :key="d" class="pill">{{ d }}</li>
       </ul>
       <h3 class="h3">
-        <NuxtLink :to="`/work/${demo.slug}`" class="after:absolute after:inset-0 after:content-['']">{{ demo.title }}</NuxtLink>
+        <NuxtLink :to="`/work/${demo.slug}/`" class="after:absolute after:inset-0 after:content-['']">{{ demo.title }}</NuxtLink>
       </h3>
       <template v-if="!compact">
         <p class="mt-2.5 text-mute">{{ demo.summary }}</p>

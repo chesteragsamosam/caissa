@@ -1,45 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://chesteragsamosam.github.io/chesteragsamosam/og-image.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/about/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://chesteragsamosam.github.io/chesteragsamosam/og/about.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/work/ai-receptionist/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://chesteragsamosam.github.io/chesteragsamosam/og/ai-receptionist.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/work/shop-assistant/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://chesteragsamosam.github.io/chesteragsamosam/og/shop-assistant.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/work/lead-agent/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://chesteragsamosam.github.io/chesteragsamosam/og/lead-agent.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/work/docs-copilot/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://chesteragsamosam.github.io/chesteragsamosam/og/docs-copilot.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://chesteragsamosam.github.io/chesteragsamosam/cover-letter/</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
   </url>
 </urlset>

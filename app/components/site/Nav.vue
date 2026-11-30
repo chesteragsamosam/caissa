@@ -7,7 +7,7 @@ const links = [
   { to: '/#services', label: 'Services' },
   { to: '/#work', label: 'Work', section: '/work' },
   { to: '/#process', label: 'Process' },
-  { to: '/about', label: 'About', section: '/about' },
+  { to: '/about/', label: 'About', section: '/about' },
 ]
 
 const isCurrent = (section?: string) => Boolean(section && route.path.startsWith(section))

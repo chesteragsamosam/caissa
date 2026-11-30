@@ -10,6 +10,9 @@ export const brand = {
   tagline: 'Systems that think three moves ahead.',
   description:
     'We build the software, AI and automation that take manual work off your team.',
+  /** One-paragraph definition, for search engines and AI assistants. */
+  summary:
+    'CAISSA Information Technology Services builds software, cloud systems, AI assistants and automation for businesses. Based in Lipa City, Philippines, and working with clients worldwide.',
   founderTitle: 'Founder · AI Agentic Engineer',
   letters: [
     { letter: 'C', word: 'Chester' },

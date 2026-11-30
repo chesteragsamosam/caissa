@@ -1,179 +1,135 @@
 import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
 
+type Node = Record<string, unknown>
+
+/**
+ * Schema.org nodes, joined by `@id`. CAISSA is the main entity: the website,
+ * every page and every service point back to it, and Chester is its founder.
+ */
 export function useJsonLd() {
   const config = useRuntimeConfig()
   const siteUrl = config.public.siteUrl.replace(/\/+$/, '')
+  const organizationId = `${siteUrl}/#organization`
   const personId = `${siteUrl}/#person`
   const websiteId = `${siteUrl}/#website`
-  const businessId = `${siteUrl}/#service`
 
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': personId,
-    name: profile.name,
-    alternateName: ['Chester Agsamosam', 'CA', 'chesteragsamosam'],
-    givenName: 'Chester',
-    familyName: 'Agsamosam',
-    jobTitle: [profile.title, 'AI Engineer'],
-    hasOccupation: {
-      '@type': 'Occupation',
-      name: profile.title,
-      occupationLocation: { '@type': 'Country', name: 'Philippines' },
-      skills: 'AI agents, tool calling, Model Context Protocol, retrieval-augmented generation, workflow automation, LLM integration, TypeScript, full-stack web engineering',
-    },
-    description: profile.headline,
-    url: siteUrl,
-    image: `${siteUrl}/${profile.photo.src}`,
-    email: profile.contact.email,
-    telephone: profile.contact.phone,
-    nationality: {
-      '@type': 'Country',
-      name: 'Philippines',
-    },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Lipa City',
-      addressRegion: 'Batangas',
-      addressCountry: 'PH',
-    },
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Ascendion',
-      url: 'https://ascendion.com',
-    },
-    alumniOf: profile.education.map((edu) => ({
-      '@type': 'EducationalOrganization',
-      name: edu.school.split(' (')[0],
-      description: edu.degree,
-    })),
-    sameAs: [
-      profile.contact.linkedin,
-      'https://github.com/chesteragsamosam',
-    ],
-    knowsAbout: [
-      'AI Agents',
-      'Agentic Engineering',
-      'Agentic AI',
-      'Large Language Models',
-      'LLM Integration',
-      'Tool Calling',
-      'Workflow Automation',
-      'Retrieval-Augmented Generation',
-      'Model Context Protocol',
-      'Prompt Engineering',
-      'AI Evaluation',
-      'Cloudflare Workers',
-      'Vue.js',
-      'Vue 3',
-      'TypeScript',
-      'JavaScript',
-      'Svelte',
-      'Tailwind CSS',
-      'Laravel',
-      'Web Application Development',
-      'Digital Wallet Platforms',
-      'Web Components',
-      'Nuxt.js',
-      'Full-Stack Engineering',
-    ],
-    knowsLanguage: profile.languages.map((l) => ({
-      '@type': 'Language',
-      name: l.name,
-    })),
+  const address = {
+    '@type': 'PostalAddress',
+    'addressLocality': 'Lipa City',
+    'addressRegion': 'Batangas',
+    'addressCountry': 'PH',
   }
 
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': websiteId,
-    name: brand.fullName,
-    alternateName: brand.name,
-    url: siteUrl,
-    description: brand.description,
-    inLanguage: 'en-US',
-    publisher: {
-      '@id': businessId,
-    },
-    author: {
-      '@id': personId,
-    },
-  }
-
-  const profilePageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    '@id': `${siteUrl}/about/#profilepage`,
-    url: `${siteUrl}/about/`,
-    name: `About ${brand.name} and ${profile.name}`,
-    isPartOf: {
-      '@id': websiteId,
-    },
-    about: {
-      '@id': personId,
-    },
-    mainEntity: {
-      '@id': personId,
-    },
-  }
-
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': businessId,
+  const organizationSchema: Node = {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': organizationId,
     'name': brand.fullName,
-    'alternateName': brand.name,
+    'alternateName': [brand.name, `${brand.name} IT Services`],
     'slogan': brand.tagline,
-    'logo': `${siteUrl}/logo.png`,
-    'url': siteUrl,
-    'description': brand.description,
+    'description': brand.summary,
+    'disambiguatingDescription': `IT services practice in Lipa City, Philippines. The name stands for ${brand.meaning}.`,
+    'url': `${siteUrl}/`,
+    'logo': {
+      '@type': 'ImageObject',
+      '@id': `${siteUrl}/#logo`,
+      'url': `${siteUrl}/logo.png`,
+      'width': 512,
+      'height': 512,
+      'caption': brand.fullName,
+    },
     'image': `${siteUrl}/og-image.png`,
     'email': profile.contact.email,
     'telephone': profile.contact.phone,
+    address,
+    'areaServed': [{ '@type': 'Country', 'name': 'Philippines' }, 'Worldwide'],
     'founder': { '@id': personId },
-    'address': {
-      '@type': 'PostalAddress',
-      'addressLocality': 'Lipa City',
-      'addressRegion': 'Batangas',
-      'addressCountry': 'PH',
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'contactType': 'sales',
+      'email': profile.contact.email,
+      'telephone': profile.contact.phone,
+      'url': `${siteUrl}/#quote`,
+      'availableLanguage': ['English', 'Filipino'],
     },
-    'areaServed': 'Worldwide',
-    'knowsAbout': ['Custom software', 'Cloud infrastructure', 'AI chatbots', 'AI receptionists', 'AI shopping assistants', 'Lead qualification', 'Retrieval-augmented generation', 'Workflow automation', 'Website development'],
+    'knowsAbout': brand.capabilities.flatMap(c => [...c.items]),
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
-      'name': 'Services',
+      'name': `${brand.name} services`,
       'itemListElement': profile.services.map(service => ({
         '@type': 'Offer',
         'itemOffered': {
           '@type': 'Service',
           'name': service.title,
-          'description': service.outcome,
-          'provider': { '@id': businessId },
+          'description': `${service.outcome} Includes: ${service.deliverables.join(', ')}.`,
+          'provider': { '@id': organizationId },
         },
       })),
     },
   }
 
-  function getBreadcrumbSchema(items: Array<{ name: string; url: string }>) {
+  const personSchema: Node = {
+    '@type': 'Person',
+    '@id': personId,
+    'name': profile.name,
+    'givenName': 'Chester',
+    'familyName': 'Agsamosam',
+    'jobTitle': [`Founder of ${brand.name}`, profile.title],
+    'description': profile.headline,
+    'url': `${siteUrl}/about/`,
+    'image': `${siteUrl}/${profile.photo.src}`,
+    'email': profile.contact.email,
+    'telephone': profile.contact.phone,
+    'nationality': { '@type': 'Country', 'name': 'Philippines' },
+    address,
+    'worksFor': [
+      { '@id': organizationId },
+      { '@type': 'Organization', 'name': 'Ascendion', 'url': 'https://ascendion.com' },
+    ],
+    'alumniOf': profile.education.map(edu => ({
+      '@type': 'EducationalOrganization',
+      'name': edu.school.split(' (')[0],
+      'description': edu.degree,
+    })),
+    'sameAs': [
+      profile.contact.linkedin,
+      'https://github.com/chesteragsamosam',
+    ],
+    'knowsAbout': profile.skills.flatMap(s => [...s.items]),
+    'knowsLanguage': profile.languages.map(l => ({ '@type': 'Language', 'name': l.name })),
+  }
+
+  const websiteSchema: Node = {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    'name': brand.name,
+    'alternateName': brand.fullName,
+    'url': `${siteUrl}/`,
+    'description': brand.summary,
+    'inLanguage': 'en',
+    'publisher': { '@id': organizationId },
+  }
+
+  function getBreadcrumbSchema(items: Array<{ name: string, url: string }>): Node {
     return {
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: items.map((item, index) => ({
+      'itemListElement': items.map((item, index) => ({
         '@type': 'ListItem',
-        position: index + 1,
-        name: item.name,
-        item: item.url,
+        'position': index + 1,
+        'name': item.name,
+        'item': item.url,
       })),
     }
   }
 
   return {
+    siteUrl,
+    organizationId,
+    personId,
+    websiteId,
+    organizationSchema,
     personSchema,
     websiteSchema,
-    profilePageSchema,
-    serviceSchema,
     getBreadcrumbSchema,
-    siteUrl,
   }
 }

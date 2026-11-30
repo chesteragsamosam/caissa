@@ -1,26 +1,29 @@
 # CAISSA Information Technology Services
 
-> CAISSA is the IT services practice of Chester Agsamosam, an AI engineer available for client work. It builds software, systems, AI and automation: AI-powered websites, chat assistants (receptionists, shopping assistants, lead-qualifying sales agents, docs copilots), AI features inside existing products, and workflow automations for local businesses, online stores, startups/SaaS, and agencies (white-label), backed by 9 years of production web engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion.
+> CAISSA (CAISSA Information Technology Services) is an IT services practice in Lipa City, Batangas, Philippines, working with clients worldwide. It builds software, cloud systems, AI assistants and automation: websites and business applications, infrastructure, AI receptionists, shopping assistants, lead-qualifying sales agents, docs copilots, and workflow automation for local businesses, online stores, startups and SaaS, and agencies (white-label). Founded by Chester Agsamosam.
 
-## Positioning
+## About CAISSA
 
-Chester is an AI agentic engineer, not only a frontend developer. His current focus is designing and shipping AI agents (tool calling, MCP, RAG, guardrails, evaluations) and the full-stack software around them. His frontend and full-stack history is the production foundation for that work.
-
-## Profile Summary
-
-- **Brand:** CAISSA Information Technology Services (short: CAISSA). Named for Caissa, the goddess of chess; the letters stand for Chester Agsamosam Intelligent Software System & Automation. Chester is the founder.
-- **Name:** Chester Agsamosam
-- **Role:** AI Agentic Engineer
-- **Location:** Lipa City, Batangas, Philippines (works remotely with clients worldwide)
-- **Experience:** 9 years (since 2017)
-- **Primary Focus:** AI agents, tool calling, MCP, RAG, workflow automation, TypeScript, Vue/Nuxt, Svelte, Laravel
-- **Current Role:** Development Specialist (also Frontend Developer title) at Ascendion (2021 — Present); independently builds AI agents and automations for clients
+- **Name:** CAISSA Information Technology Services (short: CAISSA, also CAISSA IT Services)
+- **What the name means:** named for Caissa, the goddess of chess. The letters stand for Chester Agsamosam Intelligent Software System & Automation.
+- **Tagline:** Systems that think three moves ahead.
+- **Based in:** Lipa City, Batangas, Philippines. Clients worldwide, remote.
+- **Works in:** English and Filipino
+- **Website:** https://chesteragsamosam.github.io/chesteragsamosam/
 - **Email:** chesteragsamosam@gmail.com
-- **Portfolio:** https://chesteragsamosam.github.io/chesteragsamosam/
+- **Not to be confused with:** other uses of the name Caissa, such as the goddess herself, chess clubs, or unrelated chess software.
+
+## Founder
+
+- **Name:** Chester Agsamosam
+- **Role:** Founder of CAISSA, AI Agentic Engineer
+- **Experience:** 9 years of production engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion
+- **Focus:** AI agents, tool calling, MCP, RAG, workflow automation, TypeScript, Vue/Nuxt, Svelte, Laravel. An AI agentic engineer with full-stack depth, not only a frontend developer.
+- **Current employment:** Development Specialist (also Frontend Developer title) at Ascendion (2021 — Present), alongside CAISSA
 - **GitHub:** https://github.com/chesteragsamosam
 - **LinkedIn:** https://www.linkedin.com/in/chesteragsamosam
 
-## Who He Builds For
+## Who CAISSA Builds For
 
 - **Local businesses** (restaurants, clinics, salons): AI receptionists that answer questions and take bookings.
 - **Online stores:** shopping assistants that recommend products, help with sizing, and answer order questions.
@@ -38,18 +41,18 @@ Pricing: every project gets a fixed quote after a short conversation; no public 
 
 ## Key Pages
 
-- [Portfolio Home](https://chesteragsamosam.github.io/chesteragsamosam/): Who he builds for, four live AI demos in a carousel, services, process, FAQ, quote form, and an AI digital twin chat agent.
+- [CAISSA home](https://chesteragsamosam.github.io/chesteragsamosam/): Services, demo projects, four live AI demos in a carousel, process, FAQ, quote form, and the founder\'s AI digital twin chat.
 - [Live AI Demos](https://chesteragsamosam.github.io/chesteragsamosam/#demos): Four working AI assistants for fictional businesses, tried right on the home page. Each one below opens its slide.
 - [AI receptionist that takes reservations](https://chesteragsamosam.github.io/chesteragsamosam/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
 - [Shopping assistant that recommends and tracks orders](https://chesteragsamosam.github.io/chesteragsamosam/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
 - [Sales agent that qualifies leads](https://chesteragsamosam.github.io/chesteragsamosam/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
 - [Help-center copilot that answers from docs](https://chesteragsamosam.github.io/chesteragsamosam/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
-- [About CAISSA](https://chesteragsamosam.github.io/chesteragsamosam/about/): The founder, the name, how the practice operates, and capabilities.
+- [About CAISSA](https://chesteragsamosam.github.io/chesteragsamosam/about/): What the name means, how CAISSA works, capabilities, and the founder.
 - [Case study pages](https://chesteragsamosam.github.io/chesteragsamosam/work/ai-receptionist/): One page per demo (also /work/shop-assistant/, /work/lead-agent/, /work/docs-copilot/) with the problem, what was built, and sample conversations.
 - [Cover Letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
 - [Full LLM Context](https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
 
-## Technical Skills
+## Founder's Technical Skills
 
 - **Agentic:** AI agents, tool calling, MCP, RAG, prompt and eval design, Claude Code, OpenRouter
 - **Core:** TypeScript, JavaScript (ESNext), Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3
@@ -57,7 +60,7 @@ Pricing: every project gets a fixed quote after a short conversation; no public 
 - **Full-Stack & Backend:** Laravel, PHP, RESTful APIs, MySQL, Real-time Data Streaming
 - **Modern Tooling:** Nuxt, Vite, Git, GitHub Pages, Cloudflare Workers, AI-augmented engineering
 
-## Career Highlights
+## Founder's Career Highlights
 
 - **Ascendion (2021 — Present):** Development Specialist & Frontend Developer. Contributes to a widely used digital wallet in the Philippines: production features under enterprise quality bars, web components, optimization and refactoring, and mentoring developers.
 - **Codabyte (2020 — 2021):** Full Stack Developer. Real-time cryptocurrency data streaming, database administration, and end-to-end web application development.
