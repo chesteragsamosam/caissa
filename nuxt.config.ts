@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 const baseURL = process.env.NUXT_APP_BASE_URL || '/'
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://chesteragsamosam.github.io/chesteragsamosam'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://caissaits.com'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',

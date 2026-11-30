@@ -6,15 +6,15 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.x-00DC82?style=flat-square&logo=nuxt.js&logoColor=white)](https://nuxt.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![GitHub Pages](https://img.shields.io/badge/Deployment-GitHub_Pages-222222?style=flat-square&logo=github&logoColor=white)](https://chesteragsamosam.github.io/chesteragsamosam/)
+[![GitHub Pages](https://img.shields.io/badge/Deployment-GitHub_Pages-222222?style=flat-square&logo=github&logoColor=white)](https://caissaits.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 > Official site of **CAISSA** (Chester Agsamosam Intelligent Software System & Automation), with live AI demos and an interactive AI digital twin of its founder, **Chester Agsamosam**, an **AI Agentic Engineer** who builds custom AI agents, AI features inside products, and workflow automations, using **tool calling**, **MCP**, **RAG**, and **Cloudflare Workers**. Backed by 9 years of production engineering (since 2017), including a leading Philippine digital wallet at Ascendion and full-stack **TypeScript**, **Vue/Nuxt**, **Svelte**, and **Laravel** work.
 
-- 🌐 **Live site:** [https://chesteragsamosam.github.io/chesteragsamosam/](https://chesteragsamosam.github.io/chesteragsamosam/)
-- 📄 **Cover Letter:** [https://chesteragsamosam.github.io/chesteragsamosam/cover-letter](https://chesteragsamosam.github.io/chesteragsamosam/cover-letter)
-- 🤖 **AI Machine-Readable Profile:** [`llms.txt`](https://chesteragsamosam.github.io/chesteragsamosam/llms.txt) | [`llms-full.txt`](https://chesteragsamosam.github.io/chesteragsamosam/llms-full.txt)
-- 🗺️ **XML Sitemap:** [https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml](https://chesteragsamosam.github.io/chesteragsamosam/sitemap.xml)
+- 🌐 **Live site:** [https://caissaits.com/](https://caissaits.com/)
+- 📄 **Cover Letter:** [https://caissaits.com/cover-letter](https://caissaits.com/cover-letter)
+- 🤖 **AI Machine-Readable Profile:** [`llms.txt`](https://caissaits.com/llms.txt) | [`llms-full.txt`](https://caissaits.com/llms-full.txt)
+- 🗺️ **XML Sitemap:** [https://caissaits.com/sitemap.xml](https://caissaits.com/sitemap.xml)
 
 ---
 
@@ -42,8 +42,8 @@ This portfolio is built using [Nuxt 4](https://nuxt.com/) and [Tailwind CSS v4](
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/chesteragsamosam/chesteragsamosam.git
-cd chesteragsamosam
+git clone https://github.com/chesteragsamosam/caissa.git
+cd caissa
 pnpm install
 ```
 
@@ -82,7 +82,7 @@ pnpm run preview
 ## 🏗️ Architecture & Project Structure
 
 ```text
-chesteragsamosam/
+caissa/
 ├── app/
 │   ├── assets/css/        # Tailwind CSS and global style definitions
 │   ├── components/site/   # Reusable UI components (Hero, Services, Work, Process, Chat)
@@ -102,7 +102,7 @@ chesteragsamosam/
 
 1. **Portfolio & Digital Twin:**
    - Streaming AI chat agent on a Cloudflare Worker, grounded in a structured profile so it answers from facts instead of guessing, inside a statically generated Nuxt site.
-   - Live at [chesteragsamosam.github.io/chesteragsamosam](https://chesteragsamosam.github.io/chesteragsamosam/)
+   - Live at [caissaits.com](https://caissaits.com/)
 2. **Enterprise Digital Wallet UI (Ascendion):**
    - Built resilient web-components and mission-critical payment workflows.
    - Refactored legacy UI components to TypeScript and modern Vue standards, improving maintainability and reducing customer-facing defect rates.
