@@ -33,6 +33,8 @@
 
 This portfolio is built using [Nuxt 4](https://nuxt.com/) and [Tailwind CSS v4](https://tailwindcss.com/) with static site generation for GitHub Pages.
 
+> For environment variables, Actions secrets, the Cloudflare Worker and the custom-domain setup, see **[docs/SETUP.md](docs/SETUP.md)**.
+
 ### Prerequisites
 - Node.js 22+
 - pnpm 11+ (`corepack enable` or `npm i -g pnpm`)
