@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers Builds: serves the static site as assets. Without this
+  // file, branch builds (`wrangler versions upload`) have nothing to upload.
+  // The chat API is a separate Worker: workers/digital-twin/wrangler.toml.
+  "name": "chesteragsamosam",
+  "compatibility_date": "2025-07-15",
+  "assets": {
+    "directory": "./.output/public",
+    "not_found_handling": "404-page"
+  }
+}
