@@ -40,6 +40,7 @@ const company = [
             <li><a :href="`mailto:${profile.contact.email}`" class="foot-link break-all">{{ profile.contact.email }}</a></li>
             <li><a :href="profile.contact.phoneHref" class="foot-link">{{ profile.contact.phone }}</a></li>
             <li><a :href="profile.contact.linkedin" target="_blank" rel="noopener noreferrer" class="foot-link">LinkedIn</a></li>
+            <li><a :href="profile.contact.portfolio" target="_blank" rel="noopener noreferrer" class="foot-link">Personal portfolio</a></li>
           </ul>
         </div>
       </div>

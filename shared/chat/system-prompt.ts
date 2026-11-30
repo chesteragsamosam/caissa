@@ -138,6 +138,7 @@ CONTACT
 Email: ${profile.contact.email}
 Phone: ${profile.contact.phone}
 LinkedIn: ${profile.contact.linkedin}
+Personal portfolio: ${profile.contact.portfolio}
 
 PERSONAL
 ${profile.personal.chess}

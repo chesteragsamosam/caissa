@@ -112,8 +112,9 @@ usePageSeo({
             </li>
           </ul>
 
-          <div class="mt-8">
+          <div class="mt-8 flex flex-wrap gap-3">
             <a :href="profile.contact.linkedin" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">LinkedIn</a>
+            <a :href="profile.contact.portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-quiet">Personal portfolio</a>
           </div>
         </div>
       </div>

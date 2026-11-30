@@ -13,7 +13,7 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
         <SiteMark :size="66" />
         <div>
           <p class="statement">
-            Named after Caissa, the goddess of chess. C and A are the founder’s initials; the rest is Intelligent Software System &amp; Automation.
+            Named after Caissa, the goddess of chess. Every system we build is meant to hold up a few moves later, not only on launch day.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
             <div class="flex items-center gap-3.25">
