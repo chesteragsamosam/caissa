@@ -19,14 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4 # Reverted to v4 as v6 does not exist yet
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.13.1
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: 'pnpm'
@@ -51,7 +51,7 @@ jobs:
           # original secret name so either GitHub Actions setting works.
           NUXT_PUBLIC_CHAT_API_URL: ${{ vars.NUXT_PUBLIC_CHAT_API_URL || secrets.NUXT_PUBLIC_CHAT_API_URL }}
 
-      - uses: actions/upload-pages-artifact@v3 # Standard stable version for Pages deployment
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .output/public
 
@@ -73,12 +73,12 @@ jobs:
             echo "present=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.token.outputs.present == 'true'
 
       - name: Setup Node
         if: steps.token.outputs.present == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -99,4 +99,4 @@ jobs:
     needs: build
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4 # Standard stable version for Pages deployment
+        uses: actions/deploy-pages@v5
