@@ -18,6 +18,9 @@ png/   Raster exports with transparent backgrounds (except the tiles and
 web/   The files already live on the site: favicon.ico, favicon.svg,
        apple-touch-icon.png, logo.png, logo.svg and the Open Graph share image.
 
+social/
+       Ready-made covers for social profiles. See SOCIAL COVERS below.
+
 
 THE FILES
 
@@ -45,6 +48,31 @@ caissa-avatar                   The mark centred in a square with padding, for
 -reversed / -navy               The version for dark and navy backgrounds. On
                                 anything dark, always use these: the standard
                                 version has navy in it and will disappear.
+
+
+SOCIAL COVERS
+
+social/caissa-facebook-cover-1702x630.png
+       The Facebook Page cover. Upload this one: it is 2x the 851x315 spec, so
+       it stays sharp on high-density screens.
+social/caissa-facebook-cover-851x315.png
+       The same artwork at the exact spec size.
+social/caissa-facebook-cover-1702x630.jpg
+       sRGB JPG at 99 KB, under Meta's 100 KB guidance. Use it only if the PNG
+       comes out soft after Facebook re-compresses it.
+
+Facebook shows one upload three different ways, so the artwork is built around
+the worst case:
+  - Phones fill a 640x360 box, which scales the image up and cuts about 145px
+    off EACH side. Only the middle 560px always survives, so every word, the
+    logo and the acronym line sit inside that band.
+  - Desktop shows roughly 820x312 with the profile picture over the lower-left.
+    That corner carries background only.
+  - The chessboard and circuit traces live in the outer zone deliberately. When
+    a crop eats them, nothing is lost.
+
+If you re-cut this cover or make one for another network, keep to the same
+rule: nothing that must be read goes in the outer edges or the bottom-left.
 
 
 COLORS
