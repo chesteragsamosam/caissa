@@ -128,12 +128,15 @@ onBeforeUnmount(() => {
            never painted, so the gap shows whatever is behind the mark: the
            page, a tinted section, or nothing at all in a transparent export.
            The cutting path carries .cmark-core, so it turns with the notches
-           and the gap stays on their edge all through the animation. -->
+           and the gap stays on their edge all through the animation. It
+           traces only the edges where notch meets ring: the outer circle and
+           the mouth's top lip are the mark's own outline, and cutting along
+           those dents the silhouette. -->
       <mask :id="cutId" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
         <rect width="120" height="120" fill="#FFFFFF" />
         <path
           class="cmark-core"
-          d="M41.36 108.55A52 52 0 0 1 8.00 60.00L24.00 60.00A36 36 0 0 0 47.10 93.61ZM41.36 11.45A52 52 0 0 1 98.64 25.21L86.75 35.91A36 36 0 0 0 47.10 26.39Z"
+          d="M8.00 60.00L24.00 60.00A36 36 0 0 0 47.10 93.61L41.36 108.55M41.36 11.45L47.10 26.39A36 36 0 0 1 86.75 35.91"
           fill="none"
           stroke="#000000"
           stroke-width="3"
