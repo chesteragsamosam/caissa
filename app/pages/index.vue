@@ -11,7 +11,7 @@ const demosSchema = {
   '@type': 'ItemList',
   '@id': `${siteUrl}/#demos`,
   'name': 'CAISSA live AI demos',
-  'description': 'Four working AI assistants, each set up for a fictional business, that visitors can chat with on the home page.',
+  'description': 'Twelve working AI assistants, each set up for a fictional business, that visitors can chat with on the home page.',
   'url': `${siteUrl}/#demos`,
   'numberOfItems': demos.length,
   'itemListElement': demos.map((d, i) => ({
@@ -43,7 +43,7 @@ const faqSchema = {
 usePageSeo({
   title: 'CAISSA | IT Services, Software and AI in the Philippines',
   shareTitle: `${brand.name}: ${brand.tagline}`,
-  description: 'CAISSA Information Technology Services builds software, cloud systems, AI assistants and automation. Based in Lipa City, Philippines. Try four live AI demos.',
+  description: 'CAISSA Information Technology Services builds software, cloud systems, AI assistants and automation. Based in Lipa City, Philippines. Try twelve live AI demos.',
   path: '/',
   graph: [demosSchema, faqSchema],
 })
