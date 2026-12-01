@@ -192,11 +192,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="fixed inset-0 pointer-events-none">
-    <!-- Primary Pet (Blue) -->
+  <!--
+    The pets own the top of the stack: above the content (z-10), the sticky nav
+    (z-30), the chat dock (z-50) and the skip link (z-60). They never take
+    pointer events, and each pet fades out over text, so being on top costs the
+    page nothing.
+  -->
+  <div class="fixed inset-0 z-[70] pointer-events-none">
+    <!-- Primary Pet (Trust Blue) -->
     <PetInstance
       ref="primaryPet"
       color="#1662F0"
+      color-light="#8FBCFF"
       :targetX="mouseX"
       :targetY="mouseY"
       :phrases="primaryPhrases"
@@ -207,11 +214,12 @@ onUnmounted(() => {
       :auto-speech="!isPitching"
     />
 
-    <!-- Girl Pet (Cyan) -->
+    <!-- Girl Pet (Signal Cyan) -->
     <PetInstance
       ref="girlPet"
       v-if="primaryPet"
       color="#12B8E8"
+      color-light="#9BE6FF"
       :targetX="primaryPetX"
       :targetY="primaryPetY"
       :phrases="girlPhrases"
@@ -224,9 +232,3 @@ onUnmounted(() => {
     />
   </div>
 </template>
-
-<style scoped>
-div {
-  will-change: transform;
-}
-</style>
