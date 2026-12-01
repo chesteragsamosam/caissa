@@ -7,6 +7,41 @@ const { messages, draft, pending, error, ready, canSend, started } = chat
 const open = ref(false)
 const list = ref<HTMLElement | null>(null)
 
+// The launcher's mark plays its assemble as the visitor moves down the page.
+// It runs each time they cross into a new quarter of the page, and re-arms
+// when they scroll back above that mark, so going up and down plays it again.
+// Between runs the button shows the finished logo, never a half-built one.
+const STEPS = 4
+const markPlay = ref(0)
+let lastStep = 0
+let queued = false
+
+function readDepth() {
+  queued = false
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  const read = max > 0 ? window.scrollY / max : 0
+  const step = Math.min(Math.floor(read * STEPS), STEPS - 1)
+  if (step > lastStep) markPlay.value += 1
+  lastStep = step
+}
+
+function onScroll() {
+  // Coalesce to one read a frame: scroll fires far faster than we need.
+  if (queued) return
+  queued = true
+  requestAnimationFrame(readDepth)
+}
+
+onMounted(() => {
+  // Static mark for anyone who asked for less motion.
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+})
+
 function scrollToEnd() {
   nextTick(() => {
     const el = list.value
@@ -115,8 +150,8 @@ function onKeydown(event: KeyboardEvent) {
         aria-controls="digital-twin-chat"
         @click="open = !open"
       >
-        <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-accent" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 7.5c0-2.8 2.5-5 5.5-5s5.5 2.2 5.5 5-2.5 5-5.5 5c-.8 0-1.6-.1-2.3-.4L2.5 13l.8-2.6c-.5-.8-.8-1.8-.8-2.9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-white" aria-hidden="true">
+          <SiteMark :size="26" :play="markPlay" />
         </span>
         {{ open ? 'Close chat' : 'Ask my AI twin' }}
       </button>
