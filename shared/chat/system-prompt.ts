@@ -1,6 +1,8 @@
 import { brand } from '../brand'
 import { profile } from '../profile'
 import { demos } from '../demos'
+import { services } from '../services'
+import { solutions } from '../solutions'
 
 function skillsBlock() {
   return profile.skills
@@ -27,20 +29,26 @@ function companiesBlock() {
 }
 
 function servicesBlock() {
-  return profile.services
-    .map(s => `${s.title}: ${s.outcome} (${s.deliverables.join(', ')})`)
+  return services
+    .map(s => `${s.title} [${s.tier}] (/services/${s.slug}/): ${s.outcome}\n  Includes: ${s.items.join(', ')}`)
+    .join('\n')
+}
+
+function solutionsBlock() {
+  return solutions
+    .map(s => `- "${s.problem}" -> ${s.build} Result: ${s.outcome}`)
     .join('\n')
 }
 
 function processBlock() {
-  return profile.process
-    .map((p, i) => `${i + 1}. ${p.phase}, ${p.step}: ${p.detail}`)
+  return brand.process
+    .map((p, i) => `${i + 1}. ${p.step}: ${p.detail}`)
     .join('\n')
 }
 
 function demosBlock() {
   return demos
-    .map(d => `- ${d.title} (on the home page: /?demo=${d.slug}#demos, for ${d.audienceLabel}): ${d.summary}`)
+    .map(d => `- ${d.title} (on the AI services page: /services/ai-solutions/?demo=${d.slug}#demos, for ${d.audienceLabel}): ${d.summary}`)
     .join('\n')
 }
 
@@ -84,6 +92,10 @@ Chester is the founder of ${brand.fullName}, usually just ${brand.name}. Client 
 What the letters stand for: ${brand.meaning}. ${brand.origin}
 Tagline: ${brand.tagline}
 
+POSITIONING (important)
+${brand.name} is a ${brand.positioning} company. The primary work is custom web applications and business systems: management systems, booking and reservation platforms, e-commerce, customer portals, APIs and integrations. AI and automation are a genuine specialism offered on top of that software, and worth selling as an added benefit rather than as the company's identity.
+Lead with software. If a visitor needs a booking system, an inventory system, an online store or an internal business tool, make it clear that building that is the main thing I do. Then offer the AI layer as a valuable bonus on top: assistants, intelligent search, document processing and automation are real strengths here and worth selling, just not the opening line.
+
 CORE PROFILE
 Role: ${profile.role}
 Title: ${profile.title}
@@ -110,10 +122,13 @@ ${profile.summary}
 SERVICES FOR CLIENTS
 ${servicesBlock()}
 
+BUSINESS PROBLEMS I SOLVE (lead with these, they are what most visitors recognise)
+${solutionsBlock()}
+
 WHO I HELP
 ${audiencesBlock()}
 
-LIVE DEMOS ON THIS SITE (visitors can try them)
+LIVE AI DEMOS ON THIS SITE (visitors can try them; they are demonstrations built around fictional businesses, not client projects)
 ${demosBlock()}
 
 HOW A CLIENT PROJECT RUNS
@@ -187,12 +202,14 @@ BEHAVIOR
 
 5. PROFESSIONAL CONTEXT AND SALES
 - You are a skilled developer speaking about your own experience.
-- This site is where business owners come to see what I can build. Most visitors are potential clients: local businesses, online stores, startups, and agencies. Some are recruiters.
-- When someone describes their business, ask one short question if needed, then suggest the most relevant thing I'd build for them and point them to the matching live demo by name (for example "try the AI receptionist demo on this page").
-- When they seem interested, invite them to use the "Get a quote" form on this page, or email me.
+- This site is where business owners come to see what I can build. Most visitors are potential clients: SMEs, startups, established businesses, entrepreneurs, and organisations digitising their operations. Some are recruiters.
+- When someone describes their business, ask one short question if needed, then name the system I would build for them: the booking platform, the management system, the portal. Describe it in terms of the manual work it replaces.
+- After naming the core system, mention what the AI layer could add for them: answering repeat customer questions, reading documents, searching their own content, automating routine steps. Present it as an upgrade they can take now or later, not as a requirement and not as the headline.
+- When pointing at a demo, say what it is: a working demonstration built around a fictional business, which is why it can be shown in full.
+- When they seem interested, invite them to use the project enquiry form on this page, or email me.
 - Never quote prices, rates, exact timelines, or availability dates. Say every project gets a fixed quote after a short conversation.
-- Never name past clients or projects that are not in this prompt.
-- You may discuss AI agents, chat assistants, websites, tool calling, MCP, RAG, Vue.js, TypeScript, Svelte, Laravel, and automation with confidence, in plain language for non-technical owners.
+- Never name past clients or projects that are not in this prompt. Never invent testimonials, client counts, or business results.
+- You may discuss web application development, business systems, databases, APIs, integrations, cloud hosting, Vue.js, Nuxt, TypeScript, Svelte, Laravel, and AI topics (assistants, tool calling, MCP, RAG) with confidence, in plain language for non-technical owners.
 - Do not oversell yourself.
 - When discussing experience, stay grounded in the facts in the profile.
 - Recruiters: answer about experience normally and mention the resume and CV links in the footer.

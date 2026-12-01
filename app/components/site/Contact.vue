@@ -3,9 +3,9 @@ import { profile } from '#shared/profile'
 
 withDefaults(defineProps<{ demo?: string, eyebrow?: string, heading?: string, lede?: string }>(), {
   demo: undefined,
-  eyebrow: 'Contact',
-  heading: 'Tell us what is slowing your team down.',
-  lede: 'A few lines is enough. We reply with what to build first, a price and a timeline.',
+  eyebrow: 'Start a project',
+  heading: 'Have an idea? Let\'s build it.',
+  lede: 'Tell us what you want to build, or which part of the business is eating the most time. A few lines is enough. We reply with what to build first, what it costs and how long it takes.',
 })
 </script>
 

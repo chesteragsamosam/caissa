@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
+import { services } from '#shared/services'
 
 const year = new Date().getFullYear()
 
 const company = [
   { to: '/about/', label: 'About' },
+  { to: '/solutions/', label: 'Solutions' },
+  { to: '/portfolio/', label: 'Portfolio' },
   { to: '/#process', label: 'Process' },
-  { to: '/#work', label: 'Work' },
   { to: '/#faq', label: 'FAQ' },
 ]
 </script>
@@ -23,7 +25,9 @@ const company = [
         <div>
           <h2 class="col-head">Services</h2>
           <ul>
-            <li v-for="s in profile.services" :key="s.title"><NuxtLink to="/#services" class="foot-link">{{ s.title }}</NuxtLink></li>
+            <li v-for="s in services" :key="s.slug">
+              <NuxtLink :to="`/services/${s.slug}/`" class="foot-link">{{ s.navLabel }}</NuxtLink>
+            </li>
           </ul>
         </div>
 

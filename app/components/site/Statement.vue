@@ -13,7 +13,12 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
         <SiteMark :size="66" />
         <div>
           <p class="statement">
-            Named after Caissa, the goddess of chess. Every system we build is meant to hold up a few moves later, not only on launch day.
+            You talk directly to the engineer who designs, builds and supports your system, from
+            the first conversation through to the years after launch.
+          </p>
+          <p class="mt-4 text-mute">
+            Named after Caissa, the goddess of chess. Every system we build is meant to hold up a few
+            moves later, not only on launch day.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
             <div class="flex items-center gap-3.25">

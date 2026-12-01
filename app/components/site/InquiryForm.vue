@@ -120,7 +120,7 @@ async function submit() {
           name="message"
           required
           maxlength="3000"
-          placeholder="For example: answer menu questions and take reservations on our website and Facebook page."
+          placeholder="For example: we take bookings by phone and Facebook message and keep double-booking rooms. We need staff and customers to see the same live availability."
         />
       </div>
 
