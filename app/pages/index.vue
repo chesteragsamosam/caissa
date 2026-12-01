@@ -1,32 +1,45 @@
 <script setup lang="ts">
 import { brand } from '#shared/brand'
-import { demos } from '#shared/demos'
 import { profile } from '#shared/profile'
+import { services } from '#shared/services'
+import { solutions } from '#shared/solutions'
 
 const { siteUrl, organizationId } = useJsonLd()
 
-// The live demos sit in the home page carousel; each has a deep link that
-// opens its slide.
-const demosSchema = {
+/** The four service categories, in the order the page presents them. */
+const servicesSchema = {
   '@type': 'ItemList',
-  '@id': `${siteUrl}/#demos`,
-  'name': 'CAISSA live AI demos',
-  'description': 'Four working AI assistants, each set up for a fictional business, that visitors can chat with on the home page.',
-  'url': `${siteUrl}/#demos`,
-  'numberOfItems': demos.length,
-  'itemListElement': demos.map((d, i) => ({
+  '@id': `${siteUrl}/#services`,
+  'name': `${brand.name} services`,
+  'description': 'Software development, AI, infrastructure and consulting services offered by CAISSA Information Technology Services.',
+  'url': `${siteUrl}/#services`,
+  'numberOfItems': services.length,
+  'itemListElement': services.map((service, i) => ({
     '@type': 'ListItem',
     'position': i + 1,
     'item': {
       '@type': 'Service',
-      '@id': `${siteUrl}/work/${d.slug}/#service`,
-      'url': `${siteUrl}/work/${d.slug}/`,
-      'name': d.title,
-      'description': d.summary,
-      'serviceType': 'AI chat assistant',
-      'audience': { '@type': 'BusinessAudience', 'name': d.audienceLabel },
+      '@id': `${siteUrl}/services/${service.slug}/#service`,
+      'url': `${siteUrl}/services/${service.slug}/`,
+      'name': service.title,
+      'description': service.outcome,
       'provider': { '@id': organizationId },
     },
+  })),
+}
+
+/** Problem/solution pairs, so search engines can match an intent to a service. */
+const solutionsSchema = {
+  '@type': 'ItemList',
+  '@id': `${siteUrl}/#solutions`,
+  'name': 'Business problems CAISSA solves',
+  'url': `${siteUrl}/solutions/`,
+  'numberOfItems': solutions.length,
+  'itemListElement': solutions.map((solution, i) => ({
+    '@type': 'ListItem',
+    'position': i + 1,
+    'name': solution.problem,
+    'description': `${solution.build} ${solution.outcome}`,
   })),
 }
 
@@ -41,11 +54,11 @@ const faqSchema = {
 }
 
 usePageSeo({
-  title: 'CAISSA | IT Services, Software and AI in the Philippines',
+  title: 'Software Development & IT Solutions Philippines | CAISSA',
   shareTitle: `${brand.name}: ${brand.tagline}`,
-  description: 'CAISSA Information Technology Services builds software, cloud systems, AI assistants and automation. Based in Lipa City, Philippines. Try four live AI demos.',
+  description: 'CAISSA builds custom web applications, business management systems, booking platforms, e-commerce sites and APIs for businesses in the Philippines and abroad, with AI integration where it adds real value.',
   path: '/',
-  graph: [demosSchema, faqSchema],
+  graph: [servicesSchema, solutionsSchema, faqSchema],
 })
 </script>
 
@@ -54,9 +67,11 @@ usePageSeo({
     <SiteHero />
     <SiteToolbelt />
     <SiteServices />
-    <SiteWork />
-    <SiteDemoGallery />
+    <SiteSolutions :limit="6" show-link />
+    <SitePortfolio :limit="4" :max-features="2" show-link />
+    <SiteAiCapability />
     <SiteProcess />
+    <SiteWhyCaissa />
     <SiteStats />
     <SiteFaq />
     <SiteStatement />

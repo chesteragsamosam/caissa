@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const tools = ['TypeScript', 'Nuxt', 'Laravel', 'Cloudflare', 'OpenRouter', 'MCP']
+// Ordered to read as a web-and-software stack first.
+const tools = ['TypeScript', 'Vue & Nuxt', 'Laravel', 'MySQL', 'Tailwind CSS', 'Cloudflare']
 </script>
 
 <template>

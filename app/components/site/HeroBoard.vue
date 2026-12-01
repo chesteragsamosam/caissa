@@ -7,11 +7,12 @@ const cells = Array.from({ length: 6 }, (_, r) => Array.from({ length: 11 }, (_,
   fill: (r + c) % 2 ? '#0E2650' : '#17428F',
 }))).flat()
 
+// The four service categories, in the order the site presents them.
 const labels = [
-  { text: 'Software', x: 40, w: 104 },
-  { text: 'Systems', x: 152, w: 92 },
-  { text: 'AI', x: 252, w: 58 },
-  { text: 'Automation', x: 318, w: 120 },
+  { text: 'Web Apps', x: 40, w: 112 },
+  { text: 'Systems', x: 160, w: 92 },
+  { text: 'AI', x: 260, w: 50 },
+  { text: 'Consulting', x: 318, w: 116 },
 ]
 
 const upper = 'M40 128H250L290 176H480'

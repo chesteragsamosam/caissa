@@ -20,7 +20,7 @@ export const profile = {
     { label: 'Remote clients, any time zone', value: 'Worldwide' },
   ],
   headline:
-    'I build AI-powered websites and assistants for local businesses, online stores, startups, and agencies. They answer customers, take bookings, qualify leads, and connect to the tools you already use.',
+    'I build custom web applications and business systems for companies in the Philippines and abroad: management systems, booking platforms, online stores, customer portals and the APIs behind them. Where it genuinely saves work, I add AI on top.',
   photo: {
     src: 'portrait.jpg',
     alt: 'Black-and-white portrait of Chester Agsamosam',
@@ -37,7 +37,7 @@ export const profile = {
     ],
   },
   summary:
-    'You work with one engineer who owns the whole thing: the website, the AI assistant, the connections to your tools, and keeping it running. I start small, show you a working version on your own content early, and measure whether it saves you time or brings in customers.',
+    'You work with one engineer who owns the whole thing: the application, the database behind it, the connections to your other tools, the hosting, and keeping it running. I start small, show you working software early, and measure it against the manual process it replaces.',
   audiences: [
     {
       id: 'local',
@@ -78,75 +78,45 @@ export const profile = {
   ],
   faq: [
     {
+      q: 'What kind of software do you build?',
+      a: 'Web applications and business systems: management and admin systems, booking and reservation platforms, e-commerce sites, customer portals, internal tools, and the APIs and integrations behind them. If your business runs on a process, it can usually run on software instead.',
+    },
+    {
       q: 'How much does it cost?',
-      a: 'It depends on what it needs to do and which tools it connects to. After a short call you get a fixed quote.',
+      a: 'It depends on how many workflows the system has to cover and what it needs to connect to. After a short call about your process you get a fixed quote, broken down by stage, before any work starts.',
     },
     {
       q: 'How long does it take?',
-      a: 'A first working version on your own content usually takes days. A simple FAQ and booking assistant is the fastest; assistants that connect to your store, CRM, or booking system take longer.',
+      a: 'A focused first version — one workflow, working end to end — is usually a matter of weeks. Larger systems are built in stages so you get something usable early rather than everything at the end.',
     },
     {
-      q: 'Can it work with my existing website?',
-      a: 'Yes. The assistant can be added to most websites (WordPress, Shopify, Wix, custom sites) with a small snippet. If you need a new website, we can build that too.',
+      q: 'Can you work with my existing website or system?',
+      a: 'Yes, and often that is the cheaper answer. We can add to what you have, connect it to something new, or replace parts of it in stages. We look at the current setup first and tell you honestly whether rebuilding is worth it.',
     },
     {
-      q: 'What if the AI gets something wrong?',
-      a: 'Assistants answer only from your content, follow rules you approve, and hand off to a person when they\'re unsure. Before launch, we test them against the real questions your customers ask, and you get logs of every conversation.',
+      q: 'Do I own the software?',
+      a: 'Yes. You own the code and your data. We hand over the repository, documentation and credentials. We can host and maintain it for you, or step back once your team is comfortable running it.',
     },
     {
-      q: 'Can it talk to my customers in Tagalog?',
-      a: 'Yes. Assistants reply in English, Filipino, or Taglish, matching how each customer writes, and they switch if the customer does. Try the Tagalog buttons on any demo. Other languages are possible too.',
+      q: 'Do I have to use AI?',
+      a: 'No. AI is an option, not the product. Most of what we build is ordinary, well-made software. We suggest AI only where it removes real work — answering repeat questions, reading documents, searching your own content — and we will tell you when it is not worth it.',
     },
     {
-      q: 'Do I own it?',
-      a: 'Yes. You own the code and your data. We can host and maintain it for you, or hand it over with documentation so your team runs it.',
+      q: 'What happens after launch?',
+      a: 'Monitoring and backups are set up before launch, so problems surface to us rather than to your customers. Afterwards you can keep us on for maintenance and changes, call us as needed, or run it entirely in-house.',
     },
     {
-      q: 'Can my agency resell your work?',
-      a: 'Yes. We build white-label: your brand goes on the product and you keep the client relationship.',
-    },
-    {
-      q: 'Which AI models do you use?',
-      a: 'Whichever fits your budget and the job: models from OpenAI, Anthropic, Google, or open-source models. We pick for quality and running cost, and can switch later without rebuilding.',
+      q: 'Do you work with businesses outside the Philippines?',
+      a: 'Yes. We are based in Lipa City, Batangas and work with clients locally and internationally, remotely, across time zones. Project communication is in English; we also work in Filipino and Taglish.',
     },
   ],
   about: [
-    'I am an AI agentic engineer. I build software where language models do more than chat. They read your data, call your APIs, make decisions inside guardrails you set, and hand off to a person when they should.',
-    'Before agents, I spent nine years shipping production web apps: five of them on a widely used Philippine digital wallet, plus Laravel full-stack and real-time data work. That background is why my agents come with a usable interface, sane error handling, and logs you can read.',
-    'The AI twin in the corner of this page is a small example. It is a streaming chat agent on a Cloudflare Worker, grounded in my own profile so it answers from facts instead of guessing.',
+    'I am a software engineer. I build web applications and business systems: the thing your staff open every morning, the portal your customers log into, the store that takes your orders, and the database and APIs underneath.',
+    'Nine years of that has been production work, five of them on one of the most used digital wallets in the Philippines, plus Laravel full-stack and real-time data systems. That is why what I hand over comes with error handling, logs you can read and documentation, not just a demo.',
+    'I also build AI features, and I am careful about where they belong. An assistant that answers from your own content can take real work off a team; a chatbot bolted onto a problem that needed a database fix helps nobody. The demos on this site show the former, and the chat in the corner is one of them.',
   ],
-  services: [
-    {
-      title: 'Software',
-      icon: 'code',
-      outcome: 'Built around how your business runs, with tests and documentation included.',
-      deliverables: ['Websites', 'Web apps', 'APIs', 'Integrations'],
-    },
-    {
-      title: 'Systems',
-      icon: 'server',
-      outcome: 'Infrastructure set up, migrated and secured, with monitoring from day one.',
-      deliverables: ['Cloud', 'Networks', 'Servers', 'Backup'],
-    },
-    {
-      title: 'AI',
-      icon: 'nodes',
-      outcome: 'Answers for customers and staff, drawn from your own content and tools.',
-      deliverables: ['Chat assistants', 'Document extraction', 'Search'],
-    },
-    {
-      title: 'Automation',
-      icon: 'cycle',
-      outcome: 'Approvals, bookings and data entry that run without anyone chasing them.',
-      deliverables: ['Workflows', 'Reporting', 'RPA'],
-    },
-  ],
-  process: [
-    { phase: 'Analysis', step: 'Audit', detail: 'We review your systems, data and workflows. The findings are yours even if you stop here.' },
-    { phase: 'Opening', step: 'Plan', detail: 'You get an architecture, a price and a schedule of checkpoints to approve.' },
-    { phase: 'Middlegame', step: 'Build', detail: 'Working software every sprint, reviewed with you. Priorities can change along the way.' },
-    { phase: 'Endgame', step: 'Handover', detail: 'We transfer the documentation and credentials, and train your team. Support afterwards is optional.' },
-  ],
+  // Services live in shared/services.ts and the delivery process in
+  // shared/brand.ts: both describe the company, not the founder.
   contact: {
     email: 'chesteragsamosam@gmail.com',
     phone: '+63 962 690 8392',
@@ -176,12 +146,12 @@ export const profile = {
   },
   chat: {
     intro:
-      "Hi, I'm Chester's AI twin. Through CAISSA I build software, AI assistants, and automations for businesses. Tell me what your business does and I'll suggest what AI could take off your plate.",
+      "Hi, I'm Chester's AI twin. Through CAISSA I build custom web applications and business systems — and AI features where they actually help. Tell me what your business does, or what process is eating your team's time, and I'll tell you what I'd build.",
     starters: [
-      { label: 'I run a restaurant', prompt: 'I run a restaurant. What could AI do for me?' },
-      { label: 'I sell online', prompt: 'I have an online store. How could an AI assistant help me sell more?' },
-      { label: 'How it works', prompt: 'How does a project with you work, from first message to launch?' },
-      { label: 'May negosyo ako', prompt: 'May maliit akong negosyo dito sa Pilipinas. Paano makakatulong ang AI sa akin?', lang: 'fil' },
+      { label: 'I need a booking system', prompt: 'I take bookings by phone and Facebook message. What would you build for me?' },
+      { label: 'We run on spreadsheets', prompt: 'Our operations run on shared spreadsheets and it is becoming a mess. What kind of system should we have instead?' },
+      { label: 'How a project works', prompt: 'How does a project with you work, from first call to launch?' },
+      { label: 'May negosyo ako', prompt: 'May maliit akong negosyo dito sa Pilipinas. Anong software ang maaari mong gawin para sa amin?', lang: 'fil' },
     ],
   },
   languages: [

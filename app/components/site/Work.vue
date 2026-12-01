@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { demos } from '#shared/demos'
+
+// The AI assistant demonstrations. Used on the AI service page, not the home
+// page: on the home page these four cards made the practice read as an AI shop.
 </script>
 
 <template>
-  <section id="work" class="section bg-cloud">
+  <section id="demo-writeups" class="section bg-cloud">
     <div class="section-wrap">
       <div class="mb-7 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
         <div>
-          <p class="eyebrow">Demo projects</p>
-          <h2 class="h2">AI assistants for four <br class="hidden lg:block">kinds of business.</h2>
+          <p class="eyebrow">Demonstrations</p>
+          <h2 class="h2">Four assistants, four kinds of business.</h2>
+          <p class="mt-4.5 max-w-[38.75rem] text-mute">
+            Each one is working software built around a fictional business, so it can be shown
+            publicly. Read how it was put together, or try it live above.
+          </p>
         </div>
-        <NuxtLink to="/#demos" class="btn btn-ink btn-s">Try them live</NuxtLink>
+        <NuxtLink to="#demos" class="btn btn-ink btn-s shrink-0">Try them live</NuxtLink>
       </div>
       <div class="grid gap-4 md:grid-cols-2 lg:gap-6">
         <SiteWorkCard v-for="(d, i) in demos" :key="d.slug" :demo="d" :pattern="i" />

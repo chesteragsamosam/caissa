@@ -62,7 +62,19 @@ export default defineNuxtConfig({
     preset: 'github-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/about', '/cover-letter'],
+      // Listed explicitly so a route is still generated if nothing links to it.
+      routes: [
+        '/',
+        '/about',
+        '/cover-letter',
+        '/services',
+        '/services/web-software-development',
+        '/services/ai-solutions',
+        '/services/it-infrastructure',
+        '/services/technology-consulting',
+        '/solutions',
+        '/portfolio',
+      ],
     },
   },
   runtimeConfig: {

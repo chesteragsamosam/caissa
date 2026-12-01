@@ -13,7 +13,12 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
         <SiteMark :size="66" />
         <div>
           <p class="statement">
-            Named after Caissa, the goddess of chess. C and A are the founder’s initials; the rest is Intelligent Software System &amp; Automation.
+            We are a software practice, not an agency with a sales team. You talk to the engineer
+            who designs, builds and supports your system.
+          </p>
+          <p class="mt-4 text-mute">
+            Named after Caissa, the goddess of chess. C and A are the founder’s initials; the rest is
+            Intelligent Software System &amp; Automation.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
             <div class="flex items-center gap-3.25">

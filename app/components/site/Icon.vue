@@ -1,6 +1,9 @@
 <script setup lang="ts">
-// The line icons from the CAISSA brand sheet.
-const paths = {
+import type { IconName } from '#shared/icons'
+
+// The line icons from the CAISSA brand sheet. Every name in shared/icons.ts
+// needs an entry here.
+const paths: Record<IconName, readonly string[]> = {
   code: ['M9 7 3 13l6 6', 'M15 7l6 6-6 6'],
   server: ['M5 4h14a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M5 14h14a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z', 'M7 7h.01M7 17h.01'],
   nodes: ['M14.4 5a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0z', 'M7.4 17a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0z', 'M21.4 17a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0z', 'M12 7.4 6.6 14.9M12 7.4l5.4 7.5M7.4 17h9.2'],
@@ -12,9 +15,20 @@ const paths = {
   mail: ['M5.5 5.5h13A2.5 2.5 0 0 1 21 8v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16V8a2.5 2.5 0 0 1 2.5-2.5z', 'M3.8 7 12 13l8.2-6'],
   phone: ['M5 3.8h3.8l1.7 4.2-2.3 1.6a11 11 0 0 0 5.2 5.2l1.6-2.3 4.2 1.7V18c0 1.3-1 2.3-2.3 2.2C9.4 19.6 4.4 14.6 3.8 6.1 3.7 4.8 4.7 3.8 5 3.8z'],
   pin: ['M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z', 'M14.6 10a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0z'],
+  window: ['M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5z', 'M3 9.3h18', 'M6.2 7.1h.01M8.6 7.1h.01'],
+  compass: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'M14.9 9.1l-2.1 4.8-4.8 2.1 2.1-4.8z'],
+  cart: ['M2.8 4h2.1l2.4 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.5L21 7.2H5.9', 'M10.4 19.6a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z', 'M19.2 19.6a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z'],
+  database: ['M20 6c0 1.7-3.6 3-8 3S4 7.7 4 6s3.6-3 8-3 8 1.3 8 3z', 'M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6', 'M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'],
+  plug: ['M9 3v5M15 3v5', 'M6.8 8h10.4v2.8a5.2 5.2 0 0 1-10.4 0z', 'M12 16v5'],
+  doc: ['M13.8 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.2z', 'M13.8 3v5.2H19', 'M8.6 13h6.8M8.6 16.6h4.4'],
+  search: ['M16.6 10.6a6 6 0 1 1-12 0 6 6 0 0 1 12 0z', 'M15 15l5.6 5.6'],
+  calendar: ['M5 6h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 5 6z', 'M3.5 10.4h17', 'M8.2 3v4M15.8 3v4'],
+  layers: ['M12 3l8.6 4.8L12 12.6 3.4 7.8z', 'M20.6 12.4L12 17.2 3.4 12.4', 'M20.6 16.6L12 21.4 3.4 16.6'],
+  chat: ['M21 11.4c0 4-4 7.3-9 7.3a10.6 10.6 0 0 1-2.7-.3L5.1 21l1.1-3.7A7 7 0 0 1 3 11.4C3 7.4 7 4.1 12 4.1s9 3.3 9 7.3z'],
+  spark: ['M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7z', 'M18.4 15.6l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z'],
 } as const
 
-withDefaults(defineProps<{ name: 'code' | 'server' | 'nodes' | 'cycle' | 'shield' | 'clock' | 'bars' | 'people' | 'mail' | 'phone' | 'pin', size?: number, weight?: number }>(), { size: 23, weight: 1.9 })
+withDefaults(defineProps<{ name: IconName, size?: number, weight?: number }>(), { size: 23, weight: 1.9 })
 </script>
 
 <template>
