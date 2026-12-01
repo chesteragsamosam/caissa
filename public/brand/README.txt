@@ -75,6 +75,20 @@ If you re-cut this cover or make one for another network, keep to the same
 rule: nothing that must be read goes in the outer edges or the bottom-left.
 
 
+ONE MARK, ONE GEOMETRY
+
+Everything here is drawn from a single mark. New artwork — social posts,
+decks, print, anything — should place a file from svg/ rather than redraw it.
+
+The current mark: the circuit trace leaves the board's edge and ends in a ring
+with a filled centre. An older version had the trace running underneath the
+board and a hollow ring; if you have artwork showing that, it predates this
+kit and should be refreshed.
+
+The design canvas "CAISSA Logo Concepts" is upstream of this kit and holds the
+motion sheets and the Facebook post set.
+
+
 COLORS
 
 Trust Blue    #1662F0    the ring, links, actions
