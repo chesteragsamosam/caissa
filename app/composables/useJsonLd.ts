@@ -98,6 +98,7 @@ export function useJsonLd() {
     })),
     'sameAs': [
       profile.contact.linkedin,
+      profile.contact.portfolio,
       'https://github.com/chesteragsamosam',
     ],
     'knowsAbout': profile.skills.flatMap(s => [...s.items]),

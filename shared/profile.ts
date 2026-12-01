@@ -123,6 +123,8 @@ export const profile = {
     phoneHref: 'tel:+639626908392',
     linkedin: 'https://www.linkedin.com/in/chesteragsamosam',
     linkedinLabel: 'linkedin.com/in/chesteragsamosam',
+    portfolio: 'https://chesteragsamosam.github.io/chesteragsamosam/',
+    portfolioLabel: 'chesteragsamosam.github.io/chesteragsamosam',
   },
   resume: {
     file: '/Chester%20Agsamosam%20Resume.pdf',

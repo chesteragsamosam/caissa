@@ -6,7 +6,7 @@ const { siteUrl } = useJsonLd()
 
 usePageSeo({
   title: 'Portfolio | Software Projects & Demonstrations | CAISSA',
-  description: 'Working software from CAISSA: our own statically generated site on edge infrastructure, and four live AI assistant demonstrations built around fictional businesses. Plus the production delivery history behind the practice.',
+  description: 'Working software from CAISSA: our own statically generated site on edge infrastructure, and twelve live AI assistant demonstrations built around fictional businesses. Plus the production delivery history behind the practice.',
   path: '/portfolio/',
   crumb: 'Portfolio',
   graph: [{

@@ -115,8 +115,8 @@ function onKeydown(event: KeyboardEvent) {
         aria-controls="digital-twin-chat"
         @click="open = !open"
       >
-        <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-accent" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 7.5c0-2.8 2.5-5 5.5-5s5.5 2.2 5.5 5-2.5 5-5.5 5c-.8 0-1.6-.1-2.3-.4L2.5 13l.8-2.6c-.5-.8-.8-1.8-.8-2.9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-white" aria-hidden="true">
+          <SiteMark :size="26" motion="scroll" />
         </span>
         {{ open ? 'Close chat' : 'Ask my AI twin' }}
       </button>

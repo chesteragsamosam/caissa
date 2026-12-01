@@ -114,8 +114,16 @@ export const brand = {
 
 /** Which disciplines each live demo draws on, shown as pills. */
 export const DEMO_DISCIPLINES: Record<DemoSlug, string[]> = {
-  'ai-receptionist': ['Web App', 'AI'],
+  'ai-receptionist': ['Booking System', 'AI'],
+  'clinic-desk': ['Booking System', 'AI'],
+  'resort-desk': ['Booking System', 'AI'],
+  'aircon-quote': ['Web App', 'AI'],
+  'school-advisor': ['Web App', 'AI'],
   'shop-assistant': ['E-commerce', 'AI'],
-  'lead-agent': ['Web App', 'AI'],
+  'cargo-tracker': ['Integration', 'AI'],
   'docs-copilot': ['Integration', 'AI'],
+  'policy-copilot': ['Integration', 'AI'],
+  'it-helpdesk': ['Systems', 'AI'],
+  'lead-agent': ['Web App', 'AI'],
+  'hr-screener': ['Automation', 'AI'],
 }

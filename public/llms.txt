@@ -46,6 +46,7 @@ CAISSA publishes working software that visitors can use, rather than screenshots
 - **Current employment:** Development Specialist (also Frontend Developer title) at Ascendion (2021 — Present), alongside CAISSA
 - **GitHub:** https://github.com/chesteragsamosam
 - **LinkedIn:** https://www.linkedin.com/in/chesteragsamosam
+- **Personal portfolio:** https://chesteragsamosam.github.io/chesteragsamosam/
 
 ## Key Pages
 
@@ -54,11 +55,11 @@ CAISSA publishes working software that visitors can use, rather than screenshots
 - [Web & Software Development](https://caissaits.com/services/web-software-development/): The primary service. Custom web applications, business management systems, booking systems, e-commerce, customer portals, APIs.
 - [IT Infrastructure & Integration](https://caissaits.com/services/it-infrastructure/): Cloud deployment, servers, databases, integrations, maintenance, monitoring.
 - [Technology Consulting](https://caissaits.com/services/technology-consulting/): Technical planning, architecture, digital transformation, modernisation, assessments.
-- [AI & Intelligent Solutions](https://caissaits.com/services/ai-solutions/): AI capabilities and the four live demonstrations, which are tried on this page.
+- [AI & Intelligent Solutions](https://caissaits.com/services/ai-solutions/): AI capabilities and the twelve live demonstrations, which are tried on this page.
 - [Solutions](https://caissaits.com/solutions/): Six common business problems, what gets built for each, and what changes afterwards.
 - [Portfolio](https://caissaits.com/portfolio/): Working software, with the problem, what was built, key features and technologies for each.
 - [About CAISSA](https://caissaits.com/about/): What the name means, how the practice works, capabilities, and the founder.
-- [AI demonstration write-ups](https://caissaits.com/work/ai-receptionist/): One page per demonstration (also /work/shop-assistant/, /work/lead-agent/, /work/docs-copilot/) with the problem, what was built, and sample conversations. Try them live at /services/ai-solutions/?demo=<slug>#demos.
+- [AI demonstration write-ups](https://caissaits.com/work/ai-receptionist/): One page per demonstration, with the problem, what was built, and sample conversations. Twelve in total: ai-receptionist, clinic-desk, resort-desk, aircon-quote, school-advisor, shop-assistant, cargo-tracker, docs-copilot, policy-copilot, it-helpdesk, lead-agent, hr-screener, each at /work/<slug>/. Try them live at /services/ai-solutions/?demo=<slug>#demos.
 - [Cover Letter](https://caissaits.com/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
 - [Full LLM Context](https://caissaits.com/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
 

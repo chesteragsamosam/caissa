@@ -30,7 +30,7 @@ const titles: Record<string, { title: string, description: string }> = {
   },
   'ai-solutions': {
     title: 'AI Integration & Intelligent Solutions | CAISSA',
-    description: 'AI assistants, chatbots, intelligent search, document processing and workflow automation, added to business software where they remove real work. Try four live demonstrations.',
+    description: 'AI assistants, chatbots, intelligent search, document processing and workflow automation, built into your business software. Try twelve live demonstrations across booking, retail, logistics, HR, support and more.',
   },
   'it-infrastructure': {
     title: 'IT Infrastructure, Cloud & System Integration | CAISSA',

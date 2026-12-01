@@ -1,0 +1,129 @@
+/*
+  Board Core mark — motion system.
+  Ported from the CAISSA logo canvas (Motion 1 & 2).
+
+  The base rules below ARE the finished logo. Animation only layers on top, so
+  a browser without animation support, a failed script or reduced-motion all
+  land on the correct static mark rather than an empty one.
+*/
+
+.cmark {
+  --cm-blue: #1662F0;
+  --cm-navy: #0B1F44;
+  --cm-cyan: #12B8E8;
+  --cm-dur: 2400ms;
+  --cm-ease: cubic-bezier(.2, .9, .1, 1);    /* board pieces sliding home */
+  --cm-sweep: cubic-bezier(.62, .03, .3, 1); /* the pawn move and its trail */
+  --cm-slide: cubic-bezier(.4, .02, .18, 1); /* the two rings turning home */
+  display: block;
+  overflow: visible;
+}
+
+/* The mark never scales: the rings only turn, the board pieces only slide.
+   The origin must be stated, or the halves turn about the viewBox corner. */
+.cmark-core,
+.cmark-shell,
+.cmark-pawn,
+.cmark-sq {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+
+.cmark-body {
+  fill: none;
+  stroke: var(--cm-navy);
+  stroke-width: 32;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.cmark-notch { fill: var(--cm-navy); }
+.cmark-armor { fill: var(--cm-blue); }
+.cmark-trace {
+  fill: none;
+  stroke: var(--cm-cyan);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.cmark-pawn-base { fill: none; stroke: var(--cm-cyan); stroke-width: 3.4; }
+.cmark-pawn-top { fill: var(--cm-cyan); }
+.cmark-sq--1,
+.cmark-sq--4 { fill: var(--cm-navy); }
+.cmark-sq--2,
+.cmark-sq--3 { fill: var(--cm-cyan); }
+
+/* On navy the ring keeps its blue and the notches go Cloud. The hairline
+   between them is cut by the mask in the component on either ground, so
+   nothing here paints it. */
+.cmark--dark { --cm-navy: #EEF4FF; }
+
+/* ---------- the assemble sequence ---------- */
+@keyframes cm-body-in { 0% { transform: rotate(-360deg); } 46%, 100% { transform: rotate(0deg); } }
+@keyframes cm-shell-in { 0% { transform: rotate(360deg); } 46%, 100% { transform: rotate(0deg); } }
+@keyframes cm-sq1-in { 0%, 48% { transform: translate(-22px, -22px); } 60%, 100% { transform: translate(0, 0); } }
+@keyframes cm-sq2-in { 0%, 51% { transform: translate(22px, -22px); } 63%, 100% { transform: translate(0, 0); } }
+@keyframes cm-sq3-in { 0%, 54% { transform: translate(-22px, 22px); } 66%, 100% { transform: translate(0, 0); } }
+@keyframes cm-sq4-in { 0%, 57% { transform: translate(22px, 22px); } 69%, 100% { transform: translate(0, 0); } }
+@keyframes cm-trace-in { 0%, 72% { stroke-dashoffset: 100; } 86%, 100% { stroke-dashoffset: 0; } }
+@keyframes cm-pawn-in {
+  0%, 69% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+  0%, 72% { transform: translateX(-45px); }
+  86%, 100% { transform: translateX(0); }
+}
+
+/* ---------- reveal: plays on entry, replays on each re-entry ----------
+   The component adds .cm-in when the mark is in view and drops it when it
+   leaves, which rewinds the sequence ready for the next time. */
+.cmark--reveal.cm-in .cmark-core { animation: cm-body-in var(--cm-dur) var(--cm-slide) both; }
+.cmark--reveal.cm-in .cmark-shell { animation: cm-shell-in var(--cm-dur) var(--cm-slide) both; }
+.cmark--reveal.cm-in .cmark-trace { animation: cm-trace-in var(--cm-dur) var(--cm-sweep) both; }
+.cmark--reveal.cm-in .cmark-pawn { animation: cm-pawn-in var(--cm-dur) var(--cm-sweep) both; }
+.cmark--reveal.cm-in .cmark-sq--1 { animation: cm-sq1-in var(--cm-dur) var(--cm-ease) both; }
+.cmark--reveal.cm-in .cmark-sq--2 { animation: cm-sq2-in var(--cm-dur) var(--cm-ease) both; }
+.cmark--reveal.cm-in .cmark-sq--3 { animation: cm-sq3-in var(--cm-dur) var(--cm-ease) both; }
+.cmark--reveal.cm-in .cmark-sq--4 { animation: cm-sq4-in var(--cm-dur) var(--cm-ease) both; }
+
+/* ---------- scroll: the page turns the mark ----------
+   It never assembles and never comes apart. While the page moves, the two
+   rings counter-rotate by the distance scrolled and the board slides a cell
+   at a time; when it stops, the rings settle on a whole turn so the mark is
+   always itself at rest. One value, --cm-spin, carries the rotation.
+*/
+.cmark--scroll { --cm-spin: 0deg; }
+.cmark--scroll .cmark-shell { transform: rotate(var(--cm-spin)); }
+.cmark--scroll .cmark-core { transform: rotate(calc(var(--cm-spin) * -1)); }
+
+/* No transition while scrolling: the rings track the page exactly. The ease
+   is added only for the settle, so the last part-turn resolves smoothly. */
+.cmark--scroll.cm-settle .cmark-shell,
+.cmark--scroll.cm-settle .cmark-core { transition: transform .6s var(--cm-slide); }
+
+/* Each square slides to the next cell. Any step to its neighbour is along an
+   axis, so they slide square-to-square and never cut across the middle. */
+.cmark--scroll .cmark-sq { transition: transform .42s var(--cm-ease); }
+.cmark--scroll.cm-step-1 .cmark-sq--1 { transform: translate(13px, 0px); }
+.cmark--scroll.cm-step-1 .cmark-sq--2 { transform: translate(0px, 13px); }
+.cmark--scroll.cm-step-1 .cmark-sq--3 { transform: translate(0px, -13px); }
+.cmark--scroll.cm-step-1 .cmark-sq--4 { transform: translate(-13px, 0px); }
+.cmark--scroll.cm-step-2 .cmark-sq--1 { transform: translate(13px, 13px); }
+.cmark--scroll.cm-step-2 .cmark-sq--2 { transform: translate(-13px, 13px); }
+.cmark--scroll.cm-step-2 .cmark-sq--3 { transform: translate(13px, -13px); }
+.cmark--scroll.cm-step-2 .cmark-sq--4 { transform: translate(-13px, -13px); }
+.cmark--scroll.cm-step-3 .cmark-sq--1 { transform: translate(0px, 13px); }
+.cmark--scroll.cm-step-3 .cmark-sq--2 { transform: translate(-13px, 0px); }
+.cmark--scroll.cm-step-3 .cmark-sq--3 { transform: translate(13px, 0px); }
+.cmark--scroll.cm-step-3 .cmark-sq--4 { transform: translate(0px, -13px); }
+
+/* ---------- accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cmark,
+  .cmark * { animation: none !important; transition: none !important; }
+  .cmark .cmark-core,
+  .cmark .cmark-shell,
+  .cmark .cmark-pawn,
+  .cmark .cmark-board,
+  .cmark .cmark-sq { transform: none; opacity: 1; }
+  .cmark .cmark-trace { stroke-dashoffset: 0; }
+}

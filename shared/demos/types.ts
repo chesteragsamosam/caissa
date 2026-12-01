@@ -1,4 +1,17 @@
-export const DEMO_SLUGS = ['ai-receptionist', 'shop-assistant', 'lead-agent', 'docs-copilot'] as const
+export const DEMO_SLUGS = [
+  'ai-receptionist',
+  'clinic-desk',
+  'resort-desk',
+  'aircon-quote',
+  'school-advisor',
+  'shop-assistant',
+  'cargo-tracker',
+  'docs-copilot',
+  'policy-copilot',
+  'it-helpdesk',
+  'lead-agent',
+  'hr-screener',
+] as const
 
 export type DemoSlug = typeof DEMO_SLUGS[number]
 
@@ -10,7 +23,19 @@ export type PreviewLine = { role: 'user' | 'assistant', content: string }
 export type DemoLang = 'en' | 'fil'
 
 /** Visual identity of the fictional brand: see app/assets/css/demo-themes.css. */
-export type DemoTheme = 'kawali' | 'trail' | 'harbor' | 'ledger'
+export type DemoTheme =
+  | 'kawali'
+  | 'batis'
+  | 'casaverde'
+  | 'breeze'
+  | 'alon'
+  | 'trail'
+  | 'bayan'
+  | 'ledger'
+  | 'sentra'
+  | 'northwind'
+  | 'harbor'
+  | 'vellum'
 
 export type Starter = { label: string, prompt: string, lang?: DemoLang }
 
@@ -33,6 +58,8 @@ export type DemoMeta = {
     tint: string
   }
   summary: string
+  /** Headline for the problem section. Falls back to the audience's own. */
+  pain?: string
   /** What this replaces for a real business. */
   problem: string
   features: string[]
@@ -45,6 +72,10 @@ export type DemoMeta = {
   /** The same kind of exchange in Filipino/Taglish. */
   previewFil: PreviewLine[]
   placeholder: string
+  /** Heading on the booking card, when this demo books something. */
+  bookingLabel?: string
+  /** Heading on the lead card, when this demo qualifies someone. */
+  leadLabel?: string
 }
 
 export function isDemoSlug(value: unknown): value is DemoSlug {

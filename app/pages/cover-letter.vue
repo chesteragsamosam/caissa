@@ -92,6 +92,14 @@ usePageSeo({
             >
               LinkedIn
             </a>
+            <a
+              :href="profile.contact.portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link"
+            >
+              Personal portfolio
+            </a>
           </div>
         </div>
       </article>
