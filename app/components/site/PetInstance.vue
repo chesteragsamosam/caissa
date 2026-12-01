@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { inject, computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { usePetPhysics, type InteractionType } from '~/composables/usePetPhysics'
 import { usePetBehavior } from '~/composables/usePetBehavior'
+import { usePetSurface } from '~/composables/usePetSurface'
 
 interface Props {
+  /** Brand colour for the shell and its features. */
   color: string
+  /** Lighter tint of the same colour, for the parts that touch a dark ground. */
+  colorLight: string
   size?: number
   targetX: number
   targetY: number
@@ -18,15 +22,19 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const mousePos = inject<{ x: import('vue').Ref<number>, y: import('vue').Ref<number> }>('mousePos')
-const isNearContent = ref(false)
-let proximityTimer: ReturnType<typeof setInterval> | null = null
+/* Brand palette (see app/assets/css/main.css). */
+const NAVY = '#0B1F44'   // Navy Ink
+const CLOUD = '#EEF4FF'  // Cloud
+const SKY = '#9BE6FF'    // Sky
+const CYAN = '#12B8E8'   // Signal Cyan
+const BLUE = '#1662F0'   // Trust Blue
+const NAVY_LINE = '#1D3B6E'
+const LINE = '#E3ECFB'
 
 const targetX = computed(() => props.targetX)
 const targetY = computed(() => props.targetY)
 const repelX = computed(() => props.repelX)
 const repelY = computed(() => props.repelY)
-const petOpacity = computed(() => isNearContent.value ? 0.4 : 0.75)
 
 const {
   posX,
@@ -57,31 +65,71 @@ const {
   autoSpeech: computed(() => props.autoSpeech !== false)
 })
 
-let lastPlayfulRemarkAt = 0
-const PLAYFUL_REMARK_COOLDOWN = 30000
+const { isDarkGround, opacity } = usePetSurface({
+  posX,
+  posY,
+  radius: computed(() => 26 * (props.size || 1)),
+  hasBubble: computed(() => Boolean(displayedSpeech.value)),
+})
 
-function updateContentProximity() {
-  const probes = [
-    [posX.value, posY.value],
-    [posX.value - 22, posY.value],
-    [posX.value + 22, posY.value],
-  ]
-  const contentSelector = 'h1, h2, h3, h4, h5, h6, p, li, a, button, label, input, textarea, select, [role="button"]'
+/* The shell stays paper-white: it reads against navy sections and the brand
+   blues alike, and on white it is carried by its outline and shadow. Only the
+   parts that touch the ground switch to the lighter tint. */
+const groundColor = computed(() => (isDarkGround.value ? props.colorLight : props.color))
 
-  isNearContent.value = probes.some(([x, y]) => {
-    const element = document.elementFromPoint(x, y)
-    return Boolean(element?.closest(contentSelector))
-  })
+/* A soft navy shadow lifts the pet off light grounds; a sky glow does the same
+   on dark ones, so the silhouette never disappears into the page. */
+const halo = computed(() => (isDarkGround.value
+  ? `drop-shadow(0 0 10px rgb(155 230 255 / 45%)) drop-shadow(0 4px 10px rgb(11 31 68 / 35%))`
+  : `drop-shadow(0 6px 14px rgb(11 31 68 / 22%))`))
+
+const bubbleStyle = computed(() => (isDarkGround.value
+  ? { background: NAVY, color: CLOUD, boxShadow: `inset 0 0 0 1px ${NAVY_LINE}`, borderBottom: `2px solid ${props.colorLight}` }
+  : { background: '#FFFFFF', color: NAVY, boxShadow: `inset 0 0 0 1px ${LINE}`, borderBottom: `2px solid ${props.color}` }))
+
+const cheekColor = computed(() => (props.hasFlower ? SKY : groundColor.value))
+
+/* A bubble that runs off the edge of the window cannot be read, so it slides
+   back inside instead of being clipped. */
+const bubbleEl = ref<HTMLElement | null>(null)
+const bubbleWidth = ref(0)
+const viewportWidth = ref(0)
+const BUBBLE_MARGIN = 12
+
+function measureViewport() {
+  viewportWidth.value = window.innerWidth
 }
 
+watch(displayedSpeech, async () => {
+  await nextTick()
+  bubbleWidth.value = bubbleEl.value?.offsetWidth ?? 0
+})
+
 onMounted(() => {
-  updateContentProximity()
-  proximityTimer = setInterval(updateContentProximity, 200)
+  measureViewport()
+  window.addEventListener('resize', measureViewport)
 })
 
 onUnmounted(() => {
-  if (proximityTimer) clearInterval(proximityTimer)
+  window.removeEventListener('resize', measureViewport)
 })
+
+const bubbleShift = computed(() => {
+  if (!bubbleWidth.value || !viewportWidth.value) return 0
+  const scale = props.size || 1
+  const half = (bubbleWidth.value * scale) / 2
+  const left = posX.value - half
+  const right = posX.value + half
+  // The bubble lives inside the scaled wrapper, so undo the scale on the shift.
+  if (left < BUBBLE_MARGIN) return (BUBBLE_MARGIN - left) / scale
+  if (right > viewportWidth.value - BUBBLE_MARGIN) {
+    return (viewportWidth.value - BUBBLE_MARGIN - right) / scale
+  }
+  return 0
+})
+
+let lastPlayfulRemarkAt = 0
+const PLAYFUL_REMARK_COOLDOWN = 30000
 
 function triggerInteraction(type: InteractionType) {
   triggerPhysics(type)
@@ -103,10 +151,11 @@ defineExpose({
 
 <template>
   <div
-    class="fixed top-0 left-0 pointer-events-none z-40 transition-opacity duration-500"
+    class="pet-layer fixed top-0 left-0 pointer-events-none"
     :style="{
       transform: `translate3d(${posX}px, ${posY}px, 0)`,
-      opacity: petOpacity,
+      opacity,
+      filter: halo,
     }"
   >
     <div
@@ -176,30 +225,31 @@ defineExpose({
             d="M18 25 L22 25"
             :stroke="color" stroke-width="1" stroke-linecap="round"
           />
-          <line x1="20" y1="12" x2="20" y2="6" :stroke="color" stroke-width="2" />
-          <circle cx="20" cy="5" r="2" :fill="color" />
+          <line x1="20" y1="12" x2="20" y2="6" :stroke="groundColor" stroke-width="2" />
+          <circle cx="20" cy="5" r="2" :fill="groundColor" />
           <circle
-            cx="11" cy="22" r="1.5" :fill="props.hasFlower ? '#ffb6c1' : color" :opacity="props.hasFlower ? '0.6' : '0.3'"
+            cx="11" cy="22" r="1.5" :fill="cheekColor" :opacity="props.hasFlower ? '0.65' : '0.35'"
           />
           <circle
-            cx="29" cy="22" r="1.5" :fill="props.hasFlower ? '#ffb6c1' : color" :opacity="props.hasFlower ? '0.6' : '0.3'"
+            cx="29" cy="22" r="1.5" :fill="cheekColor" :opacity="props.hasFlower ? '0.65' : '0.35'"
           />
           <g v-if="props.hasFlower" transform="translate(26, 10)">
-            <line x1="4" y1="4" x2="4" y2="8" stroke="#4ade80" stroke-width="1" />
-            <circle cx="4" cy="2" r="1.5" fill="#f472b6" />
-            <circle cx="6" cy="3" r="1.5" fill="#f472b6" />
-            <circle cx="6" cy="5" r="1.5" fill="#f472b6" />
-            <circle cx="4" cy="6" r="1.5" fill="#f472b6" />
-            <circle cx="2" cy="5" r="1.5" fill="#f472b6" />
-            <circle cx="2" cy="3" r="1.5" fill="#f472b6" />
-            <circle cx="4" cy="4" r="1.2" fill="#fcd34d" />
+            <line x1="4" y1="4" x2="4" y2="8" :stroke="CYAN" stroke-width="1" />
+            <circle cx="4" cy="2" r="1.5" :fill="SKY" />
+            <circle cx="6" cy="3" r="1.5" :fill="SKY" />
+            <circle cx="6" cy="5" r="1.5" :fill="SKY" />
+            <circle cx="4" cy="6" r="1.5" :fill="SKY" />
+            <circle cx="2" cy="5" r="1.5" :fill="SKY" />
+            <circle cx="2" cy="3" r="1.5" :fill="SKY" />
+            <circle cx="4" cy="4" r="1.2" :fill="BLUE" />
           </g>
         </svg>
       </div>
       <div
         v-if="displayedSpeech"
-        class="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-medium text-ink shadow-sm ring-1 ring-line transition-all duration-500"
-        :style="{ borderBottom: `2px solid ${color}` }"
+        ref="bubbleEl"
+        class="pet-bubble absolute -top-9 left-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium"
+        :style="{ ...bubbleStyle, transform: `translateX(calc(-50% + ${bubbleShift}px))` }"
       >
         {{ displayedSpeech }}
       </div>
@@ -208,7 +258,12 @@ defineExpose({
 </template>
 
 <style scoped>
-div {
-  will-change: transform;
+.pet-layer {
+  will-change: transform, opacity, filter;
+  transition: opacity 450ms ease, filter 450ms ease;
+}
+
+.pet-bubble {
+  transition: background 450ms ease, color 450ms ease, box-shadow 450ms ease;
 }
 </style>
