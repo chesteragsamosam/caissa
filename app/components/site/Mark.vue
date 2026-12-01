@@ -22,15 +22,13 @@ const props = withDefaults(defineProps<{
   reversed?: boolean
   /**
    * none    static (the default)
-   * reveal  plays once when scrolled into view, and again on each re-entry
+   * reveal  assembles when scrolled into view, and again on each re-entry
+   * alive   never assembles: stays whole and keeps itself company, breathing
+   *         and playing the odd move while idle, leaning with the page while
+   *         the visitor scrolls
    */
-  motion?: 'none' | 'reveal'
-  /**
-   * Replay trigger for a mark that never leaves the viewport, where entering
-   * view can't drive it. Change the number and the assemble plays again.
-   */
-  play?: number
-}>(), { size: 32, reversed: false, motion: 'none', play: 0 })
+  motion?: 'none' | 'reveal' | 'alive'
+}>(), { size: 32, reversed: false, motion: 'none' })
 
 // Each instance needs its own clipPath id; duplicates would collide.
 const clipId = `cm-counter-${useId()}`
@@ -59,20 +57,47 @@ onMounted(() => {
   observer.observe(root.value)
 })
 
-// A mark that is always on screen is replayed by bumping `play` instead. The
-// class has to come off for a frame, or the browser keeps the finished
-// animation and nothing moves.
-watch(() => props.play, async (next, previous) => {
-  if (!next || next === previous || !wantsMotion()) return
-  playing.value = false
-  await nextTick()
-  void root.value?.getBoundingClientRect()
-  playing.value = true
+// `alive`: lean with the page while it moves, settle when it stops.
+const awake = ref(false)
+const lean = ref(0)
+let lastY = 0
+let settle: ReturnType<typeof setTimeout> | null = null
+let queued = false
+
+function readScroll() {
+  queued = false
+  const y = window.scrollY
+  const delta = y - lastY
+  lastY = y
+  // Clamp hard: this is a lean, not a spin.
+  lean.value = Math.max(-12, Math.min(12, delta * 0.6))
+  awake.value = true
+  if (settle) clearTimeout(settle)
+  settle = setTimeout(() => {
+    lean.value = 0
+    // Hold the lean class long enough for the transform to ease back to rest,
+    // or the breath would resume mid-lean and snap.
+    settle = setTimeout(() => { awake.value = false }, 480)
+  }, 160)
+}
+
+function onScroll() {
+  if (queued) return
+  queued = true
+  requestAnimationFrame(readScroll)
+}
+
+onMounted(() => {
+  if (props.motion !== 'alive' || !wantsMotion()) return
+  lastY = window.scrollY
+  window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onBeforeUnmount(() => {
   observer?.disconnect()
   observer = null
+  window.removeEventListener('scroll', onScroll)
+  if (settle) clearTimeout(settle)
 })
 </script>
 
@@ -85,9 +110,12 @@ onBeforeUnmount(() => {
     class="cmark shrink-0"
     :class="[
       reversed && 'cmark--dark',
-      (motion === 'reveal' || play > 0) && 'cmark--reveal',
+      motion === 'reveal' && 'cmark--reveal',
+      motion === 'alive' && 'cmark--alive',
       playing && 'cm-in',
+      awake && 'cm-awake',
     ]"
+    :style="motion === 'alive' ? { '--cm-lean': `${lean}deg` } : undefined"
     aria-hidden="true"
   >
     <defs>

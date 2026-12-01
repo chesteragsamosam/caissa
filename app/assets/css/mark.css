@@ -89,6 +89,68 @@
 .cmark--reveal.cm-in .cmark-sq--3 { animation: cm-sq3-in var(--cm-dur) var(--cm-ease) both; }
 .cmark--reveal.cm-in .cmark-sq--4 { animation: cm-sq4-in var(--cm-dur) var(--cm-ease) both; }
 
+/* ---------- alive: the mark stays whole and keeps itself company ----------
+   Never assembles, never breaks apart. Two behaviours:
+
+   idling    a slow breath, and every so often it plays a move. The board is
+             turned a half-turn, which lands the same colours back in the same
+             cells, so a "move" always resolves to the correct logo.
+   scrolling it leans with the page. JS writes --cm-lean in degrees from the
+             scroll delta; the rings counter-rotate into it and settle back
+             when the page stops. The breath is paused meanwhile so the two
+             never fight over the same transform.
+*/
+.cmark--alive { --cm-lean: 0deg; }
+
+@keyframes cm-breathe-b {
+  0%, 52%, 100% { transform: rotate(0deg); }
+  60% { transform: rotate(-1.6deg); }
+  68% { transform: rotate(0deg); }
+}
+@keyframes cm-breathe-s {
+  0%, 52%, 100% { transform: rotate(0deg); }
+  60% { transform: rotate(1.6deg); }
+  68% { transform: rotate(0deg); }
+}
+/* the move: a half-turn of the board, held still either side of it */
+@keyframes cm-play-board {
+  0%, 78% { transform: rotate(0deg); }
+  92%, 100% { transform: rotate(180deg); }
+}
+/* the node drifts out along its trace and comes back */
+@keyframes cm-play-pawn {
+  0%, 56%, 100% { transform: translateX(0); }
+  64% { transform: translateX(2.5px); }
+  74% { transform: translateX(0); }
+}
+
+.cmark--alive .cmark-board { transform-box: view-box; transform-origin: 60px 60px; }
+.cmark--alive .cmark-body { animation: cm-breathe-b 9s var(--cm-slide) infinite; }
+.cmark--alive .cmark-shell { animation: cm-breathe-s 9s var(--cm-slide) infinite; }
+.cmark--alive .cmark-board { animation: cm-play-board 9s var(--cm-ease) infinite; }
+.cmark--alive .cmark-pawn { animation: cm-play-pawn 9s var(--cm-sweep) infinite; }
+
+/* scrolling: the breath stands down and the mark leans into the movement.
+   The breath has to be cancelled, not paused: a paused animation still holds
+   its transform, and an animated value beats a plain declaration, so the lean
+   below would never render. The board keeps its own animation either way, so
+   a move already under way finishes instead of snapping. */
+.cmark--alive.cm-awake .cmark-body,
+.cmark--alive.cm-awake .cmark-shell,
+.cmark--alive.cm-awake .cmark-pawn { animation: none; }
+.cmark--alive.cm-awake .cmark-body {
+  transform: rotate(calc(var(--cm-lean) * -1));
+  transition: transform .45s var(--cm-slide);
+}
+.cmark--alive.cm-awake .cmark-shell {
+  transform: rotate(var(--cm-lean));
+  transition: transform .45s var(--cm-slide);
+}
+.cmark--alive.cm-awake .cmark-pawn {
+  transform: translateX(calc(var(--cm-lean) * 0.22));
+  transition: transform .45s var(--cm-sweep);
+}
+
 /* ---------- accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   .cmark,
@@ -96,6 +158,7 @@
   .cmark .cmark-body,
   .cmark .cmark-shell,
   .cmark .cmark-pawn,
+  .cmark .cmark-board,
   .cmark .cmark-sq { transform: none; opacity: 1; }
   .cmark .cmark-trace { stroke-dashoffset: 0; }
 }
