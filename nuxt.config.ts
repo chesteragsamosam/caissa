@@ -31,6 +31,15 @@ export default defineNuxtConfig({
         { name: 'application-name', content: 'CAISSA' },
         { name: 'publisher', content: 'CAISSA Information Technology Services' },
       ],
+      script: [
+        {
+          // Marks the document as scripted before first paint, which is what
+          // lets the page loader exist at all: with scripts off nothing would
+          // ever take it down, so it stays hidden. See SitePageLoader.
+          innerHTML: 'document.documentElement.classList.add("js")',
+          tagPosition: 'head',
+        },
+      ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
         { rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` },

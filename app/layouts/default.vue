@@ -8,5 +8,7 @@
       <SiteFooter />
     </div>
     <SiteChat />
+    <!-- Last, so it sits above the nav, the pets and the chat launcher. -->
+    <SitePageLoader />
   </div>
 </template>
