@@ -85,6 +85,12 @@ with a filled centre. An older version had the trace running underneath the
 board and a hollow ring; if you have artwork showing that, it predates this
 kit and should be refreshed.
 
+The hairline between the ring and the notches is a CUT, not a white line. It
+is removed from the artwork, so it shows whatever sits behind the mark: white
+on a white page, the section colour on a tinted one, and nothing at all in a
+transparent PNG. Do not fill it in, and do not place a white-lined older
+version on a coloured ground.
+
 The design canvas "CAISSA Logo Concepts" is upstream of this kit and holds the
 motion sheets and the Facebook post set.
 

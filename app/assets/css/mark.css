@@ -11,7 +11,6 @@
   --cm-blue: #1662F0;
   --cm-navy: #0B1F44;
   --cm-cyan: #12B8E8;
-  --cm-sep: #FFFFFF;
   --cm-dur: 2400ms;
   --cm-ease: cubic-bezier(.2, .9, .1, 1);    /* board pieces sliding home */
   --cm-sweep: cubic-bezier(.62, .03, .3, 1); /* the pawn move and its trail */
@@ -39,12 +38,6 @@
 }
 .cmark-notch { fill: var(--cm-navy); }
 .cmark-armor { fill: var(--cm-blue); }
-.cmark-sep {
-  fill: none;
-  stroke: var(--cm-sep);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
 .cmark-trace {
   fill: none;
   stroke: var(--cm-cyan);
@@ -60,11 +53,10 @@
 .cmark-sq--2,
 .cmark-sq--3 { fill: var(--cm-cyan); }
 
-/* On navy: the ring keeps its blue, the notches go Cloud, and the hairline
-   between them is cut out by the mask in the component rather than painted.
-   Painting it as well would fill the gap straight back in. */
+/* On navy the ring keeps its blue and the notches go Cloud. The hairline
+   between them is cut by the mask in the component on either ground, so
+   nothing here paints it. */
 .cmark--dark { --cm-navy: #EEF4FF; }
-.cmark--dark .cmark-sep { display: none; }
 
 /* ---------- the assemble sequence ---------- */
 @keyframes cm-body-in { 0% { transform: rotate(-360deg); } 46%, 100% { transform: rotate(0deg); } }

@@ -36,7 +36,10 @@ artwork must use it rather than redrawing it:
 - `public/brand/png/`, `public/brand/social/` — exports of those masters.
 
 Current geometry: the circuit trace is `M73 60H97` and the node is a ring at
-`cx=105 r=7.5` with a filled `r=3.4` centre. Older artwork has the trace
+`cx=105 r=7.5` with a filled `r=3.4` centre. The hairline between the ring and
+the notches is cut out by a mask rather than painted, on light and dark alike,
+so it shows the ground behind the mark and is truly empty in a transparent
+export. Older artwork has the trace
 running under the board (`M60 60H103`) and a hollow node — that version is
 retired. When in doubt, copy a file from `public/brand/svg/` instead of
 hand-writing the paths.

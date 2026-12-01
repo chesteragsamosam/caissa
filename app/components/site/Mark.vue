@@ -124,11 +124,12 @@ onBeforeUnmount(() => {
       <clipPath :id="clipId">
         <circle cx="60" cy="60" r="20" />
       </clipPath>
-      <!-- On dark grounds the hairline between ring and notches is cut away
-           rather than painted, so the gap shows the ground behind the mark.
-           The cutting path carries .cmark-shell, so it turns with the ring and
-           the gap stays on the notch edge all through the animation. -->
-      <mask v-if="reversed" :id="cutId" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <!-- The hairline between ring and notches is cut out of the artwork,
+           never painted, so the gap shows whatever is behind the mark: the
+           page, a tinted section, or nothing at all in a transparent export.
+           The cutting path carries .cmark-core, so it turns with the notches
+           and the gap stays on their edge all through the animation. -->
+      <mask :id="cutId" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
         <rect width="120" height="120" fill="#FFFFFF" />
         <path
           class="cmark-core"
@@ -140,13 +141,12 @@ onBeforeUnmount(() => {
         />
       </mask>
     </defs>
-    <g :mask="reversed ? `url(#${cutId})` : undefined">
+    <g :mask="`url(#${cutId})`">
     <g class="cmark-shell">
       <path class="cmark-armor" d="M98.64 94.79A52 52 0 1 1 98.64 25.21L74.86 46.62A20 20 0 1 0 74.86 73.38Z" />
     </g>
     <g class="cmark-core">
       <path class="cmark-notch" d="M41.36 108.55A52 52 0 0 1 8.00 60.00L24.00 60.00A36 36 0 0 0 47.10 93.61ZM41.36 11.45A52 52 0 0 1 98.64 25.21L86.75 35.91A36 36 0 0 0 47.10 26.39Z" />
-      <path class="cmark-sep" d="M41.36 108.55A52 52 0 0 1 8.00 60.00L24.00 60.00A36 36 0 0 0 47.10 93.61ZM41.36 11.45A52 52 0 0 1 98.64 25.21L86.75 35.91A36 36 0 0 0 47.10 26.39Z" />
     </g>
     <path class="cmark-trace" pathLength="100" d="M73 60H97" />
     <g class="cmark-pawn">
