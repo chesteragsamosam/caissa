@@ -81,7 +81,6 @@ usePageSeo({
         <div data-quiet>
           <p class="eyebrow">
             <NuxtLink to="/services/" class="transition-colors hover:text-white">Services</NuxtLink>
-            <span v-if="service.tier === 'secondary'" class="text-haze-dim"> · Additional capability</span>
           </p>
           <h1 class="display max-w-[50rem]">{{ service.title }}</h1>
           <p class="lede mt-6 !max-w-[43.75rem]">{{ service.intro }}</p>

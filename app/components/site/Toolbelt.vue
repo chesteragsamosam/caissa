@@ -1,14 +1,16 @@
 <script setup lang="ts">
-// Ordered to read as a web-and-software stack first.
-const tools = ['TypeScript', 'Vue & Nuxt', 'Laravel', 'MySQL', 'Tailwind CSS', 'Cloudflare']
+import { stack } from '#shared/tech'
 </script>
 
 <template>
   <section class="section-s" aria-labelledby="tools-heading">
     <div class="section-wrap">
-      <h2 id="tools-heading" class="mb-7 text-center text-[0.8125rem] font-bold uppercase tracking-[0.17em] text-dim">Built with</h2>
-      <ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:justify-between">
-        <li v-for="tool in tools" :key="tool" class="text-[1.0625rem] font-bold tracking-[0.04em] text-[#6B7C9C]">{{ tool }}</li>
+      <h2 id="tools-heading" class="mb-8 text-center text-[0.8125rem] font-bold uppercase tracking-[0.17em] text-dim">Built with</h2>
+      <ul class="flex flex-wrap items-center justify-center gap-x-9 gap-y-5 lg:justify-between lg:gap-x-6">
+        <li v-for="tool in stack" :key="tool.label" class="flex items-center gap-2.5">
+          <SiteTechLogo :name="tool.logo" :size="26" />
+          <span class="text-[1.0625rem] font-bold tracking-[0.01em] text-[#44557A]">{{ tool.label }}</span>
+        </li>
       </ul>
     </div>
   </section>

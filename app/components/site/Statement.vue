@@ -13,8 +13,8 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
         <SiteMark :size="66" />
         <div>
           <p class="statement">
-            We are a software practice, not an agency with a sales team. You talk to the engineer
-            who designs, builds and supports your system.
+            You talk directly to the engineer who designs, builds and supports your system, from
+            the first conversation through to the years after launch.
           </p>
           <p class="mt-4 text-mute">
             Named after Caissa, the goddess of chess. C and A are the founder’s initials; the rest is

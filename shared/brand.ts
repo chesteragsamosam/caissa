@@ -24,7 +24,7 @@ export const brand = {
     'We design and develop custom web applications, business systems and digital solutions tailored to your business needs.',
   /** One-paragraph definition, for search engines and AI assistants. */
   summary:
-    'CAISSA Information Technology Services is a software development and IT solutions company based in Lipa City, Philippines, working with clients locally and internationally. We build custom web applications, business management systems, booking platforms, e-commerce sites, customer portals and APIs, and we handle the cloud infrastructure and integrations around them. AI features are offered as an enhancement to those systems where they provide clear business value.',
+    'CAISSA Information Technology Services is a software development and IT solutions company based in Lipa City, Philippines, working with clients locally and internationally. We build custom web applications, business management systems, booking platforms, e-commerce sites, customer portals and APIs, and we handle the cloud infrastructure and integrations around them. We also build AI assistants and workflow automation into those systems, so they take routine questions and repetitive work off your team.',
   founderTitle: 'Founder · Software Engineer',
   letters: [
     { letter: 'C', word: 'Chester' },
@@ -35,7 +35,7 @@ export const brand = {
     { letter: 'A', word: 'Automation' },
   ],
   principles: [
-    { icon: 'shield', title: 'Audit before build', detail: 'We look at what you have first. If you do not need something new, we say so.' },
+    { icon: 'shield', title: 'Audit before build', detail: 'We look at what you have first, then recommend the shortest route to the result you want.' },
     { icon: 'clock', title: 'Checkpoints you approve', detail: 'Work is split into small steps. You can stop after any of them and keep what is built.' },
     { icon: 'bars', title: 'Full handover', detail: 'Documentation, runbooks and credentials are transferred to you. A support retainer is optional.' },
   ] satisfies ReadonlyArray<{ icon: IconName, title: string, detail: string }>,
@@ -48,12 +48,12 @@ export const brand = {
     {
       icon: 'people',
       title: 'Business-focused development',
-      detail: 'We start from how your operation runs and what it costs you today, not from a technology we want to use.',
+      detail: 'We start from how your operation runs and what it costs you today, then choose the technology that fits it.',
     },
     {
       icon: 'window',
       title: 'Tailored software solutions',
-      detail: 'Systems built to your process, rather than your process rebuilt around an off-the-shelf tool.',
+      detail: 'Systems shaped around the way your team already works, so people pick them up quickly.',
     },
     {
       icon: 'layers',
@@ -63,12 +63,12 @@ export const brand = {
     {
       icon: 'code',
       title: 'Modern technology',
-      detail: 'Current, well-supported frameworks and managed infrastructure, chosen for maintainability over novelty.',
+      detail: 'Current, well-supported frameworks and managed infrastructure, chosen to stay fast and easy to maintain.',
     },
     {
       icon: 'spark',
       title: 'Practical AI integration',
-      detail: 'AI added where it removes real work, and left out where a simpler feature would do the job better.',
+      detail: 'Assistants, automation and intelligent search built into your system, so it handles more of the routine work for you.',
     },
     {
       icon: 'cycle',

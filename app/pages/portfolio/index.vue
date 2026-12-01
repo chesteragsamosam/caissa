@@ -36,7 +36,7 @@ usePageSeo({
       <div class="section-wrap pb-14 pt-13 lg:pb-18 lg:pt-20">
         <div data-quiet>
           <p class="eyebrow">Portfolio</p>
-          <h1 class="display max-w-[50rem]">Software you can open, not screenshots.</h1>
+          <h1 class="display max-w-[50rem]">Working software you can open and use.</h1>
           <p class="lede mt-6 !max-w-[43.75rem]">{{ portfolioNote }}</p>
         </div>
       </div>
@@ -56,8 +56,8 @@ usePageSeo({
         <p class="mt-4.5 max-w-[43.75rem] text-mute">
           Alongside CAISSA, the founder has spent nine years building and maintaining production
           web applications, including five on one of the most used digital wallets in the
-          Philippines. Those systems belong to their employers and cannot be shown here, but the
-          engineering standards they demanded are the ones applied to client work.
+          Philippines. Those systems stay private to their owners, and the engineering standards
+          they demanded are the ones every client project is held to.
         </p>
 
         <ul class="mt-9 grid gap-4 md:grid-cols-3 lg:gap-6">

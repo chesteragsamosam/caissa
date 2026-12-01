@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { demos } from '#shared/demos'
+import { getService } from '#shared/services'
 
-// A deliberately compact section. The live demos used to take two full blocks
-// on the home page, which made the practice look like an AI shop; they now live
-// on the AI service page and this teaser points at them.
-//
-// Phrased as situations rather than as a list of AI product names, which is
-// already on the AI service page and in the services grid.
-const useCases = [
-  'Customers asking the same handful of questions, at all hours',
-  'Information sitting in documents nobody has time to read',
-  'Searching your own content where exact keywords never match',
-  'Repetitive admin steps between two systems',
+// Compact by design. The live demos used to take two full blocks on the home
+// page, which buried the development offer; they now live on the AI service
+// page and this section sells them from here.
+const ai = getService('ai-solutions')!
+
+const wins = [
+  'Answer customer questions from your own content, around the clock',
+  'Pull the detail out of invoices, forms and contracts automatically',
+  'Let people search your content the way they actually ask for it',
+  'Run the repetitive steps between two systems on their own',
 ]
 </script>
 
@@ -19,12 +19,13 @@ const useCases = [
   <section id="ai" class="on-dark section-s">
     <div class="section-wrap grid items-center gap-9 lg:grid-cols-[1fr_1fr] lg:gap-16">
       <div>
-        <p class="eyebrow">Additional capability</p>
-        <h2 class="h2">AI, where it earns its place.</h2>
+        <p class="eyebrow">Included as a bonus</p>
+        <h2 class="h2">Make it intelligent, too.</h2>
         <p class="lede mt-4.5 !max-w-[31.25rem]">
-          AI is something we add to software, not a product we sell on its own. When it removes
-          real work it is worth doing. When a simpler feature would serve you better, we will
-          say so.
+          Every system we build can be given an AI layer: assistants that answer
+          customers in your own words, search that understands plain questions, and
+          automation for the routine work. It is a real specialism here, and you can
+          add it at the start or once the core system is live.
         </p>
         <NuxtLink to="/services/ai-solutions/" class="btn btn-primary btn-s mt-7">
           See AI solutions and live demos
@@ -32,11 +33,11 @@ const useCases = [
       </div>
 
       <div class="rounded-[1.25rem] bg-navy-2 p-6 ring-1 ring-navy-line lg:p-8">
-        <h3 class="col-head">Where it tends to pay off</h3>
+        <h3 class="col-head">What it can do for you</h3>
         <ul class="space-y-3">
-          <li v-for="use in useCases" :key="use" class="flex items-start gap-3 text-[0.9375rem] font-medium text-haze">
+          <li v-for="win in wins" :key="win" class="flex items-start gap-3 text-[0.9375rem] font-medium text-haze">
             <SiteIcon name="spark" :size="17" :weight="2" class="mt-1 shrink-0 text-sky" />
-            {{ use }}
+            {{ win }}
           </li>
         </ul>
 
@@ -51,6 +52,7 @@ const useCases = [
             </NuxtLink>
           </li>
         </ul>
+        <p class="mt-4 text-[0.8125rem] text-haze-dim">{{ ai.items.length }} AI capabilities available across any build.</p>
       </div>
     </div>
   </section>

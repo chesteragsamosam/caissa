@@ -33,9 +33,9 @@ usePageSeo({
           <p class="eyebrow">Solutions</p>
           <h1 class="display max-w-[50rem]">Start from the problem, not the technology.</h1>
           <p class="lede mt-6 !max-w-[41.25rem]">
-            Nobody wakes up wanting a web application. They want the double-bookings to stop, or
-            the month-end scramble to go away. These are the situations we are usually called
-            about, and what we build for each.
+            Most projects begin with a business goal: take bookings online, get the month-end
+            numbers in one place, let customers serve themselves. These are the situations we are
+            most often called about, and what we build for each one.
           </p>
         </div>
       </div>

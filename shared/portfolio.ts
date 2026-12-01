@@ -99,4 +99,4 @@ export function getProject(slug: string): Project | undefined {
  * founder's employment history is in `profile.companies`.
  */
 export const portfolioNote =
-  'Everything below is software you can open and use right now. The demonstrations are built around fictional businesses so they can be shown publicly; client systems built under contract are not published here. For delivery history on large production systems, see the founder\'s professional background.'
+  'Everything below is working software you can open and use right now. The demonstrations are built around fictional businesses, which is what lets us publish them in full: you get to try the real thing rather than read a case study. Client systems stay private to their owners, and the production delivery history behind the practice is on the portfolio page.'

@@ -13,8 +13,8 @@ import { demos } from '#shared/demos'
           <p class="eyebrow">Demonstrations</p>
           <h2 class="h2">Four assistants, four kinds of business.</h2>
           <p class="mt-4.5 max-w-[38.75rem] text-mute">
-            Each one is working software built around a fictional business, so it can be shown
-            publicly. Read how it was put together, or try it live above.
+            Each one is working software built around a fictional business, which is what lets us
+            publish it in full. Try one live above, or read how it was put together.
           </p>
         </div>
         <NuxtLink to="#demos" class="btn btn-ink btn-s shrink-0">Try them live</NuxtLink>

@@ -20,7 +20,7 @@ export const profile = {
     { label: 'Remote clients, any time zone', value: 'Worldwide' },
   ],
   headline:
-    'I build custom web applications and business systems for companies in the Philippines and abroad: management systems, booking platforms, online stores, customer portals and the APIs behind them. Where it genuinely saves work, I add AI on top.',
+    'I build custom web applications and business systems for companies in the Philippines and abroad: management systems, booking platforms, online stores, customer portals and the APIs behind them. I also build AI assistants and automation into them, so they handle the routine work on their own.',
   photo: {
     src: 'portrait.jpg',
     alt: 'Black-and-white portrait of Chester Agsamosam',
@@ -91,15 +91,15 @@ export const profile = {
     },
     {
       q: 'Can you work with my existing website or system?',
-      a: 'Yes, and often that is the cheaper answer. We can add to what you have, connect it to something new, or replace parts of it in stages. We look at the current setup first and tell you honestly whether rebuilding is worth it.',
+      a: 'Yes, and often that is the most economical route. We can build on what you have, connect it to something new, or modernise it in stages. We review the current setup first and recommend the shortest path to the result you want.',
     },
     {
       q: 'Do I own the software?',
       a: 'Yes. You own the code and your data. We hand over the repository, documentation and credentials. We can host and maintain it for you, or step back once your team is comfortable running it.',
     },
     {
-      q: 'Do I have to use AI?',
-      a: 'No. AI is an option, not the product. Most of what we build is ordinary, well-made software. We suggest AI only where it removes real work — answering repeat questions, reading documents, searching your own content — and we will tell you when it is not worth it.',
+      q: 'Can you add AI to our system?',
+      a: 'Yes, and it is one of the things we do best. Assistants that answer customers from your own content, intelligent search, document processing and workflow automation can all be built into a new system or added to one you already run. It is an option rather than a requirement, so you can start with the core software and add it later.',
     },
     {
       q: 'What happens after launch?',
@@ -113,7 +113,7 @@ export const profile = {
   about: [
     'I am a software engineer. I build web applications and business systems: the thing your staff open every morning, the portal your customers log into, the store that takes your orders, and the database and APIs underneath.',
     'Nine years of that has been production work, five of them on one of the most used digital wallets in the Philippines, plus Laravel full-stack and real-time data systems. That is why what I hand over comes with error handling, logs you can read and documentation, not just a demo.',
-    'I also build AI features, and I am careful about where they belong. An assistant that answers from your own content can take real work off a team; a chatbot bolted onto a problem that needed a database fix helps nobody. The demos on this site show the former, and the chat in the corner is one of them.',
+    'On top of that I build AI into the systems I deliver: assistants that answer from your own content, search that understands plain questions, document processing, and automation for the repetitive steps. It is a genuine specialism and a real advantage for clients who want it. The demos on this site are working examples, and the chat in the corner is one of them.',
   ],
   // Services live in shared/services.ts and the delivery process in
   // shared/brand.ts: both describe the company, not the founder.
@@ -146,7 +146,7 @@ export const profile = {
   },
   chat: {
     intro:
-      "Hi, I'm Chester's AI twin. Through CAISSA I build custom web applications and business systems — and AI features where they actually help. Tell me what your business does, or what process is eating your team's time, and I'll tell you what I'd build.",
+      "Hi, I'm Chester's AI twin. Through CAISSA I build custom web applications and business systems, plus AI assistants and automation on top. Tell me what your business does, or which process takes up the most time, and I'll tell you what I'd build for you.",
     starters: [
       { label: 'I need a booking system', prompt: 'I take bookings by phone and Facebook message. What would you build for me?' },
       { label: 'We run on spreadsheets', prompt: 'Our operations run on shared spreadsheets and it is becoming a mess. What kind of system should we have instead?' },

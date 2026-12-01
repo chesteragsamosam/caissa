@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { portfolioNote, projects } from '#shared/portfolio'
+import { techLogo } from '#shared/tech'
 
 const props = withDefaults(defineProps<{ limit?: number, showLink?: boolean, showNote?: boolean, maxFeatures?: number }>(), {
   limit: 0,
@@ -17,7 +18,7 @@ const shown = computed(() => (props.limit > 0 ? projects.slice(0, props.limit) :
       <div class="mb-7 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-11">
         <div>
           <p class="eyebrow">Portfolio</p>
-          <h2 class="h2">Software you can open and try.</h2>
+          <h2 class="h2">Working software you can try right now.</h2>
           <p v-if="showNote" class="mt-4.5 max-w-[41.25rem] text-mute">{{ portfolioNote }}</p>
         </div>
         <NuxtLink v-if="showLink" to="/portfolio/" class="btn btn-ink btn-s shrink-0">Full portfolio</NuxtLink>
@@ -67,8 +68,11 @@ const shown = computed(() => (props.limit > 0 ? projects.slice(0, props.limit) :
               </li>
             </ul>
 
-            <ul class="mt-auto flex flex-wrap gap-1.75 pt-5" :aria-label="`${project.name} technologies`">
-              <li v-for="tech in project.tech" :key="tech" class="pill">{{ tech }}</li>
+            <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-2.5 pt-5.5" :aria-label="`${project.name} technologies`">
+              <li v-for="tech in project.tech" :key="tech" class="flex items-center gap-1.75">
+                <SiteTechLogo :name="techLogo(tech) ?? ''" :size="17" />
+                <span class="text-[0.8125rem] font-semibold text-dim">{{ tech }}</span>
+              </li>
             </ul>
           </div>
         </article>

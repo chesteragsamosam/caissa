@@ -5,7 +5,7 @@
 ## About CAISSA
 
 - **Name:** CAISSA Information Technology Services (short: CAISSA, also CAISSA IT Services)
-- **Type of company:** software development and IT solutions company. Not an AI agency and not an automation agency: AI is one capability among several, offered as an enhancement to custom software.
+- **Type of company:** software development and IT solutions company. Custom software is the primary business; AI integration and workflow automation are offered as an added capability on top of it.
 - **What the name means:** named for Caissa, the goddess of chess. The letters stand for Chester Agsamosam Intelligent Software System & Automation.
 - **Tagline:** Building Digital Solutions for Real-World Businesses.
 - **Based in:** Lipa City, Batangas, Philippines. Clients locally and internationally, remote.
@@ -18,7 +18,7 @@
 ## Services
 
 1. **Web & Software Development (primary service).** Custom web applications, business management systems, booking and reservation systems, e-commerce platforms, customer portals, API development, custom business software.
-2. **AI & Intelligent Solutions (secondary).** AI-powered assistants, AI chatbots, intelligent search, document processing, AI integration, workflow automation. Added to software where it removes real work, not sold as a product on its own.
+2. **AI & Intelligent Solutions (added capability).** AI-powered assistants, AI chatbots, intelligent search, document processing, AI integration, workflow automation. Built into a new system or added to one the client already runs.
 3. **IT Infrastructure & Integration.** Cloud deployment, server configuration, database management, third-party integrations, application maintenance, system monitoring.
 4. **Technology Consulting.** Technical planning, system architecture, digital transformation, software modernisation, IT solutions assessment.
 
@@ -35,7 +35,7 @@ Pricing: every project gets a fixed quote after a short conversation; no public 
 
 ## Portfolio and Demonstrations
 
-CAISSA publishes working software rather than screenshots. Client systems built under contract are not published. The AI assistant demonstrations are built around fictional businesses so they can be shown publicly; they are demonstrations of a capability, not client engagements.
+CAISSA publishes working software that visitors can use, rather than screenshots. The AI assistant demonstrations are built around fictional businesses, which is what allows them to be published in full and tried live. Client systems remain private to their owners.
 
 ## Founder
 

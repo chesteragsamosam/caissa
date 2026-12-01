@@ -12,7 +12,7 @@ import { primaryService, secondaryServices } from '#shared/services'
         </div>
         <p class="max-w-[35rem] text-mute">
           Development is the core of the practice. Infrastructure, integrations and consulting
-          support it, and AI gets added where it earns its place.
+          keep it running, and AI adds intelligent features on top.
         </p>
       </div>
 

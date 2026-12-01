@@ -71,8 +71,8 @@ usePageSeo({
         <h1 class="display max-w-[56.25rem] !text-[clamp(2.3125rem,4vw,3.5rem)]">{{ demo.title }}</h1>
         <p class="lede mt-6 !max-w-[43.75rem]">{{ demo.summary }}</p>
         <p class="mt-4 max-w-[43.75rem] text-[0.9375rem] text-haze-dim">
-          Built around {{ demo.brand.name }}, a fictional business, so the working software can be
-          shown publicly. It is a demonstration of the feature, not a client project.
+          Built around {{ demo.brand.name }}, a fictional business, which is what lets us publish it
+          in full. Everything here runs for real, so you can try it before you commission one.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-3.5">
           <NuxtLink :to="liveLink" class="btn btn-primary">Try it live</NuxtLink>

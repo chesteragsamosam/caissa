@@ -37,10 +37,10 @@ usePageSeo({
       <div class="section-wrap pb-14 pt-13 lg:pb-18 lg:pt-20">
         <div data-quiet>
           <p class="eyebrow">Services</p>
-          <h1 class="display max-w-[50rem]">Software development first, everything that supports it second.</h1>
+          <h1 class="display max-w-[50rem]">Everything it takes to get your software built and keep it running.</h1>
           <p class="lede mt-6 !max-w-[41.25rem]">
-            Four categories of work. Most clients start with an application or a system and pick
-            up the infrastructure and support around it as they need it.
+            Four categories of work. Most clients start with an application or a business system,
+            then add the infrastructure, AI features and support around it as they grow.
           </p>
         </div>
       </div>

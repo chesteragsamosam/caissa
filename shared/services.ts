@@ -38,7 +38,7 @@ export const services: ServiceCategory[] = [
     icon: 'window',
     outcome: 'Custom web applications and business systems built around how your company actually works.',
     intro:
-      'This is the core of what we do. We design and build web applications and business software from first requirements through to deployment: the system your staff use every day, the portal your customers log into, the store that takes your orders. Built to your process rather than bent around someone else\'s template, and handed over with documentation so it stays maintainable.',
+      'This is the core of what we do. We design and build web applications and business software from first requirements through to deployment: the system your staff use every day, the portal your customers log into, the store that takes your orders. Shaped around your process, and handed over with documentation so it stays maintainable for years.',
     items: [
       'Custom Web Applications',
       'Business Management Systems',
@@ -60,9 +60,9 @@ export const services: ServiceCategory[] = [
     title: 'AI & Intelligent Solutions',
     navLabel: 'AI & Intelligent Solutions',
     icon: 'nodes',
-    outcome: 'AI added to your software where it saves real time, and left out where it would not.',
+    outcome: 'Assistants, intelligent search and document processing that take routine work off your team.',
     intro:
-      'AI is an enhancement to a working system, not a product on its own. When there is a genuine case for it, we add assistants that answer from your own content, search that understands plain questions, document processing that reads your forms, and automation for the repetitive steps in between. When there is no case for it, we say so.',
+      'Good software gets better when it can answer questions, read documents and handle the routine steps by itself. We build assistants grounded in your own content, search that understands how people actually ask, document processing that reads your forms, and automation for the work in between. It layers onto a system we build for you, or onto one you already run.',
     items: [
       'AI-powered Assistants',
       'AI Chatbots',
@@ -106,9 +106,9 @@ export const services: ServiceCategory[] = [
     title: 'Technology Consulting',
     navLabel: 'Technology Consulting',
     icon: 'compass',
-    outcome: 'A clear technical plan before anyone writes code, so the budget goes to the right thing.',
+    outcome: 'A clear technical plan before anyone writes code, so your budget goes where it counts.',
     intro:
-      'Sometimes the useful thing is not a build but a decision. We assess what you have, map out what your operation actually needs, and give you an architecture, a sequence and a cost. The findings are yours to keep, including if you decide to build with someone else or not to build at all.',
+      'Sometimes the most valuable thing we deliver is a decision. We assess what you have, map out what your operation needs, and give you an architecture, a sequence and a cost you can plan against. The findings are yours to keep and to use however you like.',
     items: [
       'Technical Planning',
       'System Architecture',
