@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { demos, isDemoSlug } from '#shared/demos'
 
-// The live demos, one per slide, right on the home page. Every slide stays
-// mounted so a conversation survives switching away and back; slides other
-// than the current one are inert so focus and screen readers skip them. The
-// neighbours peek in at the edges to show there is more to swipe to.
+// The live demos, one per slide, right on the home page. A slide is built
+// the first time it comes into view and then stays mounted, so a
+// conversation survives switching away and back without mounting all twelve
+// fictional websites up front. Slides other than the current one are inert
+// so focus and screen readers skip them. The neighbours peek in at the edges
+// to show there is more to swipe to.
 const route = useRoute()
 const index = ref(0)
 const active = computed(() => demos[index.value]!)
@@ -13,13 +15,37 @@ const next = computed(() => demos[index.value + 1])
 // Where the current slide sits in the spare width: 0 left, 0.5 middle, 1 right.
 const at = computed(() => !prev.value ? 0 : !next.value ? 1 : 0.5)
 
+// Which slides have been built: the current one and its neighbours, plus
+// every slide visited so far.
+const built = ref(new Set<number>())
+watchEffect(() => {
+  for (const i of [index.value - 1, index.value, index.value + 1]) {
+    if (i >= 0 && i < demos.length) built.value.add(i)
+  }
+})
+
 function domainOf(name: string) {
   return `${name.toLowerCase().replace(/[^a-z]+/g, '')}.example`
 }
 
+const tabs = ref<HTMLElement | null>(null)
+
+// On narrow screens the tabs are one scrolling line, so the chosen one has
+// to be brought into view.
+function revealTab(focus: boolean) {
+  nextTick(() => {
+    const tab = document.getElementById(`demo-tab-${active.value.slug}`)
+    if (!tab) return
+    if (focus) tab.focus()
+    if (tabs.value && tabs.value.scrollWidth > tabs.value.clientWidth) {
+      tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+    }
+  })
+}
+
 function go(to: number, focusTab = false) {
   index.value = (to + demos.length) % demos.length
-  if (focusTab) nextTick(() => document.getElementById(`demo-tab-${active.value.slug}`)?.focus())
+  revealTab(focusTab)
 }
 
 function onTabKey(event: KeyboardEvent) {
@@ -35,6 +61,7 @@ function selectFromQuery() {
   const slug = route.query.demo
   if (!isDemoSlug(slug)) return
   index.value = demos.findIndex(d => d.slug === slug)
+  revealTab(false)
 }
 
 onMounted(selectFromQuery)
@@ -112,11 +139,11 @@ onMounted(() => {
       <p class="eyebrow">Live demos</p>
       <h2 class="h2 max-w-2xl">Chat as if you were the customer.</h2>
       <p class="lede mt-4">
-        The businesses are made up; the replies are real. English, Filipino and Taglish all work.
+        Twelve assistants, twelve made-up businesses, real replies. English, Filipino and Taglish all work.
       </p>
 
       <div class="mt-10">
-        <div role="tablist" aria-label="Choose a demo" class="flex flex-wrap gap-1.5">
+        <div ref="tabs" role="tablist" aria-label="Choose a demo" class="tab-row flex gap-1.5 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-x-visible">
           <button
             v-for="(d, i) in demos"
             :id="`demo-tab-${d.slug}`"
@@ -126,7 +153,7 @@ onMounted(() => {
             :aria-selected="i === index"
             :aria-controls="`demo-slide-${d.slug}`"
             :tabindex="i === index ? 0 : -1"
-            class="min-h-11 rounded-full px-5 text-sm font-semibold transition-colors"
+            class="min-h-11 shrink-0 rounded-full px-5 text-sm font-semibold transition-colors"
             :class="i === index ? 'bg-white text-ink' : 'bg-navy-3 text-sky hover:bg-navy-line hover:text-white'"
             @click="go(i)"
             @keydown="onTabKey"
@@ -176,10 +203,11 @@ onMounted(() => {
               </div>
               <div class="grid lg:h-[40rem] lg:grid-cols-[1fr_400px]">
                 <div class="hidden min-h-0 overflow-y-auto lg:block">
-                  <DemoSite :demo="d" />
+                  <DemoSite v-if="built.has(i)" :demo="d" />
                 </div>
                 <div class="h-[36rem] min-h-0 border-line lg:h-auto lg:border-l">
-                  <DemoChat :demo="d" />
+                  <DemoChat v-if="built.has(i)" :demo="d" />
+                  <p v-else class="grid h-full place-items-center px-4 text-center text-sm text-dim">{{ d.brand.name }}</p>
                 </div>
               </div>
             </div>
@@ -224,6 +252,16 @@ onMounted(() => {
 </template>
 
 <style scoped>
+/* One scrolling line of tabs on narrow screens, wrapped rows from lg up. */
+.tab-row {
+  scrollbar-width: none;
+  scroll-padding-inline: 1rem;
+}
+
+.tab-row::-webkit-scrollbar {
+  display: none;
+}
+
 /* --peek is the width left over for the neighbouring slides. */
 .carousel {
   --peek: 1.25rem;

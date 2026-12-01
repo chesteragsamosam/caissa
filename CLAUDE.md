@@ -24,6 +24,30 @@ The project is built with Nuxt (modern structure) and deployed to GitHub Pages.
 - `workers/`: Independent edge functions or Cloudflare Workers (e.g., `digital-twin`).
 - `public/`: Static files served at the root.
 
+### Live demos
+Twelve fictional businesses, each with its own assistant, website and visual
+identity. Everything about one demo lives in `shared/demos/<slug>.ts`: the
+data the assistant answers from, its `meta` (titles, audience, starters,
+scripted previews), and `buildPrompt()`. `shared/demos/types.ts` holds the
+slug order (that is the order on the page), and `index.ts` and `prompts.ts`
+register it.
+
+To add a demo:
+1. Write `shared/demos/<slug>.ts`, then add the slug to `DEMO_SLUGS`, the
+   theme to `DemoTheme`, and the module to `index.ts` and `prompts.ts`.
+2. Add it to `DEMO_DISCIPLINES` in `shared/brand.ts`.
+3. Draw its fictional website in `app/components/demo/sites/<Theme>.vue` and
+   list it in `app/components/demo/Site.vue`.
+4. Add its chat theme to `app/assets/css/demo-themes.css`, reusing the font
+   families already loaded in `nuxt.config.ts`.
+5. Rebuild the Open Graph cards: `node scripts/og/make-og.cjs`.
+
+Assistants can append a fenced block to a reply (`booking`, `quote`,
+`ticket`, `status`, `lead`, `products`). They are parsed in
+`app/utils/demoBlocks.ts` and drawn by the cards in `app/components/demo/`.
+The two retrieval demos (`docs-copilot`, `policy-copilot`) search their own
+documents through `shared/demos/retrieval.ts` and cite what they used.
+
 ### Brand assets
 The logo is the "Board Core" mark. There is one canonical geometry and new
 artwork must use it rather than redrawing it:

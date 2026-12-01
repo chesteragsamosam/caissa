@@ -65,9 +65,21 @@ function restart() {
         </div>
 
         <template v-if="message.role === 'assistant' && hasBlocks(message.blocks)">
-          <DemoBookingCard v-if="message.blocks?.booking" :booking="message.blocks.booking" :brand="demo.brand.name" />
+          <DemoQuoteCard v-if="message.blocks?.quote" :quote="message.blocks.quote" />
+          <DemoStatusCard v-if="message.blocks?.status" :status="message.blocks.status" />
+          <DemoTicketCard v-if="message.blocks?.ticket" :ticket="message.blocks.ticket" />
+          <DemoLeadCard
+            v-if="message.blocks?.lead"
+            :lead="message.blocks.lead"
+            :title="demo.leadLabel || 'Lead summary for sales'"
+          />
+          <DemoBookingCard
+            v-if="message.blocks?.booking"
+            :booking="message.blocks.booking"
+            :brand="demo.brand.name"
+            :label="demo.bookingLabel || 'Booking confirmed'"
+          />
           <DemoProductCards v-if="message.blocks?.products?.length" :skus="message.blocks.products" />
-          <DemoLeadCard v-if="message.blocks?.lead" :lead="message.blocks.lead" />
         </template>
         <DemoSourceList
           v-if="message.role === 'assistant' && message.sources?.length && !(typing && i === messages.length - 1)"

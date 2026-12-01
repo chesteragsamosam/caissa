@@ -1,6 +1,7 @@
 /*
-  Demo brand themes. Each fictional business has its own identity, applied
-  wherever its chat appears (demo gallery and case study pages).
+  Demo brand themes, one per fictional business (twelve of them). Each
+  identity is applied wherever that chat appears: the home page gallery and
+  the case study page.
 
   Hooks used by the components:
     .dc            root, carries .theme-<name>
@@ -14,7 +15,9 @@
     .dc-footer     composer area
     .dc-input      message box
     .dc-send       send button
-    .dc-card       result cards (booking, products, lead, sources)
+    .dc-card       result cards (booking, quote, ticket, status, products,
+                   lead, sources)
+    .dc-mono       monospace detail (ticket ids, references)
 
   Plain (unlayered) CSS on purpose: it wins over Tailwind utilities on the
   same element, so components only carry layout classes for these parts.
@@ -498,13 +501,763 @@
   font-family: "Geist Mono", ui-monospace, monospace;
 }
 
+/* ===================== Batis Dental Studio: calm clinic ===================== */
+.theme-batis {
+  --brand: #0E7C86;
+  --brand-ink: #FFFFFF;
+  --brand-tint: #EAF7F6;
+  --b-ink: #17322F;
+  --b-mint: #DCF2EC;
+  --b-line: #CBE4E0;
+  --dc-display: "Outfit", ui-sans-serif, sans-serif;
+  --dc-body: "Instrument Sans", ui-sans-serif, sans-serif;
+}
+
+.theme-batis .dc-header {
+  background: #fff;
+  color: var(--b-ink);
+  border-bottom: 1px solid var(--b-line);
+}
+
+.theme-batis .dc-header .dc-display {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.theme-batis .dc-avatar {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 999px;
+}
+
+.theme-batis .dc-body {
+  background:
+    radial-gradient(85% 50% at 100% 0%, #D4EEEA 0%, transparent 60%),
+    linear-gradient(180deg, #EAF7F6 0%, #F6FBFA 100%);
+}
+
+.theme-batis .dc-bot {
+  background: #fff;
+  color: var(--b-ink);
+  border-radius: 18px 18px 18px 6px;
+  box-shadow: 0 8px 22px -16px rgb(14 124 134 / 45%);
+}
+
+.theme-batis .dc-user {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 18px 18px 6px 18px;
+}
+
+.theme-batis .dc-chip {
+  background: #fff;
+  color: #0C6670;
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.theme-batis .dc-chip:hover {
+  background: var(--b-mint);
+}
+
+.theme-batis .dc-footer {
+  background: #fff;
+  border-top: 1px solid var(--b-line);
+}
+
+.theme-batis .dc-input {
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  background: #F6FBFA;
+}
+
+.theme-batis .dc-send {
+  background: var(--brand);
+  color: #fff;
+}
+
+.theme-batis .dc-card {
+  background: #fff;
+  border: 1px solid var(--b-line);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px -20px rgb(14 124 134 / 50%);
+}
+
+/* ===================== Casa Verde Resort: cove at golden hour ===================== */
+.theme-casaverde {
+  --brand: #1F6F5C;
+  --brand-ink: #FFF8EC;
+  --brand-tint: #FBF3E4;
+  --c-deep: #11403E;
+  --c-sun: #E8A765;
+  --c-sand: #E4D6BD;
+  --dc-display: "Cormorant Garamond", Georgia, serif;
+  --dc-body: "Instrument Sans", ui-sans-serif, sans-serif;
+}
+
+.theme-casaverde .dc-header {
+  background: linear-gradient(110deg, var(--c-deep), var(--brand) 70%, #2E8A6E);
+  color: #FFF8EC;
+}
+
+.theme-casaverde .dc-header .dc-display {
+  font-size: 1.3em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.theme-casaverde .dc-avatar {
+  background: var(--c-sun);
+  color: var(--c-deep);
+  border-radius: 999px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.theme-casaverde .dc-body {
+  background:
+    radial-gradient(70% 40% at 90% 0%, rgb(232 167 101 / 22%), transparent 70%),
+    #FBF3E4;
+}
+
+.theme-casaverde .dc-bot {
+  background: #fff;
+  color: #1B3A33;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px -20px rgb(27 58 51 / 55%);
+}
+
+.theme-casaverde .dc-user {
+  background: var(--brand);
+  color: #FFF8EC;
+  border-radius: 14px;
+}
+
+.theme-casaverde .dc-chip {
+  background: #FFFDF8;
+  color: var(--brand);
+  border: 1px solid var(--c-sand);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.theme-casaverde .dc-chip:hover {
+  background: var(--c-sand);
+}
+
+.theme-casaverde .dc-footer {
+  background: #FFFDF8;
+  border-top: 1px solid var(--c-sand);
+}
+
+.theme-casaverde .dc-input {
+  border: 1px solid var(--c-sand);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.theme-casaverde .dc-send {
+  background: var(--brand);
+  color: #FFF8EC;
+  border-radius: 14px;
+}
+
+.theme-casaverde .dc-card {
+  background: #fff;
+  border: 1px solid var(--c-sand);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+/* ===================== CoolBreeze: service van, hazard stripe ===================== */
+.theme-breeze {
+  --brand: #0B6BB5;
+  --brand-ink: #FFFFFF;
+  --brand-tint: #EAF2FA;
+  --w-ink: #102A43;
+  --w-amber: #F5B700;
+  --w-line: #CBD9E8;
+  --dc-display: "Barlow Condensed", sans-serif;
+  --dc-body: "Barlow", ui-sans-serif, sans-serif;
+  --dc-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.theme-breeze .dc-header {
+  position: relative;
+  background: var(--brand);
+  color: #fff;
+}
+
+.theme-breeze .dc-header .dc-display {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+/* Hazard tape under the header. */
+.theme-breeze .dc-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 5px;
+  background: repeating-linear-gradient(135deg, var(--w-amber) 0 8px, var(--w-ink) 8px 16px);
+}
+
+.theme-breeze .dc-avatar {
+  background: #fff;
+  color: var(--brand);
+  border-radius: 4px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+}
+
+.theme-breeze .dc-body {
+  background-color: #EAF2FA;
+  background-image: linear-gradient(#DCE7F3 1px, transparent 1px), linear-gradient(90deg, #DCE7F3 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.theme-breeze .dc-header + .dc-body {
+  padding-top: 1.4rem;
+}
+
+.theme-breeze .dc-bot {
+  background: #fff;
+  color: var(--w-ink);
+  border-left: 3px solid var(--brand);
+  border-radius: 2px;
+}
+
+.theme-breeze .dc-user {
+  background: var(--w-ink);
+  color: #fff;
+  border-radius: 2px;
+}
+
+.theme-breeze .dc-chip {
+  background: #fff;
+  color: var(--w-ink);
+  border: 1px solid var(--w-line);
+  border-left: 3px solid var(--brand);
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.theme-breeze .dc-chip:hover {
+  background: #F7FAFD;
+  border-left-color: var(--w-amber);
+}
+
+.theme-breeze .dc-footer {
+  background: #F7FAFD;
+  border-top: 1px solid var(--w-line);
+}
+
+.theme-breeze .dc-input {
+  border: 1px solid var(--w-line);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.theme-breeze .dc-send {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 2px;
+}
+
+.theme-breeze .dc-card {
+  background: #fff;
+  border: 1px solid var(--w-line);
+  border-top: 3px solid var(--brand);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* ===================== Alon Coding School: bright cohort board ===================== */
+.theme-alon {
+  --brand: #4C35D9;
+  --brand-ink: #FFFFFF;
+  --brand-tint: #F3F0FF;
+  --a-ink: #1A1240;
+  --a-line: #E3DDFB;
+  --a-lime: #B6F06A;
+  --dc-display: "Outfit", ui-sans-serif, sans-serif;
+  --dc-body: "Instrument Sans", ui-sans-serif, sans-serif;
+  --dc-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.theme-alon .dc-header {
+  background: var(--a-ink);
+  color: #fff;
+}
+
+.theme-alon .dc-header .dc-display {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.theme-alon .dc-avatar {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 12px;
+  font-family: "Outfit", ui-sans-serif, sans-serif;
+}
+
+.theme-alon .dc-body {
+  background:
+    radial-gradient(60% 40% at 0% 0%, rgb(76 53 217 / 12%), transparent 70%),
+    #F3F0FF;
+}
+
+.theme-alon .dc-bot {
+  background: #fff;
+  color: var(--a-ink);
+  border-radius: 20px 20px 20px 8px;
+  box-shadow: 0 10px 24px -20px rgb(26 18 64 / 70%);
+}
+
+.theme-alon .dc-user {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 20px 20px 8px 20px;
+  font-weight: 500;
+}
+
+.theme-alon .dc-chip {
+  background: #fff;
+  color: var(--brand);
+  border: 1px solid var(--a-line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.theme-alon .dc-chip:hover {
+  background: var(--a-lime);
+  border-color: var(--a-lime);
+  color: var(--a-ink);
+}
+
+.theme-alon .dc-footer {
+  background: #fff;
+  border-top: 1px solid var(--a-line);
+}
+
+.theme-alon .dc-input {
+  border: 1px solid var(--a-line);
+  border-radius: 16px;
+  background: #FAF9FF;
+}
+
+.theme-alon .dc-send {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 14px;
+}
+
+.theme-alon .dc-card {
+  background: #fff;
+  border: 1px solid var(--a-line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+/* ===================== Bayan Cargo: freight livery ===================== */
+.theme-bayan {
+  --brand: #1B2A3A;
+  --brand-ink: #FFD23F;
+  --brand-tint: #F2F4F7;
+  --y-yellow: #FFD23F;
+  --y-line: #D5DCE4;
+  --dc-display: "Barlow Condensed", sans-serif;
+  --dc-body: "Barlow", ui-sans-serif, sans-serif;
+  --dc-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.theme-bayan .dc-header {
+  background: var(--brand);
+  color: var(--y-yellow);
+  border-bottom: 4px solid var(--y-yellow);
+}
+
+.theme-bayan .dc-header .dc-display {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.theme-bayan .dc-avatar {
+  background: var(--y-yellow);
+  color: var(--brand);
+  border-radius: 3px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+}
+
+.theme-bayan .dc-body {
+  background-color: #F2F4F7;
+  background-image: repeating-linear-gradient(135deg, rgb(27 42 58 / 4%) 0 12px, transparent 12px 24px);
+}
+
+.theme-bayan .dc-bot {
+  background: #fff;
+  color: #1B2A3A;
+  border: 1px solid var(--y-line);
+  border-left: 4px solid var(--y-yellow);
+  border-radius: 3px;
+}
+
+.theme-bayan .dc-user {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 3px;
+}
+
+.theme-bayan .dc-chip {
+  background: #fff;
+  color: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: 3px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.theme-bayan .dc-chip:hover {
+  background: var(--y-yellow);
+}
+
+.theme-bayan .dc-footer {
+  background: #fff;
+  border-top: 1px solid var(--y-line);
+}
+
+.theme-bayan .dc-input {
+  border: 1px solid var(--brand);
+  border-radius: 3px;
+  background: #fff;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.theme-bayan .dc-send {
+  background: var(--y-yellow);
+  color: var(--brand);
+  border-radius: 3px;
+}
+
+.theme-bayan .dc-card {
+  background: #fff;
+  border: 1px solid var(--y-line);
+  border-left: 4px solid var(--y-yellow);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+/* ===================== Sentra Health: member portal ===================== */
+.theme-sentra {
+  --brand: #1D4ED8;
+  --brand-ink: #FFFFFF;
+  --brand-tint: #F1F5FD;
+  --s-ink: #0F1B33;
+  --s-line: #DCE5F5;
+  --dc-display: "Outfit", ui-sans-serif, sans-serif;
+  --dc-body: "Instrument Sans", ui-sans-serif, sans-serif;
+  --dc-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.theme-sentra .dc-header {
+  background: linear-gradient(135deg, #16399E, var(--brand));
+  color: #fff;
+}
+
+.theme-sentra .dc-header .dc-display {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.theme-sentra .dc-avatar {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 8px;
+}
+
+.theme-sentra .dc-body {
+  background: #F1F5FD;
+}
+
+.theme-sentra .dc-bot {
+  background: #fff;
+  color: var(--s-ink);
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+}
+
+.theme-sentra .dc-user {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 12px;
+}
+
+.theme-sentra .dc-chip {
+  background: #fff;
+  color: var(--brand);
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.theme-sentra .dc-chip:hover {
+  border-color: var(--brand);
+  background: #F7FAFF;
+}
+
+.theme-sentra .dc-footer {
+  background: #fff;
+  border-top: 1px solid var(--s-line);
+}
+
+.theme-sentra .dc-input {
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+  background: #F7FAFF;
+}
+
+.theme-sentra .dc-send {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 10px;
+}
+
+.theme-sentra .dc-card {
+  background: #fff;
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px -22px rgb(29 78 216 / 60%);
+}
+
+/* ===================== Northwind Service Desk: internal tooling ===================== */
+.theme-northwind {
+  --brand: #2F6FED;
+  --brand-ink: #FFFFFF;
+  --brand-tint: #EEF2F8;
+  --n-ink: #16202E;
+  --n-line: #D5DEEA;
+  --n-mute: #6A7B93;
+  --dc-display: "Geist", ui-sans-serif, sans-serif;
+  --dc-body: "Geist", ui-sans-serif, sans-serif;
+  --dc-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.theme-northwind .dc-header {
+  background: var(--n-ink);
+  color: #fff;
+}
+
+.theme-northwind .dc-header .dc-display {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.theme-northwind .dc-avatar {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 6px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.theme-northwind .dc-body {
+  background: #EEF2F8;
+}
+
+.theme-northwind .dc-bot {
+  background: #fff;
+  color: var(--n-ink);
+  border: 1px solid var(--n-line);
+  border-radius: 8px;
+}
+
+/* Staff messages read like a terminal line, not a bubble. */
+.theme-northwind .dc-user {
+  max-width: 100%;
+  margin-left: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: #3C4F6B;
+  border-radius: 0;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+
+.theme-northwind .dc-user::before {
+  content: "you@northwind $ ";
+  color: var(--brand);
+}
+
+.theme-northwind .dc-user > *,
+.theme-northwind .dc-user p {
+  display: inline;
+}
+
+.theme-northwind .dc-chip {
+  background: #fff;
+  color: var(--n-ink);
+  border: 1px solid var(--n-line);
+  border-radius: 6px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.theme-northwind .dc-chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.theme-northwind .dc-footer {
+  background: #fff;
+  border-top: 1px solid var(--n-line);
+}
+
+.theme-northwind .dc-input {
+  border: 1px solid var(--n-line);
+  border-radius: 6px;
+  background: #F7F9FC;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.theme-northwind .dc-send {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 6px;
+}
+
+.theme-northwind .dc-card {
+  background: #fff;
+  border: 1px solid var(--n-line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* ===================== Vellum Talent: letterpress roles board ===================== */
+.theme-vellum {
+  --brand: #14402F;
+  --brand-ink: #F2FBE9;
+  --brand-tint: #F4F7EF;
+  --v-moss: #7B9A5C;
+  --v-line: rgb(20 64 47 / 18%);
+  --dc-display: "Cormorant Garamond", Georgia, serif;
+  --dc-body: "Instrument Sans", ui-sans-serif, sans-serif;
+  --dc-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.theme-vellum .dc-header {
+  background: var(--brand);
+  color: #F2FBE9;
+  border-bottom: 3px double var(--v-moss);
+}
+
+.theme-vellum .dc-header .dc-display {
+  font-size: 1.28em;
+  font-weight: 600;
+}
+
+.theme-vellum .dc-avatar {
+  background: var(--v-moss);
+  color: #10301F;
+  border-radius: 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.theme-vellum .dc-body {
+  background-color: #F4F7EF;
+  background-image: radial-gradient(rgb(20 64 47 / 6%) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.theme-vellum .dc-bot {
+  background: #FDFEFB;
+  color: #14402F;
+  border: 1px solid var(--v-line);
+  border-radius: 4px;
+}
+
+.theme-vellum .dc-user {
+  background: var(--brand);
+  color: #F2FBE9;
+  border-radius: 4px;
+}
+
+.theme-vellum .dc-chip {
+  background: transparent;
+  color: var(--brand);
+  border: 1px solid var(--v-line);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.theme-vellum .dc-chip:hover {
+  background: var(--v-moss);
+  border-color: var(--v-moss);
+  color: #10301F;
+}
+
+.theme-vellum .dc-footer {
+  background: #FDFEFB;
+  border-top: 1px solid var(--v-line);
+}
+
+.theme-vellum .dc-input {
+  border: 1px solid var(--v-line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.theme-vellum .dc-send {
+  background: var(--brand);
+  color: #F2FBE9;
+  border-radius: 4px;
+}
+
+.theme-vellum .dc-card {
+  background: #FDFEFB;
+  border: 1px solid var(--v-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
 /* Literal brand faces per theme, so the font loader picks them up. */
 .theme-kawali.dc, .theme-kawali .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
 .theme-kawali .dc-display { font-family: "Caprasimo", serif; }
+.theme-batis.dc, .theme-batis .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
+.theme-batis .dc-display { font-family: "Outfit", ui-sans-serif, sans-serif; }
+.theme-casaverde.dc, .theme-casaverde .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
+.theme-casaverde .dc-display { font-family: "Cormorant Garamond", Georgia, serif; }
+.theme-breeze.dc, .theme-breeze .dc { font-family: "Barlow", ui-sans-serif, sans-serif; }
+.theme-breeze .dc-display { font-family: "Barlow Condensed", sans-serif; }
+.theme-alon.dc, .theme-alon .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
+.theme-alon .dc-display { font-family: "Outfit", ui-sans-serif, sans-serif; }
 .theme-trail.dc, .theme-trail .dc { font-family: "Barlow", ui-sans-serif, sans-serif; }
 .theme-trail .dc-display { font-family: "Barlow Condensed", sans-serif; }
+.theme-bayan.dc, .theme-bayan .dc { font-family: "Barlow", ui-sans-serif, sans-serif; }
+.theme-bayan .dc-display { font-family: "Barlow Condensed", sans-serif; }
 .theme-harbor.dc, .theme-harbor .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
 .theme-harbor .dc-display { font-family: "Cormorant Garamond", Georgia, serif; }
+.theme-vellum.dc, .theme-vellum .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
+.theme-vellum .dc-display { font-family: "Cormorant Garamond", Georgia, serif; }
+.theme-sentra.dc, .theme-sentra .dc { font-family: "Instrument Sans", ui-sans-serif, sans-serif; }
+.theme-sentra .dc-display { font-family: "Outfit", ui-sans-serif, sans-serif; }
 .theme-ledger.dc, .theme-ledger .dc { font-family: "Geist", ui-sans-serif, sans-serif; }
 .theme-ledger .dc-display { font-family: "Geist", ui-sans-serif, sans-serif; }
+.theme-northwind.dc, .theme-northwind .dc { font-family: "Geist", ui-sans-serif, sans-serif; }
+.theme-northwind .dc-display { font-family: "Geist", ui-sans-serif, sans-serif; }
 .theme-ledger .dc-mono, .theme-ledger .dc-card .font-mono { font-family: "Geist Mono", ui-monospace, monospace; }
+.dc-mono, .dc .font-mono { font-family: var(--dc-mono, "Geist Mono", ui-monospace, monospace); }

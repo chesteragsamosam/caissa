@@ -1,26 +1,40 @@
 <script setup lang="ts">
 import type { Lead } from '~/utils/demoBlocks'
 
-const props = defineProps<{ lead: Lead }>()
+const props = withDefaults(defineProps<{ lead: Lead, title?: string }>(), {
+  title: 'Lead summary for sales',
+})
 
 const score = computed(() => Math.max(0, Math.min(100, Number(props.lead.score) || 0)))
 const temperature = computed(() => score.value >= 70 ? 'Hot lead' : score.value >= 40 ? 'Warm lead' : 'Early stage')
-const rows = computed(() => ([
-  ['Name', props.lead.name],
-  ['Contact', props.lead.contact],
-  ['Goal', props.lead.goal],
-  ['Looking for', props.lead.property],
-  ['Budget', props.lead.budget],
-  ['Timeline', props.lead.timeline],
-  ['Financing', props.lead.financing],
-  ['Best match', props.lead.match],
-] as const).filter(([, value]) => value))
+// A demo can send its own labelled rows (a course inquiry, a job
+// application); otherwise the property fields are used.
+const rows = computed(() => {
+  const custom = props.lead.fields
+  if (custom?.length) {
+    return [
+      ['Name', props.lead.name],
+      ['Contact', props.lead.contact],
+      ...custom.map(f => [f.label, f.value] as const),
+    ].filter(([, value]) => value) as [string, string][]
+  }
+  return ([
+    ['Name', props.lead.name],
+    ['Contact', props.lead.contact],
+    ['Goal', props.lead.goal],
+    ['Looking for', props.lead.property],
+    ['Budget', props.lead.budget],
+    ['Timeline', props.lead.timeline],
+    ['Financing', props.lead.financing],
+    ['Best match', props.lead.match],
+  ] as const).filter(([, value]) => value) as unknown as [string, string][]
+})
 </script>
 
 <template>
-  <div class="dc-card p-4 text-sm" role="group" aria-label="Lead summary for the sales team">
+  <div class="dc-card p-4 text-sm" role="group" :aria-label="title">
     <div class="flex items-center justify-between gap-3">
-      <p class="font-semibold">Lead summary for sales</p>
+      <p class="font-semibold">{{ title }}</p>
       <p class="rounded-full px-2.5 py-0.5 text-xs font-semibold" style="background: var(--brand); color: var(--brand-ink)">
         {{ temperature }} · {{ score }}/100
       </p>
@@ -35,6 +49,6 @@ const rows = computed(() => ([
       </div>
     </dl>
     <p v-if="lead.summary" class="mt-3 border-t border-line pt-3 text-mute">{{ lead.summary }}</p>
-    <p class="mt-2 text-xs text-dim">In a live setup this goes straight to your CRM with the full conversation.</p>
+    <p class="mt-2 text-xs text-dim">In a live setup this goes straight to the system your team already works in, with the full conversation attached.</p>
   </div>
 </template>

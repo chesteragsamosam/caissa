@@ -14,7 +14,12 @@ if (!isDemoSlug(slug)) throw createError({ statusCode: 404, statusMessage: 'Case
 
 const demo = demoMeta[slug]
 const index = demos.findIndex(d => d.slug === slug)
-const others = demos.map((d, i) => ({ demo: d, pattern: i })).filter(o => o.demo.slug !== slug)
+// The three demos after this one, wrapping around, so the page suggests a
+// handful rather than the whole set.
+const others = Array.from({ length: 3 }, (_, n) => {
+  const i = (index + n + 1) % demos.length
+  return { demo: demos[i]!, pattern: i }
+})
 const audience = profile.audiences.find(a => a.id === demo.audience)!
 const liveLink = { path: '/', query: { demo: slug }, hash: '#demos' }
 
@@ -89,7 +94,7 @@ usePageSeo({
       <div class="section-wrap grid gap-6 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <div>
           <p class="eyebrow">The problem</p>
-          <h2 class="h2">{{ audience.pain }}</h2>
+          <h2 class="h2">{{ demo.pain || audience.pain }}</h2>
         </div>
         <div class="space-y-5 text-[1.0625rem] text-mute lg:pt-8">
           <p>{{ demo.problem }}</p>

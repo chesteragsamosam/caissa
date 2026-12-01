@@ -19,12 +19,31 @@ const demo = f => {
   return s.match(/slug: '[^']+'[\s\S]{0,200}?title: '([^']+)'/)[1]
 }
 
+// One card per live demo, plus the about page. The seed picks that card's
+// board, so each image keeps its own pattern between rebuilds.
+const demoSeeds = {
+  'ai-receptionist': 7,
+  'clinic-desk': 13,
+  'resort-desk': 17,
+  'aircon-quote': 19,
+  'school-advisor': 23,
+  'shop-assistant': 11,
+  'cargo-tracker': 29,
+  'docs-copilot': 9,
+  'policy-copilot': 31,
+  'it-helpdesk': 37,
+  'lead-agent': 5,
+  'hr-screener': 41,
+}
+
 const pages = [
   { file: 'og/about.png', eyebrow: 'About', head: 'A small IT practice from Lipa City, Philippines.', seed: 3 },
-  { file: 'og/ai-receptionist.png', eyebrow: 'Live AI demo', head: demo('ai-receptionist'), seed: 7 },
-  { file: 'og/shop-assistant.png', eyebrow: 'Live AI demo', head: demo('shop-assistant'), seed: 11 },
-  { file: 'og/lead-agent.png', eyebrow: 'Live AI demo', head: demo('lead-agent'), seed: 5 },
-  { file: 'og/docs-copilot.png', eyebrow: 'Live AI demo', head: demo('docs-copilot'), seed: 9 },
+  ...Object.entries(demoSeeds).map(([slug, seed]) => ({
+    file: `og/${slug}.png`,
+    eyebrow: 'Live AI demo',
+    head: demo(slug),
+    seed,
+  })),
 ]
 
 // A small deterministic PRNG, so each image gets its own board but rebuilds

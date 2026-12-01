@@ -23,7 +23,7 @@ const audience = computed(() => profile.audiences.find(a => a.id === props.demo.
         <div class="mt-auto pt-5.5">
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line pt-4.5">
             <span class="text-lg font-extrabold text-accent">{{ audience.title }}</span>
-            <span class="text-sm text-dim">{{ audience.who }}</span>
+            <span class="text-sm text-dim">{{ demo.audienceLabel }}</span>
           </div>
         </div>
       </template>
