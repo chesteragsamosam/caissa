@@ -24,6 +24,28 @@ The project is built with Nuxt (modern structure) and deployed to GitHub Pages.
 - `workers/`: Independent edge functions or Cloudflare Workers (e.g., `digital-twin`).
 - `public/`: Static files served at the root.
 
+### Motion
+Sections animate as they come into view with the `v-reveal` directive
+(`app/plugins/reveal.ts`, styles under `[data-reveal]` in `main.css`):
+
+- `v-reveal` moves the element itself.
+- `v-reveal.stagger` moves its direct children one after another;
+  `v-reveal.stagger="90"` sets the gap in milliseconds.
+
+It rewinds when the element leaves the viewport, so the move plays again on
+every visit rather than once per page load. Nothing is hidden until the
+directive runs in the browser, and it opts out entirely under
+`prefers-reduced-motion`, so the prerendered page is always the finished
+layout. A hover transition on the same element would override the reveal's
+own `transition`, so keep the two off each other.
+
+The name section on `/about/` reads its letters from `brand.letters` in
+`shared/brand.ts`; the same list sets the short phrase under the home page
+statement. Change the acronym there and both follow (along with the JSON-LD
+and the AI twin's prompt, which use `brand.meaning`). The copies in
+`public/llms.txt`, `public/llms-full.txt` and `README.md` are hand-written
+and need updating too.
+
 ### Live demos
 Twelve fictional businesses, each with its own assistant, website and visual
 identity. Everything about one demo lives in `shared/demos/<slug>.ts`: the

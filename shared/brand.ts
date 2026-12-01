@@ -5,7 +5,7 @@ export const brand = {
   name: 'CAISSA',
   descriptor: 'Information Technology Services',
   fullName: 'CAISSA Information Technology Services',
-  meaning: 'Chester Agsamosam Intelligent Software System & Automation',
+  meaning: 'Core Agentic Intelligent Systems & Software Automation',
   origin: 'Named for Caissa, the goddess of chess.',
   tagline: 'Systems that think three moves ahead.',
   description:
@@ -14,13 +14,14 @@ export const brand = {
   summary:
     'CAISSA Information Technology Services builds software, cloud systems, AI assistants and automation for businesses. Based in Lipa City, Philippines, and working with clients worldwide.',
   founderTitle: 'Founder · AI Agentic Engineer',
+  /** The acronym, in order, with what each letter means in practice. */
   letters: [
-    { letter: 'C', word: 'Chester' },
-    { letter: 'A', word: 'Agsamosam' },
-    { letter: 'I', word: 'Intelligent' },
-    { letter: 'S', word: 'Software' },
-    { letter: 'S', word: 'System &' },
-    { letter: 'A', word: 'Automation' },
+    { letter: 'C', word: 'Core', note: 'The systems your business actually runs on.' },
+    { letter: 'A', word: 'Agentic', note: 'Software that takes steps, not just answers.' },
+    { letter: 'I', word: 'Intelligent', note: 'Grounded in your data, with sources you can check.' },
+    { letter: 'S', word: 'Systems &', note: 'Cloud, networks and backups that stay standing.' },
+    { letter: 'S', word: 'Software', note: 'Web apps and APIs built to be handed over.' },
+    { letter: 'A', word: 'Automation', note: 'The repeat work, taken off your team.' },
   ],
   principles: [
     { icon: 'shield', title: 'Audit before build', detail: 'We look at what you have first. If you do not need something new, we say so.' },

@@ -36,15 +36,27 @@ usePageSeo({
 
     <section class="section bg-cloud">
       <div class="section-wrap">
-        <div class="mb-9 lg:mb-11.5 lg:text-center">
+        <div v-reveal class="mb-8 lg:mb-10 lg:text-center">
           <p class="eyebrow">The name</p>
           <h2 class="h2">What CAISSA stands for.</h2>
-          <p class="mt-4.5 max-w-[38.75rem] text-mute lg:mx-auto">Caissa is the goddess of chess. Each letter has its own meaning too.</p>
+          <p class="mt-4.5 max-w-[41rem] text-mute lg:mx-auto">
+            Caissa is the goddess of chess, so the name was already about thinking ahead.
+            The letters say what we actually build, in the order we build it.
+          </p>
         </div>
-        <ul class="grid max-w-[22rem] grid-cols-3 gap-5.5 sm:flex sm:max-w-none sm:flex-wrap lg:justify-center" :aria-label="brand.meaning">
-          <li v-for="(l, i) in brand.letters" :key="i" class="text-center">
-            <span class="mx-auto grid h-21 w-21 place-items-center rounded-[1.125rem] text-[2.375rem] font-extrabold text-white" :class="i % 2 ? 'bg-accent' : 'bg-ink'" aria-hidden="true">{{ l.letter }}</span>
-            <span class="mt-2.75 block text-[0.84375rem] font-semibold text-mute">{{ l.word }}</span>
+
+        <p v-reveal class="name-phrase mb-9 justify-start lg:mb-12 lg:justify-center">
+          <span class="sr-only">{{ brand.meaning }}</span>
+          <span v-for="l in brand.letters" :key="l.word" aria-hidden="true"><b>{{ l.letter }}</b>{{ l.word.slice(1) }}</span>
+        </p>
+
+        <ul v-reveal.stagger class="grid gap-3.5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+          <li v-for="l in brand.letters" :key="l.word" class="name-card flex items-center gap-4 text-left sm:block sm:text-center">
+            <span class="name-tile shrink-0 sm:mx-auto" aria-hidden="true">{{ l.letter }}</span>
+            <div>
+              <p class="font-display text-[1.0625rem] font-bold sm:mt-3.5">{{ l.word.replace(' &amp;', '') }}</p>
+              <p class="mt-1 text-[0.84375rem] leading-snug text-mute sm:mt-1.5">{{ l.note }}</p>
+            </div>
           </li>
         </ul>
       </div>
@@ -52,11 +64,11 @@ usePageSeo({
 
     <section class="section">
       <div class="section-wrap">
-        <div class="mb-9 lg:mb-11.5 lg:text-center">
+        <div v-reveal class="mb-9 lg:mb-11.5 lg:text-center">
           <p class="eyebrow">How we work</p>
           <h2 class="h2">What you can expect.</h2>
         </div>
-        <div class="grid gap-4 md:grid-cols-3 lg:gap-6">
+        <div v-reveal.stagger class="grid gap-4 md:grid-cols-3 lg:gap-6">
           <article v-for="p in brand.principles" :key="p.title" class="card">
             <span class="icon-tile"><SiteIcon :name="p.icon" /></span>
             <h3 class="h3 mt-5">{{ p.title }}</h3>
@@ -68,9 +80,11 @@ usePageSeo({
 
     <section class="section bg-cloud">
       <div class="section-wrap">
-        <p class="eyebrow">Capabilities</p>
-        <h2 class="h2 mb-8 lg:mb-10">What we can take on.</h2>
-        <div class="grid gap-8 sm:grid-cols-3 lg:gap-6">
+        <div v-reveal>
+          <p class="eyebrow">Capabilities</p>
+          <h2 class="h2 mb-8 lg:mb-10">What we can take on.</h2>
+        </div>
+        <div v-reveal.stagger class="grid gap-8 sm:grid-cols-3 lg:gap-6">
           <div v-for="c in brand.capabilities" :key="c.group">
             <h3 class="col-head">{{ c.group }}</h3>
             <ul>
@@ -82,7 +96,7 @@ usePageSeo({
     </section>
 
     <section class="section">
-      <div class="section-wrap grid items-start gap-9 lg:grid-cols-[26.25rem_1fr] lg:gap-18">
+      <div v-reveal.stagger="120" class="section-wrap grid items-start gap-9 lg:grid-cols-[26.25rem_1fr] lg:gap-18">
         <img
           :src="portrait"
           :alt="profile.photo.alt"

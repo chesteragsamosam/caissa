@@ -5,7 +5,7 @@ import { profile } from '#shared/profile'
 <template>
   <section id="services" class="section">
     <div class="section-wrap">
-      <div class="mb-7 grid gap-6 lg:mb-13 lg:grid-cols-2 lg:items-end lg:gap-15">
+      <div v-reveal class="mb-7 grid gap-6 lg:mb-13 lg:grid-cols-2 lg:items-end lg:gap-15">
         <div>
           <p class="eyebrow">What we do</p>
           <h2 class="h2">All your IT in one place.</h2>
@@ -15,7 +15,7 @@ import { profile } from '#shared/profile'
         </p>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2 lg:gap-5.5 xl:grid-cols-4">
+      <div v-reveal.stagger class="grid gap-4 sm:grid-cols-2 lg:gap-5.5 xl:grid-cols-4">
         <article v-for="service in profile.services" :key="service.title" class="card flex flex-col">
           <div class="flex items-center gap-3.5 sm:block">
             <span class="icon-tile"><SiteIcon :name="service.icon" /></span>

@@ -5,7 +5,7 @@
 ## About CAISSA
 
 - **Name:** CAISSA Information Technology Services (short: CAISSA, also CAISSA IT Services)
-- **What the name means:** named for Caissa, the goddess of chess. The letters stand for Chester Agsamosam Intelligent Software System & Automation.
+- **What the name means:** named for Caissa, the goddess of chess. The letters stand for Core Agentic Intelligent Systems & Software Automation.
 - **Tagline:** Systems that think three moves ahead.
 - **Based in:** Lipa City, Batangas, Philippines. Clients worldwide, remote.
 - **Works in:** English and Filipino
