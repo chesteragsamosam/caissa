@@ -23,11 +23,11 @@ const props = withDefaults(defineProps<{
   /**
    * none    static (the default)
    * reveal  assembles when scrolled into view, and again on each re-entry
-   * alive   never assembles: stays whole and keeps itself company, breathing
-   *         and playing the odd move while idle, leaning with the page while
-   *         the visitor scrolls
+   * scroll  never assembles: stays whole while the two rings spin against
+   *         each other with the page, and the four board squares slide from
+   *         cell to cell as it goes
    */
-  motion?: 'none' | 'reveal' | 'alive'
+  motion?: 'none' | 'reveal' | 'scroll'
 }>(), { size: 32, reversed: false, motion: 'none' })
 
 // Each instance needs its own clipPath id; duplicates would collide.
@@ -59,28 +59,41 @@ onMounted(() => {
   observer.observe(root.value)
 })
 
-// `alive`: lean with the page while it moves, settle when it stops.
-const awake = ref(false)
-const lean = ref(0)
+// `scroll`: the page turns the mark. The two rings counter-rotate by the
+// distance scrolled, and every STRIDE of it the board slides on a cell.
+const DEG_PER_PX = 0.35
+const STRIDE = 180
+
+const spin = ref(0)
+const step = ref(0)
+const settling = ref(false)
 let lastY = 0
-let settle: ReturnType<typeof setTimeout> | null = null
+let carried = 0
 let queued = false
+let settle: ReturnType<typeof setTimeout> | null = null
 
 function readScroll() {
   queued = false
   const y = window.scrollY
   const delta = y - lastY
   lastY = y
-  // Clamp hard: this is a lean, not a spin.
-  lean.value = Math.max(-12, Math.min(12, delta * 0.6))
-  awake.value = true
+  if (!delta) return
+
+  settling.value = false
+  spin.value += delta * DEG_PER_PX
+
+  // One cell per stride, in the direction of travel. A single-cell move is
+  // always along an axis, so the squares slide rather than cut corners.
+  carried += delta
+  while (carried >= STRIDE) { step.value = (step.value + 1) % 4; carried -= STRIDE }
+  while (carried <= -STRIDE) { step.value = (step.value + 3) % 4; carried += STRIDE }
+
   if (settle) clearTimeout(settle)
   settle = setTimeout(() => {
-    lean.value = 0
-    // Hold the lean class long enough for the transform to ease back to rest,
-    // or the breath would resume mid-lean and snap.
-    settle = setTimeout(() => { awake.value = false }, 480)
-  }, 160)
+    // Come to rest on a whole turn, so the mark is always itself when still.
+    settling.value = true
+    spin.value = Math.round(spin.value / 360) * 360
+  }, 140)
 }
 
 function onScroll() {
@@ -90,7 +103,7 @@ function onScroll() {
 }
 
 onMounted(() => {
-  if (props.motion !== 'alive' || !wantsMotion()) return
+  if (props.motion !== 'scroll' || !wantsMotion()) return
   lastY = window.scrollY
   window.addEventListener('scroll', onScroll, { passive: true })
 })
@@ -113,11 +126,12 @@ onBeforeUnmount(() => {
     :class="[
       reversed && 'cmark--dark',
       motion === 'reveal' && 'cmark--reveal',
-      motion === 'alive' && 'cmark--alive',
+      motion === 'scroll' && 'cmark--scroll',
+      motion === 'scroll' && `cm-step-${step}`,
       playing && 'cm-in',
-      awake && 'cm-awake',
+      settling && 'cm-settle',
     ]"
-    :style="motion === 'alive' ? { '--cm-lean': `${lean}deg` } : undefined"
+    :style="motion === 'scroll' ? { '--cm-spin': `${spin}deg` } : undefined"
     aria-hidden="true"
   >
     <defs>

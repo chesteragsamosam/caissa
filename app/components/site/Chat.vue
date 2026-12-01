@@ -116,7 +116,7 @@ function onKeydown(event: KeyboardEvent) {
         @click="open = !open"
       >
         <span class="grid h-10 w-10 place-items-center rounded-full bg-white" aria-hidden="true">
-          <SiteMark :size="26" motion="alive" />
+          <SiteMark :size="26" motion="scroll" />
         </span>
         {{ open ? 'Close chat' : 'Ask my AI twin' }}
       </button>
