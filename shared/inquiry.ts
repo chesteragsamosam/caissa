@@ -1,20 +1,33 @@
 export const BUSINESS_TYPES = [
-  'Restaurant or café',
+  'Retail or e-commerce',
+  'Food and beverage',
   'Clinic or health practice',
-  'Salon or local service',
-  'Real estate',
-  'Online store',
+  'Professional services',
+  'Real estate or property',
+  'Logistics or distribution',
+  'Education or non-profit',
   'Startup or SaaS',
-  'Agency (white-label)',
+  'Agency or reseller',
   'Something else',
 ] as const
 
+/**
+ * What the visitor wants built, software first.
+ *
+ * Order matters: this list is the main conversion path, and a visitor who needs
+ * a booking system has to see that option before any AI one. Keep the AI
+ * entries near the end.
+ */
 export const INTERESTS = [
-  'AI receptionist / booking assistant',
-  'Shopping assistant',
-  'Lead-qualifying sales agent',
-  'Help-center or docs copilot',
-  'A new AI-powered website',
+  'Custom web application',
+  'Business management system',
+  'Booking or reservation system',
+  'E-commerce platform',
+  'Customer portal',
+  'API or system integration',
+  'Cloud hosting or maintenance',
+  'Technology consulting',
+  'AI assistant or chatbot',
   'Workflow automation',
   'Not sure yet',
 ] as const
@@ -28,10 +41,10 @@ export const TIMELINES = [
 
 /** Maps a demo page to the interest it pre-selects in the form. */
 export const DEMO_INTEREST: Record<string, typeof INTERESTS[number]> = {
-  'ai-receptionist': 'AI receptionist / booking assistant',
-  'shop-assistant': 'Shopping assistant',
-  'lead-agent': 'Lead-qualifying sales agent',
-  'docs-copilot': 'Help-center or docs copilot',
+  'ai-receptionist': 'Booking or reservation system',
+  'shop-assistant': 'E-commerce platform',
+  'lead-agent': 'AI assistant or chatbot',
+  'docs-copilot': 'AI assistant or chatbot',
 }
 
 export type Inquiry = {

@@ -1,4 +1,5 @@
 # robots.txt for CAISSA Information Technology Services
+# Software development and IT solutions, Lipa City, Philippines.
 # https://caissaits.com/
 
 User-agent: *

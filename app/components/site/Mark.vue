@@ -21,13 +21,16 @@ const props = withDefaults(defineProps<{
   size?: number
   reversed?: boolean
   /**
-   * none    static (the default)
-   * reveal  assembles when scrolled into view, and again on each re-entry
-   * scroll  never assembles: stays whole while the two rings spin against
-   *         each other with the page, and the four board squares slide from
-   *         cell to cell as it goes
+   * none      static (the default)
+   * reveal    assembles when scrolled into view, and again on each re-entry
+   * assemble  assembles once, immediately on mount, with no observer. For
+   *           places the mark is known to be visible the moment it appears,
+   *           such as the page loader. Remount (a changing :key) replays it.
+   * scroll    never assembles: stays whole while the two rings spin against
+   *           each other with the page, and the four board squares slide from
+   *           cell to cell as it goes
    */
-  motion?: 'none' | 'reveal' | 'scroll'
+  motion?: 'none' | 'reveal' | 'assemble' | 'scroll'
 }>(), { size: 32, reversed: false, motion: 'none' })
 
 // Each instance needs its own clipPath id; duplicates would collide.
@@ -45,7 +48,17 @@ function wantsMotion() {
 
 onMounted(() => {
   // Respect a reduced-motion preference: leave the finished mark alone.
-  if (props.motion !== 'reveal' || !wantsMotion()) return
+  if (!wantsMotion()) return
+
+  // `assemble` needs no observer: it is already on screen. The class has to
+  // land on a later frame than the first paint, or there is no change to
+  // animate from.
+  if (props.motion === 'assemble') {
+    requestAnimationFrame(() => { playing.value = true })
+    return
+  }
+
+  if (props.motion !== 'reveal') return
   if (!('IntersectionObserver' in window) || !root.value) return
 
   observer = new IntersectionObserver(
@@ -125,7 +138,7 @@ onBeforeUnmount(() => {
     class="cmark shrink-0"
     :class="[
       reversed && 'cmark--dark',
-      motion === 'reveal' && 'cmark--reveal',
+      (motion === 'reveal' || motion === 'assemble') && 'cmark--reveal',
       motion === 'scroll' && 'cmark--scroll',
       motion === 'scroll' && `cm-step-${step}`,
       playing && 'cm-in',

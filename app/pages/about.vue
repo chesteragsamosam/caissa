@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
+import { services } from '#shared/services'
 
 const config = useRuntimeConfig()
 const portrait = `${config.app.baseURL}${profile.photo.src}`
 
 usePageSeo({
-  title: 'About CAISSA | IT Services in Lipa City, Philippines',
-  description: `${brand.name} is an IT practice in Lipa City, Philippines, founded by ${profile.name}. See what the name stands for, how we work and what we can build.`,
+  title: 'About | Software Development Company in Lipa City, Philippines',
+  description: `${brand.name} is a software development and IT solutions practice in Lipa City, Batangas, founded by ${profile.name}. See how we work, what we can build and where the engineering experience comes from.`,
   path: '/about/',
   image: 'og/about.png',
   pageType: 'AboutPage',
@@ -25,10 +26,12 @@ usePageSeo({
             <span class="sr-only">About </span>
             <SiteBrandLockup />
             <span class="sr-only">: </span>
-            <span class="h2 mt-8 block lg:mt-10">A small IT practice from Lipa City, Philippines.</span>
+            <span class="h2 mt-8 block lg:mt-10">A software practice from Lipa City, Philippines.</span>
           </h1>
-          <p class="lede mt-6 !max-w-[41.25rem]">
-            You talk to the person who builds, tests and supports your system.
+          <p class="lede mt-6 !max-w-[43.75rem]">
+            We are a technology partner for businesses turning ideas and day-to-day operational
+            problems into software. You talk to the engineer who designs, builds, tests and
+            supports your system, and who is still there a year later.
           </p>
         </div>
       </div>
@@ -84,11 +87,15 @@ usePageSeo({
           <p class="eyebrow">Capabilities</p>
           <h2 class="h2 mb-8 lg:mb-10">What we can take on.</h2>
         </div>
-        <div v-reveal.stagger class="grid gap-8 sm:grid-cols-3 lg:gap-6">
-          <div v-for="c in brand.capabilities" :key="c.group">
-            <h3 class="col-head">{{ c.group }}</h3>
+        <div v-reveal.stagger class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div v-for="service in services" :key="service.slug">
+            <h3 class="col-head">
+              <NuxtLink :to="`/services/${service.slug}/`" class="transition-colors hover:text-accent">
+                {{ service.navLabel }}
+              </NuxtLink>
+            </h3>
             <ul>
-              <li v-for="item in c.items" :key="item" class="py-1.5 text-mute">{{ item }}</li>
+              <li v-for="item in service.items" :key="item" class="py-1.5 text-mute">{{ item }}</li>
             </ul>
           </div>
         </div>
@@ -109,13 +116,13 @@ usePageSeo({
         <div>
           <p class="eyebrow">Founder</p>
           <h2 class="h2">{{ profile.name }}</h2>
-          <p class="mt-4 text-[1.0625rem] font-medium text-mute">{{ profile.title }}</p>
+          <p class="mt-4 text-[1.0625rem] font-medium text-mute">{{ brand.founderTitle }}</p>
           <div class="mt-5 max-w-[62ch] space-y-5 text-[1.0625rem] text-mute">
             <p>
-              Chester has spent nine years building production websites and apps, including five on one of the most used digital wallets in the Philippines.
+              Chester has spent nine years building production web applications, including five on one of the most used digital wallets in the Philippines, plus full-stack and real-time data work before that.
             </p>
             <p>
-              The current focus is AI agents: assistants that read business data, use other tools within set limits, and pass the conversation to a person when needed. Outside work, Chester plays chess.
+              That background sets the standard for client work: software that is maintainable, documented and still understandable when someone else picks it up. AI features are part of the toolkit, used where they remove real work rather than as the headline. Outside work, Chester plays chess.
             </p>
           </div>
 

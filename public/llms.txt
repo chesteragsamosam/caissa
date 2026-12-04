@@ -1,65 +1,75 @@
 # CAISSA Information Technology Services
 
-> CAISSA (CAISSA Information Technology Services) is an IT services practice in Lipa City, Batangas, Philippines, working with clients worldwide. It builds software, cloud systems, AI assistants and automation: websites and business applications, infrastructure, AI receptionists, shopping assistants, lead-qualifying sales agents, docs copilots, and workflow automation for local businesses, online stores, startups and SaaS, and agencies (white-label). Founded by Chester Agsamosam.
+> CAISSA (CAISSA Information Technology Services) is a software development and IT solutions company in Lipa City, Batangas, Philippines, working with clients locally and internationally. Its primary work is custom software: web applications, business management systems, booking and reservation platforms, e-commerce platforms, customer portals, API development and custom business software. It also provides IT infrastructure and integration, technology consulting, and AI integration as an additional capability layered onto business software where it provides clear value. Founded by Chester Agsamosam.
 
 ## About CAISSA
 
 - **Name:** CAISSA Information Technology Services (short: CAISSA, also CAISSA IT Services)
+- **Type of company:** software development and IT solutions company. Custom software is the primary business; AI integration and workflow automation are offered as an added capability on top of it.
 - **What the name means:** named for Caissa, the goddess of chess. The letters stand for Core Agentic Intelligent Systems & Software Automation.
-- **Tagline:** Systems that think three moves ahead.
-- **Based in:** Lipa City, Batangas, Philippines. Clients worldwide, remote.
+- **Tagline:** Building Digital Solutions for Real-World Businesses.
+- **Based in:** Lipa City, Batangas, Philippines. Clients locally and internationally, remote.
+- **Clients:** small and medium-sized businesses, startups, established businesses, entrepreneurs, and organisations digitising their operations.
 - **Works in:** English and Filipino
 - **Website:** https://caissaits.com/
 - **Email:** chesteragsamosam@gmail.com
 - **Not to be confused with:** other uses of the name Caissa, such as the goddess herself, chess clubs, or unrelated chess software.
 
+## Services
+
+1. **Web & Software Development (primary service).** Custom web applications, business management systems, booking and reservation systems, e-commerce platforms, customer portals, API development, custom business software.
+2. **AI & Intelligent Solutions (added capability).** AI-powered assistants, AI chatbots, intelligent search, document processing, AI integration, workflow automation. Built into a new system or added to one the client already runs.
+3. **IT Infrastructure & Integration.** Cloud deployment, server configuration, database management, third-party integrations, application maintenance, system monitoring.
+4. **Technology Consulting.** Technical planning, system architecture, digital transformation, software modernisation, IT solutions assessment.
+
+Pricing: every project gets a fixed quote after a short conversation; no public price list. Delivery process: discovery and requirements, planning and architecture, UI/UX design, development, testing and quality assurance, deployment, then maintenance and support.
+
+## Business Problems CAISSA Solves
+
+- Operations running on shared spreadsheets, replaced by a centralised management system with proper records, accounts and an audit trail.
+- Bookings arriving by phone and social media, replaced by an online booking and reservation platform with live availability.
+- Stock and sales figures that only reconcile at month end, replaced by digitised inventory and sales management.
+- Staff answering status questions, replaced by a customer self-service portal.
+- Disconnected business applications, joined up with integrations so data is entered once.
+- Repetitive administrative work, reduced with automation and approvals where human judgement is needed.
+
+## Portfolio and Demonstrations
+
+CAISSA publishes working software that visitors can use, rather than screenshots. The AI assistant demonstrations are built around fictional businesses, which is what allows them to be published in full and tried live. Client systems remain private to their owners.
+
 ## Founder
 
 - **Name:** Chester Agsamosam
-- **Role:** Founder of CAISSA, AI Agentic Engineer
+- **Role:** Founder of CAISSA, software engineer
 - **Experience:** 9 years of production engineering (since 2017), including frontend systems for a major Philippine digital wallet at Ascendion
-- **Focus:** AI agents, tool calling, MCP, RAG, workflow automation, TypeScript, Vue/Nuxt, Svelte, Laravel. An AI agentic engineer with full-stack depth, not only a frontend developer.
+- **Focus:** web application development, business systems, TypeScript, Vue/Nuxt, Svelte, Laravel, MySQL, APIs, plus AI integration (tool calling, MCP, RAG)
 - **Current employment:** Development Specialist (also Frontend Developer title) at Ascendion (2021 — Present), alongside CAISSA
 - **GitHub:** https://github.com/chesteragsamosam
 - **LinkedIn:** https://www.linkedin.com/in/chesteragsamosam
 - **Personal portfolio:** https://chesteragsamosam.github.io/chesteragsamosam/
 
-## Who CAISSA Builds For
-
-- **Local businesses** (restaurants, clinics, salons): AI receptionists that answer questions and take bookings.
-- **Online stores:** shopping assistants that recommend products, help with sizing, and answer order questions.
-- **Startups and SaaS:** copilots that answer from product docs with sources, and AI features inside the product.
-- **Agencies:** white-label AI assistants and sales agents to resell under the agency's brand.
-
-## Services
-
-- **Software:** websites and custom business applications, APIs and integrations, handed over with tests and documentation.
-- **Systems:** networks, servers and cloud infrastructure designed, migrated and hardened, with monitoring and backups.
-- **AI:** chat assistants (website, Messenger, WhatsApp), document intelligence, and copilots wired into existing tools.
-- **Automation:** approvals, bookings, reporting, data entry and handoffs that run themselves.
-
-Pricing: every project gets a fixed quote after a short conversation; no public price list. Process: analysis (audit), opening (fixed quote and plan), middlegame (build on your own content), endgame (handover with documentation and training).
-
 ## Key Pages
 
-- [CAISSA home](https://caissaits.com/): Services, demo projects, four live AI demos in a carousel, process, FAQ, quote form, and the founder\'s AI digital twin chat.
-- [Live AI Demos](https://caissaits.com/#demos): Four working AI assistants for fictional businesses, tried right on the home page. Each one below opens its slide.
-- [AI receptionist that takes reservations](https://caissaits.com/?demo=ai-receptionist#demos): Restaurant demo (fictional "Kawali Kitchen"): answers menu, hours, and parking questions and books tables.
-- [Shopping assistant that recommends and tracks orders](https://caissaits.com/?demo=shop-assistant#demos): Online store demo (fictional "Trailhead Supply Co."): product recommendations, sizing advice, order lookup.
-- [Sales agent that qualifies leads](https://caissaits.com/?demo=lead-agent#demos): Real estate demo (fictional "Harbor & Pine Realty"): qualifies visitors and produces a scored lead summary.
-- [Help-center copilot that answers from docs](https://caissaits.com/?demo=docs-copilot#demos): SaaS demo (fictional "Ledgerloop"): answers from help-center articles with cited sources.
-- [About CAISSA](https://caissaits.com/about/): What the name means, how CAISSA works, capabilities, and the founder.
-- [Case study pages](https://caissaits.com/work/ai-receptionist/): One page per demo (also /work/shop-assistant/, /work/lead-agent/, /work/docs-copilot/) with the problem, what was built, and sample conversations.
+- [CAISSA home](https://caissaits.com/): Positioning, the four service categories, business problems solved, portfolio, delivery process, FAQ, project enquiry form, and the founder's AI digital twin chat.
+- [Services](https://caissaits.com/services/): All four categories in detail, with what is built in each.
+- [Web & Software Development](https://caissaits.com/services/web-software-development/): The primary service. Custom web applications, business management systems, booking systems, e-commerce, customer portals, APIs.
+- [IT Infrastructure & Integration](https://caissaits.com/services/it-infrastructure/): Cloud deployment, servers, databases, integrations, maintenance, monitoring.
+- [Technology Consulting](https://caissaits.com/services/technology-consulting/): Technical planning, architecture, digital transformation, modernisation, assessments.
+- [AI & Intelligent Solutions](https://caissaits.com/services/ai-solutions/): AI capabilities and the twelve live demonstrations, which are tried on this page.
+- [Solutions](https://caissaits.com/solutions/): Six common business problems, what gets built for each, and what changes afterwards.
+- [Portfolio](https://caissaits.com/portfolio/): Working software, with the problem, what was built, key features and technologies for each.
+- [About CAISSA](https://caissaits.com/about/): What the name means, how the practice works, capabilities, and the founder.
+- [AI demonstration write-ups](https://caissaits.com/work/ai-receptionist/): One page per demonstration, with the problem, what was built, and sample conversations. Twelve in total: ai-receptionist, clinic-desk, resort-desk, aircon-quote, school-advisor, shop-assistant, cargo-tracker, docs-copilot, policy-copilot, it-helpdesk, lead-agent, hr-screener, each at /work/<slug>/. Try them live at /services/ai-solutions/?demo=<slug>#demos.
 - [Cover Letter](https://caissaits.com/cover-letter/): Direct note to hiring teams and recruiters detailing technical experience and engineering craft.
 - [Full LLM Context](https://caissaits.com/llms-full.txt): Detailed background, full work history, and architecture notes for AI engines.
 
 ## Founder's Technical Skills
 
-- **Agentic:** AI agents, tool calling, MCP, RAG, prompt and eval design, Claude Code, OpenRouter
 - **Core:** TypeScript, JavaScript (ESNext), Vue.js 2/3, Nuxt, Svelte, HTML5, CSS3
-- **CSS Frameworks & Systems:** Tailwind CSS, Bootstrap, Responsive Design, CSS Architecture
-- **Full-Stack & Backend:** Laravel, PHP, RESTful APIs, MySQL, Real-time Data Streaming
-- **Modern Tooling:** Nuxt, Vite, Git, GitHub Pages, Cloudflare Workers, AI-augmented engineering
+- **Full-Stack & Backend:** Laravel, PHP, RESTful APIs, MySQL, real-time data streaming
+- **CSS Frameworks & Systems:** Tailwind CSS, Bootstrap, responsive design, CSS architecture
+- **Infrastructure & Tooling:** Vite, Git, GitHub Actions, GitHub Pages, Cloudflare Workers
+- **AI:** AI agents, tool calling, MCP, RAG, prompt and eval design, OpenRouter
 
 ## Founder's Career Highlights
 

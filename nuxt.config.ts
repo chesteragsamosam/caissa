@@ -31,7 +31,18 @@ export default defineNuxtConfig({
         { name: 'application-name', content: 'CAISSA' },
         { name: 'publisher', content: 'CAISSA Information Technology Services' },
       ],
+      script: [
+        {
+          // Marks the document as scripted before first paint, which is what
+          // lets the page loader exist at all: with scripts off nothing would
+          // ever take it down, so it stays hidden. See SitePageLoader.
+          innerHTML: 'document.documentElement.classList.add("js")',
+          tagPosition: 'head',
+        },
+      ],
       link: [
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: `${baseURL}favicon-16.png` },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${baseURL}favicon-32.png` },
         { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
         { rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` },
         { rel: 'apple-touch-icon', sizes: '180x180', href: `${baseURL}apple-touch-icon.png` },
@@ -62,7 +73,19 @@ export default defineNuxtConfig({
     preset: 'github-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/about', '/cover-letter'],
+      // Listed explicitly so a route is still generated if nothing links to it.
+      routes: [
+        '/',
+        '/about',
+        '/cover-letter',
+        '/services',
+        '/services/web-software-development',
+        '/services/ai-solutions',
+        '/services/it-infrastructure',
+        '/services/technology-consulting',
+        '/solutions',
+        '/portfolio',
+      ],
     },
   },
   runtimeConfig: {

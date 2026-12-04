@@ -1,5 +1,6 @@
 import { brand } from '#shared/brand'
 import { profile } from '#shared/profile'
+import { services } from '#shared/services'
 
 type Node = Record<string, unknown>
 
@@ -50,17 +51,21 @@ export function useJsonLd() {
       'url': `${siteUrl}/#quote`,
       'availableLanguage': ['English', 'Filipino'],
     },
-    'knowsAbout': brand.capabilities.flatMap(c => [...c.items]),
+    // Ordered so the primary offer leads: the catalog reads software first.
+    'knowsAbout': services.flatMap(s => s.items),
     'hasOfferCatalog': {
       '@type': 'OfferCatalog',
       'name': `${brand.name} services`,
-      'itemListElement': profile.services.map(service => ({
+      'itemListElement': services.map(service => ({
         '@type': 'Offer',
         'itemOffered': {
           '@type': 'Service',
+          '@id': `${siteUrl}/services/${service.slug}/#service`,
           'name': service.title,
-          'description': `${service.outcome} Includes: ${service.deliverables.join(', ')}.`,
+          'url': `${siteUrl}/services/${service.slug}/`,
+          'description': `${service.outcome} Includes: ${service.items.join(', ')}.`,
           'provider': { '@id': organizationId },
+          'areaServed': [{ '@type': 'Country', 'name': 'Philippines' }, 'Worldwide'],
         },
       })),
     },
