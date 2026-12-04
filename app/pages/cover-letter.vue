@@ -78,12 +78,7 @@ usePageSeo({
             {{ profile.role }}
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
-            <a
-              :href="`mailto:${profile.contact.email}`"
-              class="link"
-            >
-              {{ profile.contact.email }}
-            </a>
+            <SiteEmail class="link" />
             <a
               :href="profile.contact.linkedin"
               target="_blank"

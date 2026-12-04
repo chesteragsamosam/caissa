@@ -49,6 +49,21 @@ export type Inquiry = {
 /** Name of the hidden field bots fill and people never see. */
 export const HONEYPOT_FIELD = 'fax'
 
+/** Form field carrying the Cloudflare Turnstile token. Not part of the Inquiry. */
+export const TURNSTILE_FIELD = 'turnstileToken'
+
+/**
+ * Form field carrying how long the form was open, in ms, measured by the page
+ * with its own clock (so a wrong system clock cannot trip it).
+ */
+export const FILL_FIELD = 'fillMs'
+
+/** Quicker than this and a person could not have read and filled the form. */
+export const MIN_FILL_MS = 2000
+
+/** Real enquiries rarely carry links; link-stuffed ones are almost always spam. */
+const MAX_LINKS = 2
+
 export class InquiryError extends Error {}
 
 const LIMITS: Record<keyof Inquiry, number> = {
@@ -74,12 +89,24 @@ function text(input: Record<string, unknown>, key: keyof Inquiry) {
 
 export type ParsedInquiry = { spam: true } | { spam: false, inquiry: Inquiry }
 
+export function countLinks(value: string) {
+  return value.match(/https?:\/\/|www\./gi)?.length ?? 0
+}
+
 export function parseInquiry(input: unknown): ParsedInquiry {
   if (!input || typeof input !== 'object') throw new InquiryError('Send the form fields as JSON.')
   const body = input as Record<string, unknown>
 
   const trap = body[HONEYPOT_FIELD]
   if (typeof trap === 'string' && trap.trim()) return { spam: true }
+
+  // The page reports how long the form was open. A missing value is not this
+  // page's script; a too-small one is a script filling it faster than a person.
+  const filled = body[FILL_FIELD]
+  if (typeof filled !== 'number' || !Number.isFinite(filled) || filled < 0) {
+    throw new InquiryError('Reload the page and send the form again.')
+  }
+  if (filled < MIN_FILL_MS) return { spam: true }
 
   const inquiry: Inquiry = {
     name: text(body, 'name'),
@@ -91,6 +118,11 @@ export function parseInquiry(input: unknown): ParsedInquiry {
     timeline: text(body, 'timeline'),
     message: text(body, 'message'),
     page: text(body, 'page'),
+  }
+
+  // Spam leads with links in the message or stuffs one into the name.
+  if (countLinks(inquiry.message) > MAX_LINKS || countLinks(inquiry.name) > 0 || countLinks(inquiry.business) > 0) {
+    return { spam: true }
   }
 
   if (!inquiry.name) throw new InquiryError('Add your name.')

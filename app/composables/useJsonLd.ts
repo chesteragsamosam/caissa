@@ -39,7 +39,6 @@ export function useJsonLd() {
       'caption': brand.fullName,
     },
     'image': `${siteUrl}/og-image.png`,
-    'email': profile.contact.email,
     'telephone': profile.contact.phone,
     address,
     'areaServed': [{ '@type': 'Country', 'name': 'Philippines' }, 'Worldwide'],
@@ -47,7 +46,6 @@ export function useJsonLd() {
     'contactPoint': {
       '@type': 'ContactPoint',
       'contactType': 'sales',
-      'email': profile.contact.email,
       'telephone': profile.contact.phone,
       'url': `${siteUrl}/#quote`,
       'availableLanguage': ['English', 'Filipino'],
@@ -78,7 +76,6 @@ export function useJsonLd() {
     'description': profile.headline,
     'url': `${siteUrl}/about/`,
     'image': `${siteUrl}/${profile.photo.src}`,
-    'email': profile.contact.email,
     'telephone': profile.contact.phone,
     'nationality': { '@type': 'Country', 'name': 'Philippines' },
     address,

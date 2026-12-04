@@ -70,6 +70,20 @@ Assistants can append a fenced block to a reply (`booking`, `quote`,
 The two retrieval demos (`docs-copilot`, `policy-copilot`) search their own
 documents through `shared/demos/retrieval.ts` and cite what they used.
 
+### Spam and abuse
+The quote form and chat API are public, so they are guarded in layers. The
+rules and the one-time Turnstile setup are in `docs/SETUP.md` ("Spam and abuse
+protection"). When changing them:
+
+- `shared/inquiry.ts` holds the form's field names and spam rules
+  (`HONEYPOT_FIELD`, `FILL_FIELD`, `TURNSTILE_FIELD`). The form
+  (`InquiryForm.vue`), the Worker and the dev route all depend on them, so
+  change them together.
+- Spam gets a fake success (`{ ok: true }`), never an error, so bots learn
+  nothing. Only a missing field, a Turnstile failure or a rate limit says no.
+- Show your address with `<SiteEmail>`, not a hard-coded `mailto:`, and keep it
+  out of JSON-LD, so it stays out of the prerendered HTML.
+
 ### Brand assets
 The logo is the "Board Core" mark. There is one canonical geometry and new
 artwork must use it rather than redrawing it:

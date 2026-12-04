@@ -18,9 +18,12 @@ withDefaults(defineProps<{ demo?: string, eyebrow?: string, heading?: string, le
         <p class="lede mt-5 !max-w-[27.5rem]">{{ lede }}</p>
         <ul class="mt-8.5 border-t border-navy-line pt-2.5 font-medium">
           <li>
-            <a :href="`mailto:${profile.contact.email}`" class="flex items-center gap-3.25 break-all py-3 transition-colors hover:text-sky">
+            <SiteEmail class="flex items-center gap-3.25 break-all py-3 transition-colors hover:text-sky">
               <SiteIcon name="mail" :size="20" :weight="2" class="text-sky" />{{ profile.contact.email }}
-            </a>
+              <template #fallback>
+                <SiteIcon name="mail" :size="20" :weight="2" class="text-sky" />Email me through the form
+              </template>
+            </SiteEmail>
           </li>
           <li>
             <a :href="profile.contact.phoneHref" class="flex items-center gap-3.25 py-3 transition-colors hover:text-sky">

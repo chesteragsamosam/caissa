@@ -1,13 +1,26 @@
 import { completeChat, parseChatRequest } from '../../../shared/chat/complete'
-import { forwardInquiry, InquiryError, parseInquiry } from '../../../shared/inquiry'
+import { forwardInquiry, InquiryError, parseInquiry, TURNSTILE_FIELD } from '../../../shared/inquiry'
+import { verifyTurnstile } from '../../../shared/turnstile'
+
+/** Cloudflare's Rate Limiting binding; see [[ratelimits]] in wrangler.toml. */
+type RateLimiter = { limit: (options: { key: string }) => Promise<{ success: boolean }> }
 
 type Env = {
   OPENROUTER_API_KEY?: string
   OPENROUTER_API?: string
   SHEETS_WEBHOOK_URL?: string
   SHEETS_WEBHOOK_SECRET?: string
+  /** When set, the quote form must carry a valid Turnstile token. */
+  TURNSTILE_SECRET_KEY?: string
+  CHAT_LIMITER?: RateLimiter
+  INQUIRY_LIMITER?: RateLimiter
   SITE_URL: string
 }
+
+// Generous for a real conversation (20 messages of 4,000 characters), small
+// enough that nobody can make the Worker buffer megabytes.
+const MAX_CHAT_BODY = 128 * 1024
+const MAX_INQUIRY_BODY = 16 * 1024
 
 const ALLOWED_ORIGINS = new Set([
   'http://localhost:3000',
@@ -58,6 +71,14 @@ function json(body: unknown, status: number, cors: Headers) {
 
 function isRateLimited(limit: Limit, ip: string) {
   const now = Date.now()
+
+  // Forget visitors who have gone quiet, or the map only ever grows.
+  if (limit.hits.size > 500) {
+    for (const [key, stamps] of limit.hits) {
+      if (!stamps.some(stamp => now - stamp < limit.windowMs)) limit.hits.delete(key)
+    }
+  }
+
   const recent = (limit.hits.get(ip) || []).filter(stamp => now - stamp < limit.windowMs)
   if (recent.length >= limit.max) {
     limit.hits.set(ip, recent)
@@ -68,8 +89,59 @@ function isRateLimited(limit: Limit, ip: string) {
   return false
 }
 
+/**
+ * The in-memory counter only sees one Worker instance, and resets whenever
+ * Cloudflare starts a new one, so a bot spread over instances slips past it.
+ * The Rate Limiting binding shares its counters across a whole location, so it
+ * is the real limit when configured; the local counter stays as a backstop.
+ */
+async function tooManyRequests(binding: RateLimiter | undefined, limit: Limit, ip: string) {
+  if (isRateLimited(limit, ip)) return true
+  if (!binding) return false
+  try {
+    return !(await binding.limit({ key: ip })).success
+  }
+  catch (error) {
+    // A broken limiter should not take the site down with it.
+    console.error('Rate limiter failed:', error)
+    return false
+  }
+}
+
+class BodyTooLarge extends Error {}
+
+/** Reads a JSON body, refusing anything over `max` bytes without buffering it all. */
+async function readJson(request: Request, max: number): Promise<unknown> {
+  const declared = Number(request.headers.get('Content-Length'))
+  if (Number.isFinite(declared) && declared > max) throw new BodyTooLarge()
+
+  const reader = request.body?.getReader()
+  if (!reader) throw new SyntaxError('Empty body.')
+
+  const chunks: Uint8Array[] = []
+  let size = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > max) {
+      await reader.cancel()
+      throw new BodyTooLarge()
+    }
+    chunks.push(value)
+  }
+
+  const bytes = new Uint8Array(size)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return JSON.parse(new TextDecoder().decode(bytes))
+}
+
 async function handleChat(request: Request, env: Env, ip: string, cors: Headers) {
-  if (isRateLimited(chatLimit, ip)) {
+  if (await tooManyRequests(env.CHAT_LIMITER, chatLimit, ip)) {
     return json({ statusMessage: 'Too many messages. Pause a minute, then try again.' }, 429, cors)
   }
 
@@ -80,9 +152,10 @@ async function handleChat(request: Request, env: Env, ip: string, cors: Headers)
 
   let chat
   try {
-    chat = parseChatRequest(await request.json())
+    chat = parseChatRequest(await readJson(request, MAX_CHAT_BODY))
   }
   catch (error) {
+    if (error instanceof BodyTooLarge) return json({ statusMessage: 'That message is too large.' }, 413, cors)
     return json({ statusMessage: error instanceof Error ? error.message : 'Invalid chat request.' }, 400, cors)
   }
 
@@ -97,7 +170,7 @@ async function handleChat(request: Request, env: Env, ip: string, cors: Headers)
 }
 
 async function handleInquiry(request: Request, env: Env, ip: string, cors: Headers) {
-  if (isRateLimited(inquiryLimit, ip)) {
+  if (await tooManyRequests(env.INQUIRY_LIMITER, inquiryLimit, ip)) {
     return json({ statusMessage: 'Too many submissions. Try again in a few minutes, or email me directly.' }, 429, cors)
   }
 
@@ -105,17 +178,35 @@ async function handleInquiry(request: Request, env: Env, ip: string, cors: Heade
     return json({ statusMessage: 'The quote form is not connected yet. Email me directly instead.' }, 503, cors)
   }
 
+  let body: unknown
   let parsed
   try {
-    parsed = parseInquiry(await request.json())
+    body = await readJson(request, MAX_INQUIRY_BODY)
+    parsed = parseInquiry(body)
   }
   catch (error) {
+    if (error instanceof BodyTooLarge) return json({ statusMessage: 'That message is too large.' }, 413, cors)
     const message = error instanceof InquiryError ? error.message : 'Send the form fields as JSON.'
     return json({ statusMessage: message }, 400, cors)
   }
 
-  // Bots that fill the hidden field get a normal-looking success.
+  // Bots that fill the hidden field, or send the form faster than a person
+  // could, or stuff it with links, get a normal-looking success.
   if (parsed.spam) return json({ ok: true }, 200, cors)
+
+  // The check that stops scripts posting straight to this URL. Only enforced
+  // once the secret is set, so the form keeps working until Turnstile is.
+  if (env.TURNSTILE_SECRET_KEY) {
+    const token = (body as Record<string, unknown>)[TURNSTILE_FIELD]
+    const human = await verifyTurnstile({
+      secret: env.TURNSTILE_SECRET_KEY,
+      token: typeof token === 'string' ? token : '',
+      ip,
+    })
+    if (!human) {
+      return json({ statusMessage: 'The security check did not pass. Reload the page and try again, or email me directly.' }, 403, cors)
+    }
+  }
 
   try {
     await forwardInquiry(parsed.inquiry, { url: env.SHEETS_WEBHOOK_URL, secret: env.SHEETS_WEBHOOK_SECRET })
