@@ -97,7 +97,9 @@ export default defineNuxtConfig({
       siteUrl,
       // A production static build has no same-origin /api/chat endpoint.
       // GitHub Actions injects the Worker URL at build time.
-      chatApiUrl: process.env.NUXT_PUBLIC_CHAT_API_URL || '/api/chat'
+      chatApiUrl: process.env.NUXT_PUBLIC_CHAT_API_URL || '/api/chat',
+      // Public by design. Leave unset to build without the Turnstile check.
+      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
     },
   },
 })

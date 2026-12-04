@@ -5,7 +5,7 @@ import { primaryService, secondaryServices } from '#shared/services'
 <template>
   <section id="services" class="section">
     <div class="section-wrap">
-      <div class="mb-7 grid gap-6 lg:mb-13 lg:grid-cols-2 lg:items-end lg:gap-15">
+      <div v-reveal class="mb-7 grid gap-6 lg:mb-13 lg:grid-cols-2 lg:items-end lg:gap-15">
         <div>
           <p class="eyebrow">What we do</p>
           <h2 class="h2">Software built around your business.</h2>
@@ -17,7 +17,7 @@ import { primaryService, secondaryServices } from '#shared/services'
       </div>
 
       <!-- The primary offer gets a full-width panel; the rest sit underneath it. -->
-      <article class="rounded-[1.0625rem] bg-cloud p-6 ring-1 ring-line-strong lg:rounded-[1.25rem] lg:p-10">
+      <article v-reveal class="rounded-[1.0625rem] bg-cloud p-6 ring-1 ring-line-strong lg:rounded-[1.25rem] lg:p-10">
         <div class="grid gap-7 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
           <div>
             <div class="flex items-center gap-3.5">
@@ -48,7 +48,7 @@ import { primaryService, secondaryServices } from '#shared/services'
         </div>
       </article>
 
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5.5 lg:gap-5.5 xl:grid-cols-3">
+      <div v-reveal.stagger class="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5.5 lg:gap-5.5 xl:grid-cols-3">
         <article v-for="service in secondaryServices" :key="service.slug" class="card flex flex-col">
           <div class="flex items-center gap-3.5 sm:block">
             <span class="icon-tile"><SiteIcon :name="service.icon" /></span>

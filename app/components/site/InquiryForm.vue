@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { BUSINESS_TYPES, DEMO_INTEREST, HONEYPOT_FIELD, INTERESTS, TIMELINES } from '#shared/inquiry'
+import { BUSINESS_TYPES, DEMO_INTEREST, FILL_FIELD, HONEYPOT_FIELD, INTERESTS, TIMELINES, TURNSTILE_FIELD } from '#shared/inquiry'
 import { profile } from '#shared/profile'
 import { apiUrl } from '~/utils/apiUrl'
+import { loadTurnstile, type TurnstileApi } from '~/utils/turnstile'
 
 const props = defineProps<{ demo?: string }>()
 
 const config = useRuntimeConfig()
 const route = useRoute()
 const endpoint = computed(() => apiUrl(String(config.public.chatApiUrl || ''), 'inquiry'))
+const siteKey = String(config.public.turnstileSiteKey || '')
 
 const form = reactive({
   name: '',
@@ -31,7 +33,38 @@ function preset() {
   if (interest) form.interest = interest
 }
 
-onMounted(preset)
+// Spam protection. Turnstile proves a browser is behind the form; the clock
+// lets the server tell a person from a script that fills it instantly.
+const challenge = ref<HTMLElement>()
+const token = ref('')
+let widget: string | undefined
+let turnstile: TurnstileApi | undefined
+let shownAt = 0
+
+onMounted(async () => {
+  preset()
+  shownAt = performance.now()
+  if (!siteKey || !challenge.value) return
+  try {
+    turnstile = await loadTurnstile()
+    widget = turnstile.render(challenge.value, {
+      'sitekey': siteKey,
+      'callback': (value) => { token.value = value },
+      'expired-callback': () => { token.value = '' },
+      'error-callback': () => { token.value = '' },
+    })
+  }
+  catch {
+    // Without the script the form cannot pass the server's check; the error
+    // below tells the visitor what to do instead of failing silently.
+    token.value = ''
+  }
+})
+
+onBeforeUnmount(() => {
+  if (widget) turnstile?.remove(widget)
+})
+
 watch(() => route.query.demo, preset)
 
 async function submit() {
@@ -44,12 +77,23 @@ async function submit() {
     return
   }
 
+  if (siteKey && !token.value) {
+    state.value = 'error'
+    error.value = `The security check hasn't finished. Wait a few seconds and try again, or email ${profile.contact.email} instead.`
+    return
+  }
+
   state.value = 'sending'
   try {
     const res = await fetch(endpoint.value, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...form, page: route.fullPath }),
+      body: JSON.stringify({
+        ...form,
+        page: route.fullPath,
+        [FILL_FIELD]: Math.round(performance.now() - shownAt),
+        [TURNSTILE_FIELD]: token.value,
+      }),
     })
     const body = await res.json().catch(() => null) as { ok?: boolean, statusMessage?: string } | null
     if (!res.ok || !body?.ok) throw new Error(body?.statusMessage || 'Your message could not be sent.')
@@ -59,6 +103,11 @@ async function submit() {
   catch (err) {
     state.value = 'error'
     error.value = `${err instanceof Error ? err.message : 'Your message could not be sent.'}`
+    // A Turnstile token works once; a retry needs a fresh one.
+    if (widget) {
+      token.value = ''
+      turnstile?.reset(widget)
+    }
   }
 }
 </script>
@@ -129,6 +178,9 @@ async function submit() {
         <label for="q-fax">Fax</label>
         <input id="q-fax" v-model="form[HONEYPOT_FIELD]" :name="HONEYPOT_FIELD" tabindex="-1" autocomplete="off">
       </div>
+
+      <!-- Cloudflare Turnstile: usually invisible, and only shows a check when it is unsure. -->
+      <div v-if="siteKey" ref="challenge" class="sm:col-span-2" />
 
       <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p class="text-sm text-dim">No obligation. Your details go straight to Chester.</p>

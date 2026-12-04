@@ -11,3 +11,20 @@ NUXT_PUBLIC_CHAT_API_URL = "https://chester-digital-twin-api.chesteragsamosam.wo
 enabled = true
 invocation_logs = true
 persist = true
+
+# Shared rate limits (counted per Cloudflare location, across Worker instances).
+# The counters in src/index.ts only see one instance, so these are the real
+# limit; they need Wrangler 4.36 or newer. `period` must be 10 or 60 seconds.
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[[ratelimits]]
+name = "INQUIRY_LIMITER"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 3
+  period = 60

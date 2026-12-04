@@ -4,7 +4,7 @@ import { profile } from '#shared/profile'
 
 <template>
   <section id="faq" class="section">
-    <div class="section-wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-15">
+    <div v-reveal.stagger="120" class="section-wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-15">
       <div>
         <p class="eyebrow">FAQ</p>
         <h2 class="h2">Common questions.</h2>

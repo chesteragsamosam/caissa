@@ -9,7 +9,7 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
 <template>
   <section class="section bg-cloud" aria-label="About the name">
     <div class="section-wrap">
-      <div class="mx-auto grid max-w-[56.25rem] gap-6 sm:grid-cols-[4.75rem_1fr] sm:gap-8.5">
+      <div v-reveal class="mx-auto grid max-w-[56.25rem] gap-6 sm:grid-cols-[4.75rem_1fr] sm:gap-8.5">
         <SiteMark :size="66" />
         <div>
           <p class="statement">
@@ -19,6 +19,10 @@ const portrait = `${config.app.baseURL}${profile.photo.src}`
           <p class="mt-4 text-mute">
             Named after Caissa, the goddess of chess. Every system we build is meant to hold up a few
             moves later, not only on launch day.
+          </p>
+          <p class="name-phrase name-phrase-s mt-5">
+            <span class="sr-only">{{ brand.name }} stands for {{ brand.meaning }}.</span>
+            <span v-for="l in brand.letters" :key="l.word" aria-hidden="true"><b>{{ l.letter }}</b>{{ l.word.slice(1) }}</span>
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
             <div class="flex items-center gap-3.25">

@@ -15,7 +15,7 @@ export const brand = {
   fullName: 'CAISSA Information Technology Services',
   /** What kind of company this is, in four words. */
   positioning: 'Software Development & IT Solutions',
-  meaning: 'Chester Agsamosam Intelligent Software System & Automation',
+  meaning: 'Core Agentic Intelligent Systems & Software Automation',
   origin: 'Named for Caissa, the goddess of chess.',
   tagline: 'Building Digital Solutions for Real-World Businesses.',
   /** Supporting line, used where the main tagline has already been said. */
@@ -26,13 +26,14 @@ export const brand = {
   summary:
     'CAISSA Information Technology Services is a software development and IT solutions company based in Lipa City, Philippines, working with clients locally and internationally. We build custom web applications, business management systems, booking platforms, e-commerce sites, customer portals and APIs, and we handle the cloud infrastructure and integrations around them. We also build AI assistants and workflow automation into those systems, so they take routine questions and repetitive work off your team.',
   founderTitle: 'Founder · Software Engineer',
+  /** The acronym, in order, with what each letter means in practice. */
   letters: [
-    { letter: 'C', word: 'Chester' },
-    { letter: 'A', word: 'Agsamosam' },
-    { letter: 'I', word: 'Intelligent' },
-    { letter: 'S', word: 'Software' },
-    { letter: 'S', word: 'System &' },
-    { letter: 'A', word: 'Automation' },
+    { letter: 'C', word: 'Core', note: 'The systems your business actually runs on.' },
+    { letter: 'A', word: 'Agentic', note: 'Software that takes steps, not just answers.' },
+    { letter: 'I', word: 'Intelligent', note: 'Grounded in your data, with sources you can check.' },
+    { letter: 'S', word: 'Systems &', note: 'Cloud, networks and backups that stay standing.' },
+    { letter: 'S', word: 'Software', note: 'Web apps and APIs built to be handed over.' },
+    { letter: 'A', word: 'Automation', note: 'The repeat work, taken off your team.' },
   ],
   principles: [
     { icon: 'shield', title: 'Audit before build', detail: 'We look at what you have first, then recommend the shortest route to the result you want.' },

@@ -9,7 +9,7 @@
 [![GitHub Pages](https://img.shields.io/badge/Deployment-GitHub_Pages-222222?style=flat-square&logo=github&logoColor=white)](https://caissaits.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-> Official site of **CAISSA** (Chester Agsamosam Intelligent Software System & Automation), with live AI demos and an interactive AI digital twin of its founder, **Chester Agsamosam**, an **AI Agentic Engineer** who builds custom AI agents, AI features inside products, and workflow automations, using **tool calling**, **MCP**, **RAG**, and **Cloudflare Workers**. Backed by 9 years of production engineering (since 2017), including a leading Philippine digital wallet at Ascendion and full-stack **TypeScript**, **Vue/Nuxt**, **Svelte**, and **Laravel** work.
+> Official site of **CAISSA** (Core Agentic Intelligent Systems & Software Automation), with live AI demos and an interactive AI digital twin of its founder, **Chester Agsamosam**, an **AI Agentic Engineer** who builds custom AI agents, AI features inside products, and workflow automations, using **tool calling**, **MCP**, **RAG**, and **Cloudflare Workers**. Backed by 9 years of production engineering (since 2017), including a leading Philippine digital wallet at Ascendion and full-stack **TypeScript**, **Vue/Nuxt**, **Svelte**, and **Laravel** work.
 
 - 🌐 **Live site:** [https://caissaits.com/](https://caissaits.com/)
 - 📄 **Cover Letter:** [https://caissaits.com/cover-letter](https://caissaits.com/cover-letter)
