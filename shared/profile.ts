@@ -118,7 +118,7 @@ export const profile = {
   // Services live in shared/services.ts and the delivery process in
   // shared/brand.ts: both describe the company, not the founder.
   contact: {
-    email: 'chesteragsamosam@gmail.com',
+    email: 'me@caissaits.com',
     phone: '+63 962 690 8392',
     phoneHref: 'tel:+639626908392',
     linkedin: 'https://www.linkedin.com/in/chesteragsamosam',

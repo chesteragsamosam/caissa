@@ -117,7 +117,7 @@ caissa/
 
 I am available for AI agent and automation projects with clients worldwide, and open to AI engineering roles.
 
-- **Email:** [chesteragsamosam@gmail.com](mailto:chesteragsamosam@gmail.com)
+- **Email:** [me@caissaits.com](mailto:me@caissaits.com)
 - **LinkedIn:** [linkedin.com/in/chesteragsamosam](https://www.linkedin.com/in/chesteragsamosam)
 - **Location:** Lipa City, Batangas, Philippines (Available for Remote & Hybrid opportunities)
 
